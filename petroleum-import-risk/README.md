@@ -4,7 +4,7 @@ Reproducible collection and validation of monthly refined petroleum import data 
 
 Start with [reports/phase2/research_feasibility_report.md](reports/phase2/research_feasibility_report.md). It supersedes the Phase 1 [data feasibility assessment](reports/data_feasibility_assessment.md), which is kept as a record.
 
-For modelling, use `data/research/`, described in [docs/data_dictionary.md](docs/data_dictionary.md). Method and rules are in [docs/methodology.md](docs/methodology.md), [docs/missing_data_policy.md](docs/missing_data_policy.md) and [docs/data_sources.md](docs/data_sources.md).
+For modelling, use `data/research/`, described in [docs/data_dictionary.md](docs/data_dictionary.md). Method and rules are in [docs/methodology.md](docs/methodology.md), [docs/missing_data_policy.md](docs/missing_data_policy.md) and [docs/data_sources.md](docs/data_sources.md). Terms and abbreviations are in [docs/glossary.md](docs/glossary.md).
 
 ## Setup
 
