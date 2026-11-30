@@ -116,11 +116,12 @@ def _shock_counts(events, series_id, origin):
     return int(supply.sum()), int(len(recent)), int((active.role == "demand_shock").sum())
 
 
-def build(settings, series=None, monthly=None, last_origin=None):
+def build(settings, series=None, monthly=None, last_origin=None, sensitivity=None):
     """Return the full example table. Rows whose target is not yet observed keep target NaN (live forecasts)."""
     m = settings["modeling"]
     series = series if series is not None else pn.series_table(settings)
-    monthly = monthly if monthly is not None else pn.monthly_panel(settings, series)
+    monthly = monthly if monthly is not None else pn.monthly_panel(settings, series, sensitivity)
+    spec = pn.sensitivity_spec(settings, sensitivity)
     months = months_index(monthly)
     first = pd.Timestamp(str(m["first_origin"]) + "01")
     last = pd.Timestamp(last_origin) if last_origin is not None else months[-1]
@@ -136,7 +137,7 @@ def build(settings, series=None, monthly=None, last_origin=None):
         mass = g.import_mass_t.to_numpy(dtype=float)
         logm = np.log1p(mass)
         avail = g.available_on.to_numpy(dtype="datetime64[ns]")
-        uv_defl = np.log(_unit_values(s.iso3, s.product_group, months)) - np.log(brent.to_numpy())
+        uv_defl = np.log(_unit_values(s.iso3, s.product_group, months, pn.masked_range(spec, s.series_id))) - np.log(brent.to_numpy())
         sup = g[SUPPLIER].to_numpy(dtype=float)
         ext_c = country.get(s.iso3)
         for o in origins:
@@ -202,7 +203,7 @@ def build(settings, series=None, monthly=None, last_origin=None):
 _UV_CACHE = {}
 
 
-def _unit_values(iso3, product, months):
+def _unit_values(iso3, product, months, masked=None):
     """Monthly customs unit value (USD per tonne) for one series, NaN where mass is missing."""
     if "frame" not in _UV_CACHE:
         cols = ["iso3", "product_group", "month", "unit_value_usd_t", "import_mass_t"]
@@ -211,7 +212,10 @@ def _unit_values(iso3, product, months):
         _UV_CACHE["frame"] = f
     f = _UV_CACHE["frame"]
     s = f[(f.iso3 == iso3) & (f.product_group == product)].set_index("month")
-    return s.unit_value_usd_t.where(s.import_mass_t.notna() & (s.unit_value_usd_t > 0)).reindex(months).to_numpy(dtype=float)
+    uv = s.unit_value_usd_t.where(s.import_mass_t.notna() & (s.unit_value_usd_t > 0)).reindex(months)
+    if masked is not None:  # sensitivity mask: the months are missing, so they have no unit value either
+        uv[(uv.index >= masked[0]) & (uv.index <= masked[1])] = np.nan
+    return uv.to_numpy(dtype=float)
 
 
 def feature_columns(settings, groups=("own", "supplier", "external", "shock", "uv")):
@@ -229,12 +233,16 @@ def feature_columns(settings, groups=("own", "supplier", "external", "shock", "u
     return cols
 
 
-def store(settings, last_origin=None):
-    pn.MODELING.mkdir(parents=True, exist_ok=True)
-    table = build(settings, last_origin=last_origin)
-    table.to_parquet(pn.MODELING / "features.parquet", index=False)
+def store(settings, last_origin=None, sensitivity=None):
+    spec = pn.sensitivity_spec(settings, sensitivity)
+    if spec is not None and spec["kind"] != "mask_months":
+        raise SystemExit(f"sensitivity {sensitivity!r} ({spec['kind']}) reuses the v1.0 feature store; nothing to build")
+    out = pn.data_dir(sensitivity)
+    out.mkdir(parents=True, exist_ok=True)
+    table = build(settings, last_origin=last_origin, sensitivity=sensitivity)
+    table.to_parquet(out / "features.parquet", index=False)
     return table
 
 
-def load():
-    return pd.read_parquet(pn.MODELING / "features.parquet")
+def load(directory=None):
+    return pd.read_parquet((directory or pn.MODELING) / "features.parquet")

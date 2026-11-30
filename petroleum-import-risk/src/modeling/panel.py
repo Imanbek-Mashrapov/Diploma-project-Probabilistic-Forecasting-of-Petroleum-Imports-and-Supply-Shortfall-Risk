@@ -14,6 +14,61 @@ RESEARCH = DATA / "research"
 MODELING = DATA / "modeling"
 
 
+def sensitivity_spec(settings, name):
+    """Pre-specified sensitivity definition from settings (modeling.sensitivities); None means the v1.0 run."""
+    if name is None:
+        return None
+    specs = settings["modeling"].get("sensitivities", {})
+    if name not in specs:
+        raise KeyError(f"unknown sensitivity {name!r}; defined: {sorted(specs)}")
+    return {"name": name, **specs[name]}
+
+
+def data_dir(name=None):
+    """Directory of the modelling parquet files. v1.0 uses data/modeling; a sensitivity never does."""
+    return MODELING if name is None else MODELING / "sensitivity" / name
+
+
+def report_dir(name=None):
+    return REPORTS / "phase3" if name is None else REPORTS / "phase3" / "sensitivity" / name
+
+
+def input_dir(settings, name=None):
+    """Where a stage reads features and the raw forecast archive from. A drop_evaluation variant reuses the v1.0 files."""
+    spec = sensitivity_spec(settings, name)
+    return MODELING if spec is not None and spec["kind"] == "drop_evaluation" else data_dir(name)
+
+
+def masked_range(spec, series_id):
+    """(start, end) months masked for a series under a mask_months sensitivity, else None."""
+    if spec is None or spec["kind"] != "mask_months" or series_id not in spec["series"]:
+        return None
+    return pd.Timestamp(str(spec["start"]) + "-01"), pd.Timestamp(str(spec["end"]) + "-01")
+
+
+def apply_mask(monthly, spec):
+    """Treat the masked months as missing (mass NaN, no release date). Nothing is imputed; missing stays missing."""
+    if spec is None or spec["kind"] != "mask_months":
+        return monthly
+    m = monthly.copy()
+    hit = pd.Series(False, index=m.index)
+    for sid in spec["series"]:
+        start, end = masked_range(spec, sid)
+        hit |= (m.series_id == sid) & (m.month >= start) & (m.month <= end)
+    m.loc[hit, ["import_mass_t", "hhi_12m", "largest_supplier_share", "russia_share"]] = np.nan
+    m.loc[hit, "available_on"] = pd.NaT
+    return m
+
+
+def drop_from_evaluation(frame, spec):
+    """Variant B: set evaluation False for the named series (frame has series_id and evaluation)."""
+    if spec is None or spec["kind"] != "drop_evaluation":
+        return frame
+    f = frame.copy()
+    f.loc[f.series_id.isin(spec["series"]), "evaluation"] = False
+    return f
+
+
 def origin_end(month):
     """Last moment of an origin month."""
     return pd.Timestamp(month) + pd.offsets.MonthBegin(1) - pd.Timedelta(microseconds=1)
@@ -32,7 +87,7 @@ def series_table(settings):
     return out.sort_values(["product_group", "iso3"]).reset_index(drop=True)
 
 
-def monthly_panel(settings, series=None):
+def monthly_panel(settings, series=None, sensitivity=None):
     """Monthly rows for the target series: mass, release date, supplier structure, unit value."""
     series = series if series is not None else series_table(settings)
     cols = ["iso3", "product_group", "month", "import_mass_t", "first_released", "uv_relative", "hhi_12m",
@@ -42,7 +97,8 @@ def monthly_panel(settings, series=None):
     m["month"] = pd.to_datetime(m.month).astype("datetime64[ns]")
     m["available_on"] = pd.to_datetime(m.first_released).astype("datetime64[ns]")
     m.loc[m.import_mass_t.isna(), "available_on"] = pd.NaT
-    return m.sort_values(["series_id", "month"]).reset_index(drop=True)
+    m = m.sort_values(["series_id", "month"]).reset_index(drop=True)
+    return apply_mask(m, sensitivity_spec(settings, sensitivity))
 
 
 def external_panel(settings):

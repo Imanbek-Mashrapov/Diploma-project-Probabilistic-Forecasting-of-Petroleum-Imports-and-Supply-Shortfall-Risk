@@ -410,14 +410,30 @@ def fig_reliability(cal, base_rate, cal_rc=None, cal_fix=None):
 
 
 # ------------------------------------------------------------------ driver
-def run(settings):
+def run(settings, sensitivity=None):
+    """Evaluate. With `sensitivity`, inputs and outputs move to the sensitivity directories; v1.0 files are never written."""
+    global OUT, TABLES, FIGS
+    from src.modeling import report
+    saved = (OUT, TABLES, FIGS, report.OUT)
+    OUT = report.OUT = pn.report_dir(sensitivity)
+    TABLES, FIGS = OUT / "tables", OUT / "figures"
+    try:
+        return _run(settings, sensitivity)
+    finally:
+        OUT, TABLES, FIGS, report.OUT = saved
+
+
+def _run(settings, sensitivity):
     m = settings["modeling"]
+    spec = pn.sensitivity_spec(settings, sensitivity)
     for p in (TABLES, FIGS):
         p.mkdir(parents=True, exist_ok=True)
-    feats = ft.load()
-    series = pn.series_table(settings)
-    monthly = pn.monthly_panel(settings, series)
-    raw = pd.read_parquet(pn.MODELING / "forecasts_raw.parquet")
+    src_dir, out_dir = pn.input_dir(settings, sensitivity), pn.data_dir(sensitivity)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    feats = pn.drop_from_evaluation(ft.load(src_dir), spec)
+    series = pn.drop_from_evaluation(pn.series_table(settings), spec)
+    monthly = pn.monthly_panel(settings, series, sensitivity)
+    raw = pd.read_parquet(src_dir / "forecasts_raw.parquet")
     conf = calibrate.conformalise(raw, feats, m["conformal"]["window"], m["conformal"]["min_scores"])
     probs = calibrate.shortfall_probability(conf, feats)
     labels = realised_labels(monthly, series)
@@ -431,7 +447,7 @@ def run(settings):
                                    "p_short_75_rc", "p_short_70_rc", "p_short_80_rc"]], how="left",
                             on=["model", "origin", "series_id", "task"])
     archive["rules_version"] = m["rules_version"]
-    archive.to_parquet(pn.MODELING / "forecasts.parquet", index=False)
+    archive.to_parquet(out_dir / "forecasts.parquet", index=False)
 
     cells = shock_cells(settings, monthly)
     scored = score(settings, conf, feats, cells)
@@ -506,5 +522,10 @@ def run(settings):
     fig_ablation(abl)
     from src.modeling.report import write
     write(res, acc, acc_raw, acc_shock, abl, settings, extra={"ext": ext, "cov_h": cov_h, "qcal": qcal, "pit": pit, "cross": cross}, expl=(expl, strata))
+    if sensitivity:
+        txt = (OUT / "results.md").read_text(encoding="utf-8")
+        note = (f"> SENSITIVITY `{sensitivity}` ({spec['kind']}; series {', '.join(spec['series'])}). Exploratory, not the v1.0 result; "
+                f"see docs/decision_log.md 2026-11-27.\n\n")
+        (OUT / "results.md").write_text(note + txt, encoding="utf-8")
     log.info("evaluation written to %s", OUT)
     return res

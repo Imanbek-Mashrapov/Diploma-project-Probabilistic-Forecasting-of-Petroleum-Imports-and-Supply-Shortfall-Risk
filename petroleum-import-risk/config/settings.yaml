@@ -64,6 +64,9 @@ modeling:    # Phase 3. Frozen 2026-11-24 as rules v1.0 (see docs/decision_log.m
   high_dependence_share: 0.70   # largest-supplier share (median before 2023) that defines H3's series
   external_lag_months: {brent_usd_bbl: 1, GPR: 1, GPRC_RUS: 1, fx_lcu_per_usd_avg: 2, cpi_index: 2}
   lightgbm: {n_estimators: 300, learning_rate: 0.05, num_leaves: 15, min_child_samples: 20, subsample: 0.8, subsample_freq: 1, colsample_bytree: 0.8, verbose: -1}
+  sensitivities:   # exploratory sensitivities (decision log 2026-11-27); outputs go to data/modeling/sensitivity/<name>/ and reports/phase3/sensitivity/<name>/
+    bol_excl_2019_21: {kind: mask_months, series: ["BOL:middle_incl_blends"], start: "2019-01", end: "2021-12"}   # Variant A: months treated as missing, full rebuild
+    bol_drop_eval: {kind: drop_evaluation, series: ["BOL:middle_incl_blends"]}                                    # Variant B: v1.0 forecasts, series leaves the evaluation set
   neural: {hidden: 64, embedding: 8, dropout: 0.1, epochs: 60, batch_size: 256, learning_rate: 0.002, weight_decay: 0.0001}
 
 vintage:     # second raw Comtrade pull for revision measurement (decision log 2026-11-25, R3); never rebuilds data/research

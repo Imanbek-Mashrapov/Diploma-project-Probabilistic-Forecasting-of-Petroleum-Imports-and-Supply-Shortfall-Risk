@@ -168,3 +168,72 @@ def test_conformalise_flags_crossing_after_shift():
     out = calibrate.conformalise(f, feats, window=24, min_scores=30)
     assert "crossed_c" in out and not out[out.origin == origins[0]].crossed_c.any()
     assert (np.diff(out[[c + "_c" for c in calibrate.QCOLS]].to_numpy(), axis=1) >= 0).all()
+
+
+# ---- BOL sensitivities (decision log 2026-11-27)
+SENS = {"modeling": {"sensitivities": {
+    "mask": {"kind": "mask_months", "series": ["BOL:d"], "start": "2019-01", "end": "2021-12"},
+    "drop": {"kind": "drop_evaluation", "series": ["BOL:d"]}}}}
+
+
+def _toy_monthly():
+    months = pd.date_range("2018-10-01", "2022-02-01", freq="MS")
+    rows = []
+    for sid in ("BOL:d", "BOL:g"):
+        for i, mth in enumerate(months):
+            rows.append({"series_id": sid, "month": mth, "import_mass_t": float(100 + i), "available_on": mth + pd.Timedelta(days=60),
+                         "hhi_12m": 0.5, "largest_supplier_share": 0.6, "russia_share": 0.0})
+    m = pd.DataFrame(rows)
+    m.loc[(m.series_id == "BOL:d") & (m.month == "2020-05-01"), ["import_mass_t", "available_on"]] = [np.nan, pd.NaT]  # already missing
+    return m
+
+
+def test_mask_removes_exactly_the_specified_months_and_keeps_missing_missing():
+    m = _toy_monthly()
+    spec = pn.sensitivity_spec(SENS, "mask")
+    out = pn.apply_mask(m, spec)
+    inside = (out.series_id == "BOL:d") & (out.month >= "2019-01-01") & (out.month <= "2021-12-01")
+    assert out[inside].import_mass_t.isna().all() and out[inside].available_on.isna().all()
+    assert inside.sum() == 36
+    # every other row is untouched, including the other series and months just outside the window
+    pd.testing.assert_frame_equal(out[~inside].reset_index(drop=True), m[~inside].reset_index(drop=True))
+    # no filling: the month missing before the mask is still missing, and nothing outside the window changed from NaN to a number
+    assert out.import_mass_t.isna().sum() == m.import_mass_t.isna().sum() + int((inside & m.import_mass_t.notna()).sum())
+    assert pn.masked_range(spec, "BOL:g") is None
+    assert pn.apply_mask(m, None) is m
+
+
+def test_drop_evaluation_only_flips_the_flag():
+    f = pd.DataFrame({"series_id": ["BOL:d", "BOL:g", "KGZ:d"], "evaluation": [True, True, True], "x": [1, 2, 3]})
+    out = pn.drop_from_evaluation(f, pn.sensitivity_spec(SENS, "drop"))
+    assert list(out.evaluation) == [False, True, True] and list(out.x) == [1, 2, 3]
+    assert f.evaluation.all()  # input not modified
+
+
+def test_sensitivity_paths_never_equal_v10_paths():
+    assert pn.data_dir(None) == pn.MODELING and pn.report_dir(None) == pn.REPORTS / "phase3"
+    for name in ("mask", "drop", "bol_excl_2019_21"):
+        d, r = pn.data_dir(name), pn.report_dir(name)
+        assert d != pn.MODELING and r != pn.REPORTS / "phase3"
+        assert pn.MODELING in d.parents and (pn.REPORTS / "phase3") in r.parents
+    with pytest.raises(KeyError):
+        pn.sensitivity_spec(SENS, "nope")
+
+
+def test_default_run_uses_v10_inputs_and_settings_define_both_variants():
+    from src.utils.config import load_settings
+    s = load_settings()
+    assert pn.sensitivity_spec(s, None) is None and pn.input_dir(s, None) == pn.MODELING
+    assert pn.input_dir(s, "bol_drop_eval") == pn.MODELING  # reuses v1.0 inputs, writes elsewhere
+    assert pn.input_dir(s, "bol_excl_2019_21") == pn.data_dir("bol_excl_2019_21")
+    assert s["modeling"]["rules_version"] == "1.0"
+    spec = pn.sensitivity_spec(s, "bol_excl_2019_21")
+    assert spec["series"] == ["BOL:middle_incl_blends"] and (spec["start"], spec["end"]) == ("2019-01", "2021-12")
+
+
+def test_run_defaults_are_unchanged():
+    import inspect
+    from src.modeling import backtest as bt, evaluate as evl, features as ftr
+    for fn in (ftr.store, ftr.build, bt.run, evl.run, pn.monthly_panel):
+        assert inspect.signature(fn).parameters["sensitivity"].default is None
+    assert inspect.signature(ftr.load).parameters["directory"].default is None

@@ -2,7 +2,8 @@
 
 Stages, in order: refs, availability, pilot, audit, panel, external, process, reports, load
 Phase 2: validation_pull, phase2, events
-Phase 3: features, backtest, evaluate (python run.py backtest --only lgbm_global,snaive reruns some models)
+Phase 3: features, backtest, evaluate (python run.py backtest --only lgbm_global,snaive reruns some models;
+  --sensitivity <name> redirects all three to data/modeling/sensitivity/<name>/ and reports/phase3/sensitivity/<name>/)
 Vintage (R3): vintage_pull (raw only, new snapshot), vintage (compare two raw snapshots)
 """
 import argparse
@@ -130,6 +131,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage")
     parser.add_argument("--only", help="comma-separated model names for the backtest stage")
+    parser.add_argument("--sensitivity", help="named sensitivity from settings modeling.sensitivities (features, backtest, evaluate); default = v1.0 run")
     args = parser.parse_args()
     stage = args.stage
     settings = load_settings()  # loads .env first, so the log filter knows the keys to mask
@@ -153,13 +155,13 @@ def main():
         run_events(pd.read_parquet(DATA / "research" / "petroleum_imports_monthly.parquet"), pd.read_csv(REPORTS / "series_eligibility.csv"))
     elif stage == "features":
         from src.modeling.features import store
-        store(settings, last_origin=live_origin(settings))
+        store(settings, last_origin=live_origin(settings), sensitivity=args.sensitivity)
     elif stage == "backtest":
         from src.modeling.backtest import run as run_backtest
-        run_backtest(settings, live_origin(settings), set(args.only.split(",")) if args.only else None)
+        run_backtest(settings, live_origin(settings), set(args.only.split(",")) if args.only else None, sensitivity=args.sensitivity)
     elif stage == "evaluate":
         from src.modeling.evaluate import run as run_evaluate
-        run_evaluate(settings)
+        run_evaluate(settings, sensitivity=args.sensitivity)
     elif stage == "vintage_pull":
         from src.research.vintage import pull
         pull(settings)

@@ -104,3 +104,49 @@ releases. The student approved R1-R3 on 2026-11-25 (`.claude/research_decisions.
 **Status:** reporting and data-vintage additions decided after the test results were seen; none changes a forecast, label, tier rule or
 evaluation protocol. Output: section "Exploratory: H4 benchmarks and strata (R1, R2)" in `reports/phase3/results.md`,
 `tables/h4_exploratory_*.csv`, `tables/vintage_comparison_*.csv`.
+
+## 2026-11-27: BOL distillates sensitivity (Phase 2.5 gate, condition a1); `rules_version` stays 1.0
+
+**Why:** supervisor finding PR-03 and the Phase 2.5 gate ruling (2026-11-25). Bolivian distillates (`BOL:middle_incl_blends`, Tier 1,
+evaluated) carry a unit-scale break in 2019-01..2021-12 (median monthly mass 128-201 t against 67-136 kt in other years; unit value
+about 420-620 kUSD/t). The gate requires a sensitivity before v1.0 can stay primary for the pre-defence. These are exploratory
+sensitivities: they do not change the v1.0 rules, labels, tiers or protocol, and v1.0 outputs are not touched. Written before any
+sensitivity run, so that the specification is blind to the outcome.
+
+**Mask (pre-specified, one series only):** `BOL:middle_incl_blends`, target months 2019-01 to 2021-12 inclusive (36 calendar months, 34 of
+them observed in v1.0). Gasoline (`BOL:gasoline`) and BDI, KAZ, AZE are not masked. Definitions live in `settings.yaml` under
+`modeling.sensitivities`.
+
+**Variant B (`bol_drop_eval`): drop BOL distillates from the evaluation set.** Uses the existing v1.0 forecast archive and feature store; nothing is
+retrained. The series stays in training and in the conformal and recalibration steps exactly as in v1.0; only its `evaluation` flag is set to
+False, so it leaves every evaluated table, H1-H4, the exploratory R1/R2 rows and the neural-model selection. Outputs: `data/modeling/sensitivity/bol_drop_eval/forecasts.parquet`,
+`reports/phase3/sensitivity/bol_drop_eval/`.
+
+**Variant A (`bol_excl_2019_21`): exclude the masked months from the data.** In the modelling panel the masked months are treated as missing:
+`import_mass_t` = NaN and `available_on` = NaT (and so no unit value); nothing is imputed, rescaled or filled, and months already missing stay missing.
+Then the feature store is rebuilt and the backtest rerun for ALL models (global models train on the masked panel; tiers, series list, origins and settings are
+unchanged), the conformal step, labels and evaluation are rerun on it. The realised labels and shock cells are derived from the masked panel. Outputs:
+`data/modeling/sensitivity/bol_excl_2019_21/{features,forecasts_raw,forecasts}.parquet`, `reports/phase3/sensitivity/bol_excl_2019_21/`.
+
+**Reported for each variant against v1.0:** H1-H4 estimates, one-sided p-values and Holm-adjusted p-values with verdicts; the R1 benchmark rows (sign, CI);
+the Tier-1 MASE table at m1, m3, m6 and sum3 with the model rank order; and whether any verdict or the H4 sign changes.
+
+**Escalation rule (from the gate):** if either variant changes any Holm verdict or the H4 sign, v1.0 stops being primary (NO-GO for v1.0).
+
+**Pre-check of the other BOL product (data only, no model output):** `BOL:gasoline` shows no break in 2019-2021 (median monthly mass 20-72 kt, median unit
+value 540-690 USD/t, 35 of 36 months observed). It is therefore not masked.
+
+**Outcome (recorded 2026-11-30, after both runs):** no Holm verdict and no H4 sign changed, so **v1.0 stays primary** for the pre-defence.
+
+| | v1.0 | B `bol_drop_eval` | A `bol_excl_2019_21` |
+|---|---|---|---|
+| H1 (Kyrgyz MASE h=3, global vs local) | -13.8%, not supported | -13.8%, not supported | -14.1%, not supported |
+| H2 (MLP vs LightGBM, MASE h=3) | -12.0%, not supported | -10.6%, not supported | -9.9%, not supported |
+| H3 (pinball, high-dependence series) | +4.5%, not supported | +4.5%, not supported | +0.4%, not supported |
+| H4 PR-AUC vs HHI (base rate) | 0.190 vs 0.065 (0.074), supported | 0.220 vs 0.064 (0.073), supported | 0.272 vs 0.072 (0.091), supported |
+
+R1 exploratory rows (all series, PR-AUC difference LightGBM minus benchmark): HHI stays positive with a CI above zero in all three. Two
+rows move in A only, both exploratory and outside the escalation rule: against `mean12` the sign turns negative (+0.038 to -0.010, CI
+includes zero in both), and against SARIMA the CI moves above zero (+0.031 to +0.077, lower bound -0.037 to +0.015). A has more positive
+labels (78 against 64) because masking the 2019-2021 months changes the BOL seasonal baseline. Thesis and article text must not
+describe the H4 result as beating the naive or statistical benchmarks: it beats the HHI ranking only.

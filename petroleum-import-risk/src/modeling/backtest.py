@@ -107,11 +107,14 @@ def run_learned(settings, feats, series, name, spec, all_origins):
     return out
 
 
-def run(settings, live_origin, only=None):
+def run(settings, live_origin, only=None, sensitivity=None):
     """Run all models (or those named in `only`) and append to the raw forecast archive."""
-    feats = ft.load()
+    spec = pn.sensitivity_spec(settings, sensitivity)
+    if spec is not None and spec["kind"] != "mask_months":
+        raise SystemExit(f"sensitivity {sensitivity!r} ({spec['kind']}) needs no backtest: it reuses the v1.0 archive")
+    feats = ft.load(pn.data_dir(sensitivity))
     series = pn.series_table(settings)
-    monthly = pn.monthly_panel(settings, series)
+    monthly = pn.monthly_panel(settings, series, sensitivity)
     all_origins = origins(settings, live_origin)
     feats = feats[feats.origin <= all_origins[-1]]
     frames = []
@@ -126,7 +129,8 @@ def run(settings, live_origin, only=None):
         if wanted(name):
             frames.append(run_learned(settings, feats, series, name, spec, all_origins))
     new = pd.concat(frames, ignore_index=True)
-    path = pn.MODELING / "forecasts_raw.parquet"
+    path = pn.data_dir(sensitivity) / "forecasts_raw.parquet"
+    path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
         old = pd.read_parquet(path)
         new = pd.concat([old[~old.model.isin(new.model.unique())], new], ignore_index=True)
