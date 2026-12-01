@@ -6,6 +6,8 @@ import pytest
 from src.modeling import backtest, calibrate, metrics as mt, panel as pn
 from src.modeling.features import _baseline, _seasonal_scale, _window_mean
 
+pytestmark = pytest.mark.unit
+
 
 def test_origin_end_is_last_moment_of_month():
     end = pn.origin_end(pd.Timestamp("2024-02-01"))

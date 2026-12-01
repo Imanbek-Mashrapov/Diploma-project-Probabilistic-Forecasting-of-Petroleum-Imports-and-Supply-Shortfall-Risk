@@ -6,6 +6,8 @@ import pytest
 from src.modeling import features as ft, h4_extra
 from src.research import vintage as vg
 
+pytestmark = pytest.mark.unit
+
 
 def _series(n=60, value=100.0, release_lag_months=1):
     months = pd.date_range("2019-01-01", periods=n, freq="MS")

@@ -1,4 +1,8 @@
-"""Checks on the final research datasets. These run against built data, so run phase2 first."""
+"""Checks on the final research datasets and the raw snapshot (marker: data).
+
+They need the git-ignored built data (data/research/*.parquet, data/raw/un_comtrade/<snapshot>/). When it is absent
+every test here FAILS with the missing file named; restore the frozen data bundle or run phase2 first.
+"""
 import hashlib
 import json
 
@@ -7,8 +11,20 @@ import pandas as pd
 import pytest
 
 from src.utils.config import DATA, RAW, load_countries, load_settings
+from tests.conftest import require_artifacts
 
 R = DATA / "research"
+
+pytestmark = pytest.mark.data
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _built_data():
+    snap = load_settings()["snapshot_id"]
+    require_artifacts(*[(f"data/research/{n}", "python run.py phase2 (or the frozen data bundle)") for n in
+                        ("petroleum_imports_monthly.parquet", "petroleum_imports_bilateral.parquet", "supplier_concentration_monthly.parquet",
+                         "external_indicators_monthly.parquet", "external_indicators_annual.parquet")],
+                      (f"data/raw/un_comtrade/{snap}/manifest.jsonl", "the frozen data bundle (raw snapshot, docs/data_integrity.md)"))
 
 
 @pytest.fixture(scope="module")

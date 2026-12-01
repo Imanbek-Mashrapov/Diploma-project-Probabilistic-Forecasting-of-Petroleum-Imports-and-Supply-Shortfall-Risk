@@ -6,14 +6,39 @@ Start with [reports/phase2/research_feasibility_report.md](reports/phase2/resear
 
 For modelling, use `data/research/`, described in [docs/data_dictionary.md](docs/data_dictionary.md). Method and rules are in [docs/methodology.md](docs/methodology.md), [docs/missing_data_policy.md](docs/missing_data_policy.md) and [docs/data_sources.md](docs/data_sources.md). Terms and abbreviations are in [docs/glossary.md](docs/glossary.md).
 
-## Setup
+## Quick start (offline reproduction)
+
+```mermaid
+flowchart LR
+    S[Data sources] --> I[Ingestion] --> V[Validation] --> A[Analytical dataset] --> F[Feature engineering]
+    F --> M[Forecasting] --> E[Evaluation] --> API[FastAPI] --> UI[Streamlit]
+```
+
+Python 3.11 (≥ 3.11.5). Windows PowerShell shown; on Linux/macOS use `.venv/bin/python`. Details: [docs/installation.md](docs/installation.md).
 
 ```bash
 python -m venv .venv
-.venv/Scripts/python -m pip install -r requirements.txt
+.venv/Scripts/python -m pip install --require-hashes -r requirements.lock --extra-index-url https://download.pytorch.org/whl/cpu
+.venv/Scripts/python tools/data_bundle.py restore path/to/pir-data-2026-11-02-v1.0.0.zip   # git-ignored data, checksummed
+.venv/Scripts/python run.py verify_data          # integrity of the frozen snapshot; exit 1 on failure
+.venv/Scripts/python run.py reproduce            # re-runs features + evaluation in a sandbox, compares with frozen results
+.venv/Scripts/python -m pytest -q                # or -m unit / -m smoke / -m integration
 ```
 
-Copy `.env.example` to `.env` and add your keys from <https://comtradedeveloper.un.org> (product `comtrade - v1`, free tier). Without a key the pipeline falls back to the keyless preview endpoint, which is limited to 500 records a call and throttled. The panel needs about 324 calls with a key, or about 3,780 without one.
+| Guide | Contents |
+|---|---|
+| [docs/installation.md](docs/installation.md) | clean install on Windows, Linux, macOS; lock files; optional extras and PostgreSQL |
+| [docs/reproducibility.md](docs/reproducibility.md) | offline vs online mode, data bundle, stage inputs/outputs, reproduction tolerances |
+| [docs/data_integrity.md](docs/data_integrity.md) | checksums, provenance, `verify_data`, missing vs zero |
+| [docs/testing.md](docs/testing.md) | test markers, synthetic fixture, required checks |
+| [docs/system_architecture.md](docs/system_architecture.md) | modules, data flow, API, deployment |
+| [docs/demo_guide.md](docs/demo_guide.md) | 5-7 minute pre-defence demonstration |
+| [reports/engineering/](reports/engineering/) | audit, status report, reproduction check, demo checklist, engineering changelog |
+
+Online stages need a Comtrade key: copy `.env.example` to `.env` and add your keys from <https://comtradedeveloper.un.org> (product
+`comtrade - v1`, free tier). Without a key the pipeline falls back to the keyless preview endpoint, which is limited to 500 records a call
+and throttled. The panel needs about 324 calls with a key, or about 3,780 without one. `--offline` refuses every stage that calls an
+external API; `python run.py stages` lists each stage's inputs and outputs.
 
 ## Running
 
@@ -89,7 +114,7 @@ about 15-30 minutes on 12 cores; SARIMA and the neural models take longest.
 ```
 
 The API documents itself at <http://localhost:8000/docs>. `docker compose up --build` runs both services from the same image,
-with `data/` and `reports/` mounted read-only.
+with `data/` and `reports/` mounted read-only (prepared, not yet verified: see `reports/engineering/status_report.md`).
 
 `process` runs before `panel` because the panel reporter list comes from the coverage report. `run.py load` needs `DATABASE_URL` and a database with `sql/schema.sql` applied.
 
@@ -98,13 +123,18 @@ To take a new data vintage, change `snapshot_id` in `config/settings.yaml`. Olde
 ## Tests
 
 ```bash
-.venv/Scripts/python -m pytest -q tests
+.venv/Scripts/python -m pytest -q
+```
+```bash
+.venv/Scripts/python -m pytest -q -m "not data and not integration"
 ```
 ```bash
 .venv/Scripts/python -m tests.db_smoke
 ```
 
-`db_smoke` applies the schema and loads all data into a throwaway embedded PostgreSQL.
+The second command runs on a fresh clone without data (unit, smoke and API tests on a synthetic fixture). Tests that need the built
+data fail with the missing file named; they are never skipped silently. `db_smoke` applies the schema and loads all data into a
+throwaway embedded PostgreSQL (needs `requirements-extras.lock`). See [docs/testing.md](docs/testing.md).
 
 ## Layout
 
@@ -118,6 +148,10 @@ To take a new data vintage, change `snapshot_id` in `config/settings.yaml`. Olde
 | `data/processed/` | Tidy source tables and CSV copies |
 | `data/analytical/` | Parquet datasets |
 | `reports/` | Quality report, inventory, coverage, feasibility |
+| `src/modeling/`, `src/monitor/` | Phase 3 models, evaluation, reproduction check; FastAPI + Streamlit monitor |
+| `tests/` | pytest suite (markers in `pytest.ini`), synthetic monitor fixture in `tests/fixtures/` |
+| `tools/` | `lock.py` (dependency locks), `data_bundle.py` (frozen data pack/restore) |
+| `reports/engineering/` | Reproducibility audit, status report, reproduction check, demo checklist, changelog |
 
 Notebooks from the original plan were replaced by `run.py` stages and generated reports, which rerun without manual steps.
 

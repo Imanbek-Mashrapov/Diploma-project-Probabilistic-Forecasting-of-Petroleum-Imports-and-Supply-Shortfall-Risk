@@ -40,8 +40,42 @@ def task_id(dataset, params):
     return f"{dataset}_{reporter}_{period}_{digest}"
 
 
+class SnapshotBusy(RuntimeError):
+    pass
+
+
+_LOCKS = {}
+
+
+def lock_snapshot(base, snapshot):
+    """Exclusive inter-process lock on one snapshot, held for the life of the process.
+
+    Two runs writing the same snapshot at once download the same tasks twice (seen in the 2026-11-25 vintage:
+    73 duplicate manifest records). The lock file sits next to the snapshot directory, never inside it.
+    """
+    path = base / f".{snapshot}.lock"
+    if path in _LOCKS:
+        return _LOCKS[path]
+    base.mkdir(parents=True, exist_ok=True)
+    f = open(path, "a+")
+    try:
+        if os.name == "nt":
+            import msvcrt
+            f.seek(0)
+            msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        f.close()
+        raise SnapshotBusy(f"another process is downloading into snapshot {snapshot}; wait for it to finish (lock {path})") from None
+    _LOCKS[path] = f
+    return f
+
+
 class ComtradeClient:
     def __init__(self, settings):
+        self._lock = lock_snapshot(RAW / "un_comtrade", settings["snapshot_id"])
         self.cfg = settings["comtrade"]
         self.snapshot = settings["snapshot_id"]
         self.keys = [k for k in (os.getenv("UN_COMTRADE_PRIMARY_KEY"), os.getenv("UN_COMTRADE_SECONDARY_KEY")) if k]

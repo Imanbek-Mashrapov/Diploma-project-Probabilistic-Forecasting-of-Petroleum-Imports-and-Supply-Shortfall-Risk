@@ -1,8 +1,10 @@
 """Data access for the Fuel Import Risk Monitor. Read-only; every number comes from stored model output.
 
 Inputs: data/modeling/forecasts.parquet (written by `run.py evaluate`), data/research/*.parquet,
-config/shock_events.csv and reports/phase3/tables/accuracy.csv.
+config/shock_events.csv and reports/phase3/tables/accuracy.csv. A missing input raises ArtifactMissing,
+which the API turns into a 503 that names the file and the stage producing it.
 """
+import json
 from functools import lru_cache
 
 import numpy as np
@@ -21,6 +23,63 @@ class NotFound(KeyError):
     pass
 
 
+class InvalidInput(ValueError):
+    pass
+
+
+class ArtifactMissing(RuntimeError):
+    def __init__(self, missing):
+        super().__init__("required artifacts are missing: " + ", ".join(m["path"] for m in missing))
+        self.missing = missing
+
+
+def artifacts():
+    """Inputs the monitor reads, with the stage that writes each. Paths are resolved at call time."""
+    return {
+        "forecasts": (pn.MODELING / "forecasts.parquet", "python run.py evaluate"),
+        "features": (pn.MODELING / "features.parquet", "python run.py features"),
+        "monthly": (pn.RESEARCH / "petroleum_imports_monthly.parquet", "python run.py phase2 (or restore the frozen data bundle)"),
+        "bilateral": (pn.RESEARCH / "petroleum_imports_bilateral.parquet", "python run.py phase2 (or restore the frozen data bundle)"),
+        "coverage": (pn.RESEARCH / "country_product_coverage.csv", "git checkout (tracked file)"),
+        "eligibility": (pn.REPORTS / "series_eligibility.csv", "git checkout (tracked file)"),
+        "accuracy": (REPORTS / "phase3" / "tables" / "accuracy.csv", "python run.py evaluate"),
+        "events": (ev.EVENTS_PATH, "git checkout (tracked file)"),
+    }
+
+
+def missing_artifacts(keys=None):
+    a = artifacts()
+    return [{"artifact": k, "path": _rel(p), "produced_by": how} for k, (p, how) in a.items()
+            if (keys is None or k in keys) and not p.exists()]
+
+
+def require(*keys):
+    missing = missing_artifacts(keys)
+    if missing:
+        raise ArtifactMissing(missing)
+
+
+def _rel(p):
+    try:
+        return p.resolve().relative_to(pn.DATA.parent.resolve()).as_posix()
+    except ValueError:
+        return str(p)
+
+
+def dataset_version():
+    """Dataset identity from data/research/VERSION.json; synthetic test data say so."""
+    p = pn.RESEARCH / "VERSION.json"
+    if not p.exists():
+        return {"dataset_version": None, "snapshot_id": None, "synthetic": False}
+    v = json.loads(p.read_text(encoding="utf-8"))
+    return {"dataset_version": v.get("dataset_version"), "snapshot_id": v.get("comtrade_snapshot"), "synthetic": bool(v.get("synthetic", False))}
+
+
+def clear_caches():
+    for fn in (settings, forecasts, series, monthly, _origin_features, _bilateral):
+        fn.cache_clear()
+
+
 @lru_cache(maxsize=1)
 def settings():
     return load_settings()
@@ -28,17 +87,20 @@ def settings():
 
 @lru_cache(maxsize=1)
 def forecasts():
+    require("forecasts")
     f = pd.read_parquet(pn.MODELING / "forecasts.parquet")
     return f[f.model == settings()["monitor"]["model"]]
 
 
 @lru_cache(maxsize=1)
 def series():
+    require("coverage", "eligibility")
     return pn.series_table(settings())
 
 
 @lru_cache(maxsize=1)
 def monthly():
+    require("monthly")
     return pn.monthly_panel(settings(), series())
 
 
@@ -55,7 +117,10 @@ def latest_origin():
 def _origin(origin):
     if origin in (None, "latest"):
         return latest_origin()
-    o = pd.Timestamp(origin).to_period("M").to_timestamp()
+    try:
+        o = pd.Timestamp(origin + "-01" if len(str(origin)) == 7 else origin).to_period("M").to_timestamp()
+    except ValueError:
+        raise InvalidInput(f"origin '{origin}' is not a valid month (use YYYY-MM or 'latest')") from None
     if o not in set(forecasts().origin):
         raise NotFound(f"no forecasts for origin {o:%Y-%m}")
     return o
@@ -104,6 +169,7 @@ def risk_table(origin=None):
 @lru_cache(maxsize=64)
 def _origin_features(o):
     from src.modeling import features as ft
+    require("features")
     x = ft.load()
     x = x[(x.origin == o) & (x.task == "sum3")]
     return {r.series_id: r._asdict() for r in x.itertuples()}
@@ -145,6 +211,7 @@ def suppliers(iso3, product, months=12):
 
 @lru_cache(maxsize=1)
 def _bilateral():
+    require("bilateral")
     b = pd.read_parquet(pn.RESEARCH / "petroleum_imports_bilateral.parquet",
                         columns=["iso3", "product_group", "partner_iso", "partner_name", "import_mass_t", "month"])
     b["month"] = pd.to_datetime(b.month)
@@ -152,6 +219,7 @@ def _bilateral():
 
 
 def events(iso3):
+    require("events")
     e = ev.load_events()
     iso3 = iso3.upper()
     hit = e[e.affected_iso3.fillna("").str.split(";").apply(lambda c: iso3 in c or "ALL" in c or "EXPOSED" in c)]
@@ -163,10 +231,8 @@ def events(iso3):
 
 
 def performance():
-    p = REPORTS / "phase3" / "tables" / "accuracy.csv"
-    if not p.exists():
-        raise NotFound("run `python run.py evaluate` first")
-    t = pd.read_csv(p)
+    require("accuracy")
+    t = pd.read_csv(REPORTS / "phase3" / "tables" / "accuracy.csv")
     return t.replace({np.nan: None}).to_dict(orient="records")
 
 

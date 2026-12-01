@@ -4,6 +4,8 @@ import pytest
 
 from src.research import events as ev
 
+pytestmark = pytest.mark.unit
+
 
 def monthly_frame(iso3="AAA", product="gasoline", values=None, russia=0.9, start="2015-01-01"):
     months = pd.date_range(start, periods=len(values), freq="MS")

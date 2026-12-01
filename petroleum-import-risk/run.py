@@ -5,19 +5,86 @@ Phase 2: validation_pull, phase2, events
 Phase 3: features, backtest, evaluate (python run.py backtest --only lgbm_global,snaive reruns some models;
   --sensitivity <name> redirects all three to data/modeling/sensitivity/<name>/ and reports/phase3/sensitivity/<name>/)
 Vintage (R3): vintage_pull (raw only, new snapshot), vintage (compare two raw snapshots)
+Engineering: verify_data (integrity of the frozen inputs), reproduce (offline re-run of features + evaluate in a
+  sandbox, compared with the frozen outputs), stages (list each stage's inputs and outputs)
+
+--offline refuses every stage that would call an external API (Offline / Reproduction mode). Every run is
+appended to logs/stage_runs.jsonl with its duration, exit status and configuration.
 """
 import argparse
 import json
 import logging
+import platform
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
 
 import pandas as pd
 
 from src.ingestion import plans
 from src.ingestion.comtrade_client import ComtradeClient, QuotaExhausted
-from src.utils.config import PROCESSED, load_countries, load_hs_codes, load_settings
+from src.utils.config import PROCESSED, ROOT, load_countries, load_hs_codes, load_settings
 from src.utils.logging_config import setup_logging
 
 log = logging.getLogger("run")
+
+# Stage contract: (needs network, required inputs relative to the project root, outputs). Checked before a stage runs,
+# so a missing input fails with the stage that produces it instead of a traceback. "{snapshot}" is settings snapshot_id.
+STAGES = {
+    "refs": (True, [], ["data/raw/reference/", "data/processed/reporter_code_check.csv", "data/processed/hs_edition_check.csv"]),
+    "availability": (True, [], ["data/raw/un_comtrade/{snapshot}/availability/"]),
+    "pilot": (True, [], ["data/raw/un_comtrade/{snapshot}/bilateral/ (KGZ)"]),
+    "audit": (True, [], ["data/raw/un_comtrade/{snapshot}/world_audit/"]),
+    "external": (True, [], ["data/raw/{oil_prices,gpr,fx,macroeconomic}/", "data/processed/ext_*.parquet"]),
+    "process": (False, ["data/raw/un_comtrade/{snapshot}/manifest.jsonl"], ["data/processed/", "data/analytical/"]),
+    "panel": (True, ["reports/country_coverage_report.csv"], ["data/raw/un_comtrade/{snapshot}/bilateral/"]),
+    "reports": (False, ["data/analytical/dataset_b_monthly.parquet"], ["reports/*.md", "reports/series_eligibility.csv"]),
+    "validation_pull": (True, [], ["data/raw/un_comtrade/{snapshot}/{mirror_russia,annual_world,kgz_all_goods}/"]),
+    "phase2": (False, ["data/analytical/dataset_b_monthly.parquet", "data/processed/raw_bilateral_records.parquet",
+                       "reports/series_eligibility.csv"], ["data/research/", "docs/*.md (generated)", "reports/phase2/"]),
+    "events": (False, ["data/research/petroleum_imports_monthly.parquet", "reports/series_eligibility.csv", "config/shock_events.csv"],
+               ["reports/phase2/event_validation.md"]),
+    "features": (False, ["data/research/petroleum_imports_monthly.parquet", "data/research/external_indicators_monthly.parquet",
+                         "data/research/country_product_coverage.csv", "reports/series_eligibility.csv"], ["data/modeling/features.parquet"]),
+    "backtest": (False, ["data/modeling/features.parquet"], ["data/modeling/forecasts_raw.parquet"]),
+    "evaluate": (False, ["data/modeling/forecasts_raw.parquet", "data/modeling/features.parquet"],
+                 ["data/modeling/forecasts.parquet", "reports/phase3/"]),
+    "vintage_pull": (True, [], ["data/raw/un_comtrade/<vintage.snapshot_id>/"]),
+    "vintage": (False, ["data/raw/un_comtrade/{snapshot}/manifest.jsonl"], ["reports/phase3/vintage_comparison.md"]),
+    "load": (False, ["data/research/petroleum_imports_monthly.parquet"], ["PostgreSQL (DATABASE_URL)"]),
+    "verify_data": (False, [], ["stdout", "optional --json report"]),
+    "reproduce": (False, ["data/modeling/forecasts_raw.parquet", "data/research/petroleum_imports_monthly.parquet"],
+                  ["data/reproduction/<timestamp>/", "reports/engineering/reproduction_check.md"]),
+    "stages": (False, [], ["stdout"]),
+}
+PRODUCER = {"data/raw/un_comtrade": "the frozen data bundle (docs/data_integrity.md) or the online stages",
+            "data/analytical": "process", "data/processed": "process", "reports/series_eligibility.csv": "reports",
+            "reports/country_coverage_report.csv": "process", "data/research": "phase2 (or the frozen data bundle)",
+            "data/modeling/features.parquet": "features", "data/modeling/forecasts_raw.parquet": "backtest (or the frozen data bundle)"}
+
+
+def missing_inputs(stage, settings):
+    out = []
+    for rel in STAGES[stage][1]:
+        rel = rel.replace("{snapshot}", settings["snapshot_id"])
+        if not (ROOT / rel).exists():
+            src = next((v for k, v in PRODUCER.items() if rel.startswith(k)), "an earlier stage")
+            out.append(f"{rel} (produced by: {src})")
+    return out
+
+
+def git_commit():
+    try:
+        return subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True, timeout=10).stdout.strip() or None
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def record_run(entry):
+    (ROOT / "logs").mkdir(exist_ok=True)
+    with open(ROOT / "logs" / "stage_runs.jsonl", "a", encoding="utf-8") as f:
+        f.write(json.dumps(entry, default=str) + "\n")
 
 
 def run_tasks(client, dataset, tasks, label):
@@ -127,15 +194,54 @@ def live_origin(settings):
     return (pd.Timestamp(settings["snapshot_id"]).to_period("M") - 1).to_timestamp()
 
 
+def print_stages(settings):
+    for name, (net, ins, outs) in STAGES.items():
+        print(f"{name:<16} {'online ' if net else 'offline'}  in: {', '.join(ins).replace('{snapshot}', settings['snapshot_id']) or '-'}")
+        print(f"{'':<25}out: {', '.join(outs).replace('{snapshot}', settings['snapshot_id'])}")
+
+
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage")
-    parser.add_argument("--only", help="comma-separated model names for the backtest stage")
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("stage", choices=list(STAGES))
+    parser.add_argument("--only", help="comma-separated model names for the backtest stage (reproduce: models to re-run in the sandbox)")
     parser.add_argument("--sensitivity", help="named sensitivity from settings modeling.sensitivities (features, backtest, evaluate); default = v1.0 run")
+    parser.add_argument("--offline", action="store_true", help="refuse stages that need network access (reproduction mode)")
+    parser.add_argument("--scope", default="all", choices=["all", "research", "raw", "modeling", "content"], help="verify_data: what to check")
+    parser.add_argument("--json", help="verify_data: also write the result as JSON to this path")
     args = parser.parse_args()
     stage = args.stage
     settings = load_settings()  # loads .env first, so the log filter knows the keys to mask
+    if stage == "stages":
+        print_stages(settings)
+        return 0
     setup_logging(stage)
+    if args.offline and STAGES[stage][0]:
+        log.error("stage %s calls an external API and --offline was given; run it without --offline (online / data refresh mode)", stage)
+        return 2
+    missing = missing_inputs(stage, settings)
+    if missing:
+        log.error("stage %s cannot start; missing inputs:\n  %s", stage, "\n  ".join(missing))
+        return 2
+    t0, started = time.perf_counter(), datetime.now(timezone.utc)
+    entry = {"stage": stage, "args": {k: v for k, v in vars(args).items() if k != "stage" and v not in (None, False)},
+             "started_at": started.isoformat(timespec="seconds"), "snapshot_id": settings["snapshot_id"],
+             "rules_version": settings.get("modeling", {}).get("rules_version"), "git_commit": git_commit(),
+             "python": platform.python_version(), "platform": platform.platform()}
+    code = 1
+    try:
+        code = dispatch(stage, args, settings) or 0
+        return code
+    except FileNotFoundError as e:
+        log.error("stage %s failed: input file not found: %s. Run `python run.py stages` to see which stage produces it.", stage, e.filename or e)
+        code = 2
+        return code
+    finally:
+        entry.update(seconds=round(time.perf_counter() - t0, 1), exit_code=code)
+        record_run(entry)
+        log.info("stage %s finished in %.1fs with exit code %s", stage, entry["seconds"], code)
+
+
+def dispatch(stage, args, settings):
     stages = {"refs": stage_refs, "availability": stage_availability, "pilot": stage_pilot, "audit": stage_audit, "panel": stage_panel, "validation_pull": stage_validation_pull}
     if stage == "external":
         from src.ingestion.external_data_client import collect_all
@@ -171,9 +277,15 @@ def main():
     elif stage == "load":
         from src.database.load import load_all
         load_all()
+    elif stage == "verify_data":
+        from src.research.verify import run as run_verify
+        return run_verify(settings, scope=args.scope, json_path=args.json)
+    elif stage == "reproduce":
+        from src.modeling.reproduce import run as run_reproduce
+        return run_reproduce(settings, live_origin(settings), models=args.only.split(",") if args.only else None)
     else:
         stages[stage](settings)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

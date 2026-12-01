@@ -1,8 +1,13 @@
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
+import pytest
 
 from src.ingestion.comtrade_client import ComtradeClient, task_id
 from src.preprocessing.cleaning import resolve_mass
+
+pytestmark = pytest.mark.unit
 
 
 def row(net, qty, unit="kg", value=100.0, alt=0.0, alt_unit="N/A"):
@@ -68,3 +73,16 @@ def test_task_id_is_stable_and_param_sensitive():
     a = {"reporterCode": 417, "period": "201501", "flowCode": "M"}
     assert task_id("d", a) == task_id("d", dict(reversed(list(a.items()))))
     assert task_id("d", a) != task_id("d", {**a, "flowCode": "X"})
+
+
+def test_snapshot_lock_blocks_a_second_process(tmp_path):
+    """Two processes must not download into one snapshot at the same time (cause of duplicate manifest records)."""
+    import subprocess
+    import sys
+    from src.ingestion.comtrade_client import lock_snapshot
+    lock_snapshot(tmp_path, "2099-01-01")
+    assert lock_snapshot(tmp_path, "2099-01-01") is lock_snapshot(tmp_path, "2099-01-01")   # same process: re-entrant
+    code = ("import sys; from pathlib import Path; from src.ingestion.comtrade_client import lock_snapshot, SnapshotBusy\n"
+            "try:\n    lock_snapshot(Path(sys.argv[1]), '2099-01-01')\nexcept SnapshotBusy:\n    sys.exit(3)\n")
+    r = subprocess.run([sys.executable, "-c", code, str(tmp_path)], cwd=Path(__file__).resolve().parents[1])
+    assert r.returncode == 3

@@ -1,4 +1,5 @@
-# Runtime dependencies of the risk monitor only (the research pipeline needs requirements.txt)
+# Runtime dependencies of the risk monitor only (API + dashboard; the research pipeline needs requirements.txt).
+# Pinned in requirements-monitor.lock, which the Docker image installs.
 pandas>=2.1
 numpy>=1.26
 pyarrow>=15

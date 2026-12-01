@@ -1,0 +1,427 @@
+{
+ "dataset_version": "1.0.0",
+ "snapshot_id": "2026-11-02",
+ "dataset_snapshot": "2026-11-02",
+ "built_on": "2026-11-02",
+ "rules_version": "1.0",
+ "scope": "all",
+ "files_checked": 1181,
+ "valid": 1108,
+ "missing": 0,
+ "checksum_mismatches": 0,
+ "eol_only": 0,
+ "duplicate_records": 73,
+ "status": "PASS_WITH_WARNINGS",
+ "sections": {
+  "research": {
+   "checked": 8,
+   "statuses": {
+    "ok": 8
+   },
+   "critical": false,
+   "notes": [],
+   "problems": []
+  },
+  "raw": {
+   "checked": 1163,
+   "statuses": {
+    "ok": 1090,
+    "duplicate_record": 73
+   },
+   "critical": false,
+   "notes": [
+    "snapshot 2026-11-02 (active): 878 stored responses (878 manifest records), 799 with records, 79 stored empty answers (zero records returned, not missing data)",
+    "snapshot 2026-11-25 (other vintage, read-only): 264 stored responses (337 manifest records), 244 with records, 20 stored empty answers (zero records returned, not missing data), 73 duplicate manifest records from concurrent downloads"
+   ],
+   "problems": [
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_600_202601_62b63a6a73.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_646_201501_820ba02ff6.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_646_201601_3d2570373d.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_646_201701_4740e19b89.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_646_201801_a554a7e729.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_646_201901_2f0f56ba32.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_646_202001_1a474ea71e.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_646_202101_498f64d828.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_646_202201_29914bc44c.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_646_202301_4f44e0facc.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_646_202401_9890843b9c.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_646_202501_c2c118d40d.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_646_202601_69881aa3bc.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_688_201501_34c44d43ed.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_688_201601_765f56514c.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_688_201701_f368a72e8b.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_688_201801_fccf311724.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_688_201901_1c3a109025.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_688_202001_e752dc1249.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_688_202101_6af0b1f71f.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_688_202201_121a823245.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_688_202301_78abb43c71.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_688_202401_4acf43d907.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_688_202501_202c3035d1.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_688_202601_427a402686.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_703_201501_a98da2f100.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_703_201601_2888f10e58.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_703_201701_1624ab10bd.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_703_201801_b5d440b490.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_703_201901_c1363d8e10.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_703_202001_693e280224.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_703_202101_d71d4e7d5c.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_703_202201_956382c2f0.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_703_202301_80989d923e.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_703_202401_28a8fae6aa.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_703_202501_08537bf827.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_703_202601_53e837b3ae.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_860_201501_cc6d1c7bd2.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_860_201601_8d68f0d437.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_860_201701_64fd164ed1.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_860_201801_d3a8d19c78.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_860_201901_d80c32cb53.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_860_202001_560217729c.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_860_202101_b2ceb9b59a.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_860_202201_fce91ec382.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_860_202301_0473a5e6c0.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_860_202401_be66b98a64.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_860_202501_9964be8eb1.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_860_202601_b5ab74ab21.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_894_201501_ca15ff090e.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_894_201601_2a157ae9af.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_894_201701_70e0ca7d67.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_894_201801_7d46fcf033.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_894_201901_3e32ecda67.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_894_202001_f197e298de.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_894_202101_ab7fa351e6.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_894_202201_6c3e8ccd93.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_894_202301_ae604c2651.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_894_202401_ffae5e7bb0.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_894_202501_e5f622321c.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_894_202601_0ad8da7100.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_716_201501_185b310414.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_716_201601_04679df1d5.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_716_201701_a9b3774d51.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_716_201801_ae8f37b402.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_716_201901_0761678020.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_716_202001_e13a289af6.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_716_202101_66140c59eb.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_716_202201_02e104ab3f.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_716_202301_933d6ce279.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_716_202401_6fd8cafd60.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_716_202501_e68c96bbb9.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    },
+    {
+     "path": "data/raw/un_comtrade/2026-11-25/bilateral/bilateral_716_202601_4ef0a7cb4f.json",
+     "status": "duplicate_record",
+     "note": "2 manifest records, file matches one, equal row counts"
+    }
+   ]
+  },
+  "modeling": {
+   "checked": 10,
+   "statuses": {
+    "ok": 10
+   },
+   "critical": false,
+   "notes": [
+    "record: rules_version 1.0, recorded 2026-12-02"
+   ],
+   "problems": []
+  },
+  "content": {
+   "checked": 1,
+   "statuses": {
+    "ok": 1
+   },
+   "critical": false,
+   "notes": [
+    "42140 series-months: 19874 with mass, 22266 missing (by reason: outside_reporting_span 16744, no_record_in_published_month 3683, reporting_interruption 1155, mass_rejected_by_check 505, value_reported_mass_missing 179); zero values: 0"
+   ],
+   "problems": []
+  }
+ }
+}

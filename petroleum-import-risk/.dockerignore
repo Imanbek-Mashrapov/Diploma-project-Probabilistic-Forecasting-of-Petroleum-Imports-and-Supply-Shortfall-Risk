@@ -7,3 +7,6 @@ notebooks
 deliverables
 **/__pycache__
 .pytest_cache
+dist
+tools
+tests

@@ -1,21 +1,31 @@
-"""API tests for the risk monitor. Need the Phase 3 outputs (python run.py features / backtest / evaluate)."""
+"""Monitor API against the REAL Phase 2/3 outputs (integration). Fails, never skips, when they are missing.
+
+Synthetic-fixture API tests that run on a fresh clone are in test_monitor_api.py.
+"""
 import pytest
 
-from src.modeling import panel as pn
+from tests.conftest import require_artifacts
 
-pytestmark = pytest.mark.skipif(not (pn.MODELING / "forecasts.parquet").exists(), reason="run the Phase 3 stages first")
+pytestmark = pytest.mark.integration
 
 
 @pytest.fixture(scope="module")
 def client():
+    require_artifacts(("data/modeling/forecasts.parquet", "python run.py evaluate (or the frozen data bundle)"),
+                      ("data/modeling/features.parquet", "python run.py features"),
+                      ("data/research/petroleum_imports_monthly.parquet", "python run.py phase2 (or the frozen data bundle)"),
+                      ("data/research/petroleum_imports_bilateral.parquet", "python run.py phase2 (or the frozen data bundle)"))
     from fastapi.testclient import TestClient
+    from src.monitor import service as svc
     from src.monitor.api import app
+    svc.clear_caches()
     return TestClient(app)
 
 
 def test_health_reports_latest_origin(client):
     r = client.get("/health")
     assert r.status_code == 200 and r.json()["status"] == "ok"
+    assert r.json()["synthetic"] is False and r.json()["dataset_version"] == "1.0.0"
 
 
 def test_risk_table_probabilities_are_valid_and_sorted(client):
@@ -58,6 +68,7 @@ def test_events_for_kyrgyzstan_include_2026_crisis(client):
     assert "KGZ_2026_SUPPLY_CRISIS" in ids
 
 
+@pytest.mark.unit
 def test_no_user_facing_shortfall_risk_wording():
     from pathlib import Path
     for f in (Path(__file__).resolve().parents[1] / "src" / "monitor").glob("*.py"):

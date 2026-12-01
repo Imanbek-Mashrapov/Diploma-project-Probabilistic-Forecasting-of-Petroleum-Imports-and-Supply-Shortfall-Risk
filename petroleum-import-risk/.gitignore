@@ -19,3 +19,5 @@ deliverables/**/*.pptx
 .claude/
 ~$*
 data/modeling/
+data/reproduction/
+dist/
