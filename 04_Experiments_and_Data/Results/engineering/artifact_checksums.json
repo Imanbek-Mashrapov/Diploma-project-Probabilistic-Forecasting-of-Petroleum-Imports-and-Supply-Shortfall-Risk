@@ -1,0 +1,47 @@
+{
+ "rules_version": "1.0",
+ "snapshot_id": "2026-11-02",
+ "recorded_on": "2026-12-02",
+ "files": {
+  "Datasets/modeling/features.parquet": {
+   "bytes": 1549250,
+   "sha256": "4bde0326fc79db65181765e888e5192419b9392dfacfa913a38cb0c2a7733db4"
+  },
+  "Datasets/modeling/forecasts_raw.parquet": {
+   "bytes": 8548803,
+   "sha256": "dc3f40bb4a4d5d06a5b05fbd2365b44faf48bd84788fef317a117aaaef1b5d2e"
+  },
+  "Datasets/modeling/forecasts.parquet": {
+   "bytes": 30576205,
+   "sha256": "eec2d52ccd28e84b9c1faa4172dd615b5dbda879340b4979836b3f5f4bbf6b52"
+  },
+  "Datasets/analytical/dataset_a_bilateral.parquet": {
+   "bytes": 13683430,
+   "sha256": "a3a5a0f4b42bc2832a27fd05d2c584159c57476bcf2f0c2f6311f86847f76a1b"
+  },
+  "Datasets/analytical/dataset_b_monthly.parquet": {
+   "bytes": 3716034,
+   "sha256": "356970111e33a5bb6d89fc44e2e0f3b3b08752927af7109ef9524678d7a032eb"
+  },
+  "Datasets/analytical/dataset_c_country_annual.parquet": {
+   "bytes": 39533,
+   "sha256": "8532b2dd9ddff8f243a7a6ee77fea1dbeae588bae705fa4a03a538ddae0ccada"
+  },
+  "Datasets/analytical/dataset_c_country_monthly.parquet": {
+   "bytes": 129966,
+   "sha256": "b60bf567c5bfe8475fc62c76e675c86b45ccdb3a8d19a80cde66eaa8fad5a38a"
+  },
+  "Datasets/analytical/dataset_c_global_monthly.parquet": {
+   "bytes": 19990,
+   "sha256": "0b692d81207599a3437daba054004cf9ac94a008af525285870a0eaee3040146"
+  },
+  "Datasets/analytical/dataset_d_integrated.parquet": {
+   "bytes": 492865,
+   "sha256": "ec0cd7437954b79860cc7c676828aead37721817bc7aa282f283848363c6f446"
+  },
+  "Datasets/analytical/supplier_concentration.parquet": {
+   "bytes": 410731,
+   "sha256": "324aa70bb60e94ff260fa9a9ce3b7208664e64ea72e47a66d388145bc96e3f30"
+  }
+ }
+}

@@ -1,0 +1,14 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.sql text eol=lf
+*.yaml text eol=lf
+*.csv text eol=lf
+*.xlsx binary
+*.xls binary
+*.png binary
+*.parquet binary
+# Byte-exact: Datasets/research/VERSION.json records the SHA-256 of these files as written (CRLF on Windows).
+# Normalising their line endings would change the bytes and break the recorded checksums on a fresh clone.
+Datasets/research/*.csv -text
+Datasets/research/VERSION.json -text

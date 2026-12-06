@@ -9,8 +9,11 @@ __pycache__/
 .env
 ~$*
 .claude/settings.local.json
-research/literature_review/papers/**/*.pdf
-petroleum-import-risk/COMMIT_PLAN.md
+02_Research_Paper/Literature_Review/papers/**/*.pdf
+02_Research_Paper/Archive/*.zip
+02_Research_Paper/Archive/*.pdf
+02_Research_Paper/Archive/*.pptx
+04_Experiments_and_Data/COMMIT_PLAN.md
 .claude/CLAUDE.md
 .claude/spec.md
 .claude

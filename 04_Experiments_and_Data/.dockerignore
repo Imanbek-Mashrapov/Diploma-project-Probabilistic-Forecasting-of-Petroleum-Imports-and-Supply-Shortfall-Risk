@@ -1,0 +1,13 @@
+.venv
+.env
+Datasets
+Results
+Figures
+Pilot_Evidence
+logs
+notebooks
+**/__pycache__
+.pytest_cache
+dist
+tools
+tests

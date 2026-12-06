@@ -1,0 +1,20 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+logs/
+.ipynb_checkpoints/
+.pytest_cache/
+# Raw snapshots and derived data are regenerable; keep them out of Git unless you decide otherwise
+Datasets/raw/un_comtrade/
+Datasets/processed/
+Datasets/analytical/
+Datasets/raw/*
+!Datasets/raw/energy_balance/
+!Datasets/raw/official_kg/
+Datasets/research/*.parquet
+.claude/
+~$*
+Datasets/modeling/
+Datasets/reproduction/
+Datasets/bundles/
