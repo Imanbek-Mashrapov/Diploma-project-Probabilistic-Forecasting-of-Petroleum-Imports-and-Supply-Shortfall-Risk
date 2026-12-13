@@ -360,9 +360,9 @@ seasonal baseline; lower ratio = higher risk), built only from data released by 
 
 ### R2: strata by import dominance
 
-**The split uses the provisional importer type, which is hand-assigned and unsourced** (`Results/phase2/unresolved_issues.md` item 4).
-"Import-dominant" = provisional `strict_importer` (imports assumed to be the dominant source of supply); "other" = provisional producer or
-refiner. Only Kyrgyzstan has a supply balance in the data, so dominance is not verified for any other series. Episodes are runs of
+The split uses the importer type in `config/countries.csv`, sourced from the UN Energy Statistics Database since rules v1.1
+(`Results/phase2/importer_type_unsd.md`; decision log 2026-12-13). "Import-dominant" = `strict_importer`: net imports of motor gasoline
+and gas/diesel oil at least 0.90 of supply over 2015-2024; "other" = producer or refiner. The measure is annual and national. Episodes are runs of
 consecutive-origin positives within a series (overlapping three-month windows make positives cluster, so episodes, not positives, show the
 effective number of events).
 
@@ -372,7 +372,7 @@ effective number of events).
 | import_dominant | 10 | 386 | 12 | 0.031 | 3 | 7 |
 | other | 12 | 475 | 52 | 0.109 | 9 | 21 |
 
-**Import-dominant series (provisional, unsourced)**
+**Import-dominant series (UNSD-sourced type)**
 
 | Benchmark | Cases | Positives | PR-AUC LightGBM | PR-AUC benchmark | Difference (95% CI) | p (one-sided) | Recall@10% LightGBM | Recall@10% benchmark |
 |---|---|---|---|---|---|---|---|---|
@@ -384,7 +384,7 @@ effective number of events).
 | Persistence (last visible Q/B) | 386 | 12 | 0.137 | 0.097 | +0.040 (-0.027 to +0.193) | 0.102 | 0.42 | 0.25 |
 | HHI ranking | 386 | 12 | 0.137 | 0.041 | +0.096 (-0.022 to +0.260) | 0.044 | 0.42 | 0.08 |
 
-**Other series (provisional producer / refiner, unsourced)**
+**Other series (producer / refiner)**
 
 | Benchmark | Cases | Positives | PR-AUC LightGBM | PR-AUC benchmark | Difference (95% CI) | p (one-sided) | Recall@10% LightGBM | Recall@10% benchmark |
 |---|---|---|---|---|---|---|---|---|

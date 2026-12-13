@@ -4,9 +4,9 @@ R1: on the Tier-1 sum3 cases of H4, compare the PR-AUC and recall at the alert b
 shortfall probability with (a) the shortfall probabilities of the local baselines and (b) a persistence rule (last
 visible 3-month Q/B at the origin, lower = riskier). Differences use the same moving-block bootstrap as H4
 (blocks of 6 origins, 2000 resamples, seed 0) on the cases both scores cover.
-R2: the same comparison, and H4 against the HHI ranking, separately for series whose importer type is provisionally
-"strict_importer" (imports assumed to be the dominant source of supply) and for the rest. The type is hand-assigned
-and unsourced (Results/phase2/unresolved_issues.md item 4); only Kyrgyzstan has a supply balance.
+R2: the same comparison, and H4 against the HHI ranking, separately for series whose importer type is
+"strict_importer" (imports are the dominant source of supply) and for the rest. Since rules v1.1 the type is sourced
+from the UN Energy Statistics Database (run.py importer_type; decision log 2026-12-13).
 """
 import numpy as np
 import pandas as pd
