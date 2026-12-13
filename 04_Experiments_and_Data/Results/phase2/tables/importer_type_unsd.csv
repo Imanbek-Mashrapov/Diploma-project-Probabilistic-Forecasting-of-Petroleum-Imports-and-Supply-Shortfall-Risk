@@ -1,0 +1,44 @@
+iso3,country,in_model_panel,type_hand_assigned,years,production_kt,imports_kt,exports_kt,supply_kt,crude_production_kt_per_year,import_share_of_sources,net_import_share,type_unsd,agrees
+KGZ,Kyrgyzstan,True,strict_importer,10,2068.0,10960.0,222.0,12578.0,227.0,0.841264967761744,0.8537128319287645,producer,False
+AFG,Afghanistan,False,strict_importer,10,788.0,14769.0,0.0,15350.0,28.7,0.9493475605836601,0.9621498371335505,strict_importer,True
+ARM,Armenia,True,strict_importer,10,0.0,3374.0,1.0,3370.0,0.0,1.0,1.0008902077151336,strict_importer,True
+AZE,Azerbaijan,True,producer,10,35264.0,1792.0,8710.0,28225.0,31875.5,0.04835924006908463,-0.24510186005314438,producer,True
+KAZ,Kazakhstan,True,producer,10,91315.0,7655.0,1985.0,97895.0,74688.4,0.07734667070829544,0.05791919914193779,producer,True
+TJK,Tajikistan,False,strict_importer,10,80.0,5562.0,0.0,5638.0,21.8,0.9858206309819213,0.9865200425682866,strict_importer,True
+TKM,Turkmenistan,False,producer,10,47898.0,0.0,19419.0,28478.0,9562.7,0.0,-0.681894795982864,producer,True
+UZB,Uzbekistan,True,producer,10,22253.0,3103.0,562.0,24646.0,793.6,0.1223773465846348,0.1030998945062079,producer,True
+MNG,Mongolia,False,strict_importer,10,0.0,15598.0,0.0,15598.0,727.5,1.0,1.0,strict_importer,True
+BTN,Bhutan,False,strict_importer,10,0.0,1543.0,0.0,1543.0,0.0,1.0,1.0,strict_importer,True
+NPL,Nepal,False,strict_importer,10,0.0,16377.0,0.0,15895.0,0.0,1.0,1.0303240012582573,strict_importer,True
+LAO,Lao PDR,True,strict_importer,10,0.0,9032.0,0.0,9032.0,0.0,1.0,1.0,strict_importer,True
+BOL,Bolivia,True,producer,10,15603.0,16592.0,0.0,32209.0,1760.7,0.5153595278769996,0.5151355211276352,producer,True
+PRY,Paraguay,True,strict_importer,10,0.0,22715.0,0.0,25284.0,0.0,1.0,0.8983942414174972,refiner,False
+BWA,Botswana,False,strict_importer,10,0.0,9504.0,0.0,9504.0,0.0,1.0,1.0,strict_importer,True
+BFA,Burkina Faso,True,strict_importer,10,0.0,11162.0,0.0,10907.0,0.0,1.0,1.0233794810672046,strict_importer,True
+BDI,Burundi,True,strict_importer,10,0.0,1703.0,0.0,1703.0,0.0,1.0,1.0,strict_importer,True
+CAF,Central African Republic,False,strict_importer,10,0.0,888.0,0.0,897.0,0.0,1.0,0.9899665551839465,strict_importer,True
+TCD,Chad,False,producer,10,5329.0,151.0,73.0,5407.0,6925.1,0.027554744525547445,0.014425744405400407,producer,True
+SWZ,Eswatini,False,strict_importer,10,0.0,2658.0,0.0,2658.0,0.0,1.0,1.0,strict_importer,True
+ETH,Ethiopia,False,strict_importer,10,0.0,30561.0,0.0,30571.0,0.0,1.0,0.9996728926106441,strict_importer,True
+LSO,Lesotho,False,strict_importer,10,0.0,1873.0,0.0,1873.0,0.0,1.0,1.0,strict_importer,True
+MWI,Malawi,False,strict_importer,10,0.0,4096.0,0.0,4200.0,0.0,1.0,0.9752380952380952,strict_importer,True
+MLI,Mali,False,strict_importer,10,0.0,15172.0,10.0,15172.0,0.0,1.0,0.9993408911152122,strict_importer,True
+NER,Niger,False,producer,10,6790.0,571.0,1954.0,5429.0,1050.3,0.07757098220350496,-0.2547430466015841,producer,True
+RWA,Rwanda,True,strict_importer,10,0.0,3203.0,0.0,3203.0,0.0,1.0,1.0,strict_importer,True
+SSD,South Sudan,False,producer,10,138.0,5853.0,0.0,5991.0,7367.9,0.9769654481722584,0.9769654481722584,strict_importer,False
+UGA,Uganda,False,strict_importer,10,0.0,16134.0,0.0,16127.0,0.0,1.0,1.000434054690891,strict_importer,True
+ZMB,Zambia,True,refiner,10,2244.0,11183.0,0.0,13427.0,0.0,0.832874059730394,0.832874059730394,refiner,True
+ZWE,Zimbabwe,True,strict_importer,10,0.0,11758.0,0.0,11759.0,0.0,1.0,0.9999149587549961,strict_importer,True
+MDA,Moldova,True,strict_importer,10,13.0,8147.0,319.0,7817.0,4.9,0.998406862745098,1.0014071894588716,strict_importer,True
+MKD,North Macedonia,True,strict_importer,10,0.0,8136.0,665.0,7399.0,0.0,1.0,1.009731044735775,strict_importer,True
+AND,Andorra,True,strict_importer,10,0.0,1429.0,0.0,1429.0,0.0,1.0,1.0,strict_importer,True
+AUT,Austria,False,refiner,10,51288.0,55796.0,18288.0,91794.0,615.4,0.5210488961936424,0.4086105845697976,producer,False
+BLR,Belarus,False,refiner,10,97132.0,2286.0,59344.0,39597.0,1632.4,0.022993824056005956,-1.440967750082077,producer,False
+CZE,Czechia,True,refiner,10,44834.0,31190.0,13967.0,66074.0,93.4,0.4102651794170262,0.2606622877379907,refiner,True
+HUN,Hungary,True,refiner,10,40904.0,25003.0,16497.0,50935.0,839.0,0.37936789718846253,0.16699715323451458,producer,False
+LIE,Liechtenstein,False,strict_importer,0,,,,,0.0,,,unclassified,
+LUX,Luxembourg,True,strict_importer,10,0.0,20464.0,10.0,20487.0,0.0,1.0,0.9983892224337385,strict_importer,True
+SMR,San Marino,False,strict_importer,0,,,,,0.0,,,unclassified,
+SRB,Serbia,True,refiner,10,21191.0,5968.0,3427.0,23439.0,860.2,0.21974299495563165,0.10840906182004352,producer,False
+SVK,Slovakia,True,refiner,10,39158.0,11850.0,28226.0,24916.0,4.4,0.23231649937264742,-0.6572483544710226,refiner,True
+CHE,Switzerland,True,refiner,10,22407.0,49741.0,260.0,74533.0,0.0,0.6894300604313356,0.6638804288033489,refiner,True

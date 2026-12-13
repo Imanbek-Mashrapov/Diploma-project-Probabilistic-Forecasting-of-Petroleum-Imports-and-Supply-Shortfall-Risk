@@ -228,7 +228,7 @@ def test_default_run_uses_v10_inputs_and_settings_define_both_variants():
     assert pn.sensitivity_spec(s, None) is None and pn.input_dir(s, None) == pn.MODELING
     assert pn.input_dir(s, "bol_drop_eval") == pn.MODELING  # reuses v1.0 inputs, writes elsewhere
     assert pn.input_dir(s, "bol_excl_2019_21") == pn.data_dir("bol_excl_2019_21")
-    assert s["modeling"]["rules_version"] == "1.0"
+    assert s["modeling"]["rules_version"] == "1.1"  # 1.1 (2026-12-13): sourced importer types only, see decision log
     spec = pn.sensitivity_spec(s, "bol_excl_2019_21")
     assert spec["series"] == ["BOL:middle_incl_blends"] and (spec["start"], spec["end"]) == ("2019-01", "2021-12")
 

@@ -43,7 +43,7 @@ quality:
   partner_vs_world_tolerance: 0.05
 
 modeling:    # Phase 3. Frozen 2026-11-24 as rules v1.0 (see docs/decision_log.md); change only with a log entry
-  rules_version: "1.0"
+  rules_version: "1.1"
   products: {gasoline: gasoline, distillates: middle_incl_blends}
   tiers: {evaluation: ["Tier 1"], training: ["Tier 1", "Tier 2"]}
   first_origin: 201612          # first origin that produces training examples
@@ -76,7 +76,16 @@ vintage:     # second raw Comtrade pull for revision measurement (decision log 2
   hs_codes: [271011, 271012, 271019, 271020]
   flows: "M"
 
+importer_type:   # sourced importer type from the UN Energy Statistics Database (decision log 2026-12-13); validation only
+  snapshot_id: "2026-12-13"
+  commodities: {MO: motor_gasoline, DL: gas_diesel_oil, CR: crude_oil}   # UNdata EDATA commodity codes
+  transactions: {"01": production, "03": imports, "04": exports, "GA": supply}
+  years: [2015, 2024]                  # window over which flows are summed
+  strict_min_net_import_share: 0.90    # (imports - exports) / supply of gasoline + gas/diesel oil
+  producer_min_crude_kt: 100           # mean annual crude production that makes a non-strict country a "producer"
+  min_years: 5                         # years with gasoline and diesel supply needed to classify
+
 monitor:
-  model: lgbm_global            # model whose forecasts the monitor shows
+  model: lgbm_global           # model whose forecasts the monitor shows
   risk_bands: {amber: 0.20, red: 0.40}   # shortfall probability (threshold 0.75) that turns a series amber / red
   history_months: 48

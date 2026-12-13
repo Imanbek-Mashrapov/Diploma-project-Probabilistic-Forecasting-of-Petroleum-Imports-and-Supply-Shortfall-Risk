@@ -150,3 +150,43 @@ rows move in A only, both exploratory and outside the escalation rule: against `
 includes zero in both), and against SARIMA the CI moves above zero (+0.031 to +0.077, lower bound -0.037 to +0.015). A has more positive
 labels (78 against 64) because masking the 2019-2021 months changes the BOL seasonal baseline. Thesis and article text must not
 describe the H4 result as beating the naive or statistical benchmarks: it beats the HHI ranking only.
+
+## 2026-12-13: sourced importer type from the UN Energy Statistics Database (open issue 4); `rules_version` 1.1
+
+**Why:** open issue 4 in `Results/phase2/unresolved_issues.md` and spec section 4: the provisional importer types in
+`config/countries.csv` were set by hand, and the strict-importer ablation and the R2 strata depend on them.
+
+**Source:** UN Energy Statistics Database (UNSD), UNdata dataset EDATA, annual thousand tonnes. The SDMX API
+(data.un.org/WS) returned server errors, so the server-rendered record pages were stored unmodified in
+`Datasets/raw/unsd_energy/2026-12-13/` with a JSONL manifest (`run.py importer_type`, `ETL/ingestion/unsd_energy_client.py`).
+
+**Rule (settings `importer_type`, written before the pages were downloaded):** net import share = (imports - exports) /
+supply of motor gasoline plus gas/diesel oil over 2015-2024; `strict_importer` if at least 0.90; otherwise `producer` if mean
+crude production is at least 100 kt a year, else `refiner`; fewer than 5 years: `unclassified`. The only fix after the
+download was a data one: UNdata codes Switzerland 757, not 756.
+
+**Result:** 18 of 22 panel countries agree (`Results/phase2/importer_type_unsd.md`). For the `strict_importer` flag, which is
+the only part used downstream, two countries change:
+- KGZ: share 0.854 (domestic refining from 2014; matches the NSC balance) -> not strict;
+- PRY: share 0.898, just under the bar; no domestic production, and imports / (imports + production) = 1.000 -> strict under
+  the sensitivity measure. Borderline.
+HUN and SRB move from refiner to producer only because of the coarse crude bar; this split is descriptive.
+
+**Adopted (student decision, 2026-12-13; supervisor review pending with the other v1 rules):** `config/countries.csv`
+now holds the UNSD type for every candidate with UNSD data (new column `importer_type_source`); LIE and SMR, which UNSD does
+not report separately, keep the hand-assigned type. The column keeps its name `importer_type_provisional`. Changes:
+KGZ strict -> producer, PRY strict -> refiner (both in the panel), SSD producer -> strict, AUT, BLR, HUN, SRB refiner -> producer.
+`modeling.rules_version` is 1.1. Rerun offline: `process`, `reports`, `phase2`, `features`, `backtest --only abl_strict_importers`,
+`evaluate`.
+
+**Effect (v1.1 against v1.0):**
+- Research datasets and the feature store: identical (only `importer_type_provisional` changes in `Results/series_eligibility.csv`).
+- Every forecast except `abl_strict_importers`: identical. H1-H4, primary tables and the monitor: unchanged (differences of
+  1e-17 come from row order).
+- `abl_strict_importers` (now 10 import-dominant series instead of 14, evaluated on 390 cases instead of 540): MASE change
+  -0.3% -> +2.8%, pinball change +16.5% -> +18.5%, 80% coverage 0.935 -> 0.954. Training on strict importers alone still does
+  not help them.
+- R2 strata: import-dominant 10 series, 386 cases, 12 positives (was 14, 534, 22); other 12 series, 475 cases, 52 positives
+  (was 8, 327, 42). With 12 positives the import-dominant stratum is too small for firm conclusions. It remains exploratory.
+- `forecasts_raw.parquet` now carries the `crossed_raw` diagnostic for `abl_strict_importers` (the v1.0 archive predates it),
+  so `quantile_crossing.csv` reports 0.20 instead of n/a and `shortfall_cases.csv` has an extra, mostly empty column.

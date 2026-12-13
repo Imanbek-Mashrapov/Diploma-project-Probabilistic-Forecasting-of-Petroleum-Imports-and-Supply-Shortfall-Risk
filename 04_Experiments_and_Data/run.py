@@ -4,6 +4,7 @@ Stages, in order: refs, availability, pilot, audit, panel, external, process, re
 Phase 2: validation_pull, phase2, events
 Phase 3: features, backtest, evaluate (python run.py backtest --only lgbm_global,snaive reruns some models;
   --sensitivity <name> redirects all three to Datasets/modeling/sensitivity/<name>/ and Results/phase3/sensitivity/<name>/)
+Importer type: importer_type (UN Energy Statistics pages -> sourced importer type, validation only)
 Vintage (R3): vintage_pull (raw only, new snapshot), vintage (compare two raw snapshots)
 Engineering: verify_data (integrity of the frozen inputs), reproduce (offline re-run of features + evaluate in a
   sandbox, compared with the frozen outputs), stages (list each stage's inputs and outputs)
@@ -50,6 +51,8 @@ STAGES = {
     "backtest": (False, ["Datasets/modeling/features.parquet"], ["Datasets/modeling/forecasts_raw.parquet"]),
     "evaluate": (False, ["Datasets/modeling/forecasts_raw.parquet", "Datasets/modeling/features.parquet"],
                  ["Datasets/modeling/forecasts.parquet", "Results/phase3/"]),
+    "importer_type": (True, ["Results/series_eligibility.csv"], ["Datasets/raw/unsd_energy/<importer_type.snapshot_id>/",
+                      "Results/phase2/importer_type_unsd.md", "Results/phase2/tables/{importer_type_unsd,unsd_fuel_flows}.csv"]),
     "vintage_pull": (True, [], ["Datasets/raw/un_comtrade/<vintage.snapshot_id>/"]),
     "vintage": (False, ["Datasets/raw/un_comtrade/{snapshot}/manifest.jsonl"], ["Results/phase3/vintage_comparison.md"]),
     "load": (False, ["Datasets/research/petroleum_imports_monthly.parquet"], ["PostgreSQL (DATABASE_URL)"]),
@@ -268,6 +271,9 @@ def dispatch(stage, args, settings):
     elif stage == "evaluate":
         from Models.evaluate import run as run_evaluate
         run_evaluate(settings, sensitivity=args.sensitivity)
+    elif stage == "importer_type":
+        from ETL.ingestion.unsd_energy_client import run as run_importer_type
+        run_importer_type(settings)
     elif stage == "vintage_pull":
         from ETL.research.vintage import pull
         pull(settings)

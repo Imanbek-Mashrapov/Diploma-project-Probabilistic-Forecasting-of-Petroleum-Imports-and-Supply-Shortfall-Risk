@@ -1,44 +1,44 @@
-iso3,name,comtrade_code,group,lldc,importer_type_provisional
-KGZ,Kyrgyzstan,417,focus,1,strict_importer
-AFG,Afghanistan,4,asia_central,1,strict_importer
-ARM,Armenia,51,caucasus,1,strict_importer
-AZE,Azerbaijan,31,caucasus,1,producer
-KAZ,Kazakhstan,398,asia_central,1,producer
-TJK,Tajikistan,762,asia_central,1,strict_importer
-TKM,Turkmenistan,795,asia_central,1,producer
-UZB,Uzbekistan,860,asia_central,1,producer
-MNG,Mongolia,496,asia_east,1,strict_importer
-BTN,Bhutan,64,asia_south,1,strict_importer
-NPL,Nepal,524,asia_south,1,strict_importer
-LAO,Lao PDR,418,asia_se,1,strict_importer
-BOL,Bolivia,68,south_america,1,producer
-PRY,Paraguay,600,south_america,1,strict_importer
-BWA,Botswana,72,africa,1,strict_importer
-BFA,Burkina Faso,854,africa,1,strict_importer
-BDI,Burundi,108,africa,1,strict_importer
-CAF,Central African Republic,140,africa,1,strict_importer
-TCD,Chad,148,africa,1,producer
-SWZ,Eswatini,748,africa,1,strict_importer
-ETH,Ethiopia,231,africa,1,strict_importer
-LSO,Lesotho,426,africa,1,strict_importer
-MWI,Malawi,454,africa,1,strict_importer
-MLI,Mali,466,africa,1,strict_importer
-NER,Niger,562,africa,1,producer
-RWA,Rwanda,646,africa,1,strict_importer
-SSD,South Sudan,728,africa,1,producer
-UGA,Uganda,800,africa,1,strict_importer
-ZMB,Zambia,894,africa,1,refiner
-ZWE,Zimbabwe,716,africa,1,strict_importer
-MDA,Moldova,498,europe,1,strict_importer
-MKD,North Macedonia,807,europe,1,strict_importer
-AND,Andorra,20,europe,0,strict_importer
-AUT,Austria,40,europe,0,refiner
-BLR,Belarus,112,europe,0,refiner
-CZE,Czechia,203,europe,0,refiner
-HUN,Hungary,348,europe,0,refiner
-LIE,Liechtenstein,438,europe,0,strict_importer
-LUX,Luxembourg,442,europe,0,strict_importer
-SMR,San Marino,674,europe,0,strict_importer
-SRB,Serbia,688,europe,0,refiner
-SVK,Slovakia,703,europe,0,refiner
-CHE,Switzerland,757,europe,0,refiner
+iso3,name,comtrade_code,group,lldc,importer_type_provisional,importer_type_source
+KGZ,Kyrgyzstan,417,focus,1,producer,UNSD EDATA 2026-12-13
+AFG,Afghanistan,4,asia_central,1,strict_importer,UNSD EDATA 2026-12-13
+ARM,Armenia,51,caucasus,1,strict_importer,UNSD EDATA 2026-12-13
+AZE,Azerbaijan,31,caucasus,1,producer,UNSD EDATA 2026-12-13
+KAZ,Kazakhstan,398,asia_central,1,producer,UNSD EDATA 2026-12-13
+TJK,Tajikistan,762,asia_central,1,strict_importer,UNSD EDATA 2026-12-13
+TKM,Turkmenistan,795,asia_central,1,producer,UNSD EDATA 2026-12-13
+UZB,Uzbekistan,860,asia_central,1,producer,UNSD EDATA 2026-12-13
+MNG,Mongolia,496,asia_east,1,strict_importer,UNSD EDATA 2026-12-13
+BTN,Bhutan,64,asia_south,1,strict_importer,UNSD EDATA 2026-12-13
+NPL,Nepal,524,asia_south,1,strict_importer,UNSD EDATA 2026-12-13
+LAO,Lao PDR,418,asia_se,1,strict_importer,UNSD EDATA 2026-12-13
+BOL,Bolivia,68,south_america,1,producer,UNSD EDATA 2026-12-13
+PRY,Paraguay,600,south_america,1,refiner,UNSD EDATA 2026-12-13
+BWA,Botswana,72,africa,1,strict_importer,UNSD EDATA 2026-12-13
+BFA,Burkina Faso,854,africa,1,strict_importer,UNSD EDATA 2026-12-13
+BDI,Burundi,108,africa,1,strict_importer,UNSD EDATA 2026-12-13
+CAF,Central African Republic,140,africa,1,strict_importer,UNSD EDATA 2026-12-13
+TCD,Chad,148,africa,1,producer,UNSD EDATA 2026-12-13
+SWZ,Eswatini,748,africa,1,strict_importer,UNSD EDATA 2026-12-13
+ETH,Ethiopia,231,africa,1,strict_importer,UNSD EDATA 2026-12-13
+LSO,Lesotho,426,africa,1,strict_importer,UNSD EDATA 2026-12-13
+MWI,Malawi,454,africa,1,strict_importer,UNSD EDATA 2026-12-13
+MLI,Mali,466,africa,1,strict_importer,UNSD EDATA 2026-12-13
+NER,Niger,562,africa,1,producer,UNSD EDATA 2026-12-13
+RWA,Rwanda,646,africa,1,strict_importer,UNSD EDATA 2026-12-13
+SSD,South Sudan,728,africa,1,strict_importer,UNSD EDATA 2026-12-13
+UGA,Uganda,800,africa,1,strict_importer,UNSD EDATA 2026-12-13
+ZMB,Zambia,894,africa,1,refiner,UNSD EDATA 2026-12-13
+ZWE,Zimbabwe,716,africa,1,strict_importer,UNSD EDATA 2026-12-13
+MDA,Moldova,498,europe,1,strict_importer,UNSD EDATA 2026-12-13
+MKD,North Macedonia,807,europe,1,strict_importer,UNSD EDATA 2026-12-13
+AND,Andorra,20,europe,0,strict_importer,UNSD EDATA 2026-12-13
+AUT,Austria,40,europe,0,producer,UNSD EDATA 2026-12-13
+BLR,Belarus,112,europe,0,producer,UNSD EDATA 2026-12-13
+CZE,Czechia,203,europe,0,refiner,UNSD EDATA 2026-12-13
+HUN,Hungary,348,europe,0,producer,UNSD EDATA 2026-12-13
+LIE,Liechtenstein,438,europe,0,strict_importer,hand-assigned (no UNSD data)
+LUX,Luxembourg,442,europe,0,strict_importer,UNSD EDATA 2026-12-13
+SMR,San Marino,674,europe,0,strict_importer,hand-assigned (no UNSD data)
+SRB,Serbia,688,europe,0,producer,UNSD EDATA 2026-12-13
+SVK,Slovakia,703,europe,0,refiner,UNSD EDATA 2026-12-13
+CHE,Switzerland,757,europe,0,refiner,UNSD EDATA 2026-12-13

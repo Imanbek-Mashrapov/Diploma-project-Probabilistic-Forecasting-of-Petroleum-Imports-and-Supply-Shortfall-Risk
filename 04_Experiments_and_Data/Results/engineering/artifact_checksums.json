@@ -1,19 +1,19 @@
 {
- "rules_version": "1.0",
+ "rules_version": "1.1",
  "snapshot_id": "2026-11-02",
- "recorded_on": "2026-12-02",
+ "recorded_on": "2026-12-13",
  "files": {
   "Datasets/modeling/features.parquet": {
    "bytes": 1549250,
    "sha256": "4bde0326fc79db65181765e888e5192419b9392dfacfa913a38cb0c2a7733db4"
   },
   "Datasets/modeling/forecasts_raw.parquet": {
-   "bytes": 8548803,
-   "sha256": "dc3f40bb4a4d5d06a5b05fbd2365b44faf48bd84788fef317a117aaaef1b5d2e"
+   "bytes": 8550912,
+   "sha256": "33461c9bbd3879d88d9a60e264d1cf6866a6c852d12b42872a0400615c560c65"
   },
   "Datasets/modeling/forecasts.parquet": {
-   "bytes": 30576205,
-   "sha256": "eec2d52ccd28e84b9c1faa4172dd615b5dbda879340b4979836b3f5f4bbf6b52"
+   "bytes": 30600821,
+   "sha256": "6a2c83734a90fb26e9878391d32ad4f6db69122a276eabe08904566087c3daeb"
   },
   "Datasets/analytical/dataset_a_bilateral.parquet": {
    "bytes": 13683430,
