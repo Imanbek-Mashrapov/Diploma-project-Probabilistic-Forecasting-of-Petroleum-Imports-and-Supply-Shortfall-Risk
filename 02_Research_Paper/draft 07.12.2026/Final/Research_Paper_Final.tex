@@ -1,0 +1,1032 @@
+% Compiles with pdfLaTeX (Overleaf default), XeLaTeX or LuaLaTeX. Font: Palatino, as in the AIU thesis template.
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage[a4paper,margin=2.5cm,headheight=15pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{amsmath}
+  \usepackage{newpxtext}
+  \usepackage{newpxmath}
+\else
+  \usepackage{amsmath}
+  \usepackage{fontspec}
+  \usepackage{unicode-math}
+  \setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmathfont{texgyrepagella-math.otf}
+\fi
+\usepackage[english]{babel}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array,booktabs,xltabular}
+\usepackage[font=small,labelfont=bf,labelsep=period,justification=centering]{caption}
+\captionsetup[table]{position=top,justification=raggedright,singlelinecheck=false,skip=4pt}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{microtype}
+\usepackage{xurl}
+\setlength{\emergencystretch}{2.5em}
+\usepackage[hidelinks]{hyperref}
+\definecolor{aiured}{RGB}{139,16,16}
+\hypersetup{colorlinks=true,linkcolor=aiured,urlcolor=aiured,citecolor=aiured}
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\renewcommand{\chaptername}{Chapter}
+\titleformat{\chapter}[display]{\centering\normalfont\bfseries}{\Large\chaptertitlename\ \thechapter}{6pt}{\huge}
+\titleformat{name=\chapter,numberless}[display]{\centering\normalfont\bfseries}{}{0pt}{\huge}
+\titlespacing*{\chapter}{0pt}{0pt}{20pt}
+\titleformat{\section}{\normalfont\fontsize{14}{17}\selectfont\bfseries\raggedright}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\fontsize{12}{15}\selectfont\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\renewcommand{\cftchapfont}{\bfseries}
+\renewcommand{\cftchappagefont}{\bfseries}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforechapskip}{4pt}
+\renewcommand{\cfttoctitlefont}{\normalfont\huge\bfseries}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+\counterwithout{table}{chapter}
+\counterwithout{figure}{chapter}
+\counterwithout{equation}{chapter}
+\newcommand{\placeholder}[1]{\textcolor{aiured}{[#1]}}
+\begin{document}
+\pagenumbering{roman}
+\begin{titlepage}
+\centering
+\vspace*{2.5cm}
+{\Large\textcolor{aiured}{\textsc{Ala-Too International University}}\par}
+\vspace{1.6cm}
+\rule{\linewidth}{0.4pt}\par\vspace{0.4cm}
+{\LARGE\bfseries Probabilistic Forecasting of Petroleum Imports and Supply-Shortfall Risk in Landlocked Economies: Evidence from Kyrgyzstan\par}
+\vspace{0.4cm}\rule{\linewidth}{0.4pt}\par
+\vspace{1.4cm}
+\begin{minipage}[t]{0.45\textwidth}\raggedright\emph{Author:}\\\textcolor{aiured}{Iman \textsc{Mashrapov}}\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}\raggedleft\emph{Supervisor:}\\\placeholder{Supervisor name, title}\end{minipage}
+\vfill
+{\large\emph{A research paper submitted for the diploma project}\par}
+\vspace{0.3cm}
+{\large\emph{in the}\par}
+\vspace{0.3cm}
+{\large\textcolor{aiured}{Applied Mathematics and Informatics Department}\par}
+\vspace{2cm}
+{\large December 7, 2026\par}
+\vspace*{1cm}
+\end{titlepage}
+\setcounter{page}{2}
+\chapter*{Declaration of Authorship}
+\addcontentsline{toc}{chapter}{Declaration of Authorship}
+\noindent I, Iman \textsc{Mashrapov}, declare that this paper titled ``Probabilistic Forecasting of Petroleum Imports and Supply-Shortfall Risk in Landlocked Economies: Evidence from Kyrgyzstan'' and the work presented in it are my own. I confirm that:
+\begin{itemize}[itemsep=3pt]
+\item This work was done wholly or mainly while in candidature for a degree at this University.
+\item Where any part of this paper has previously been submitted for a degree or any other qualification at this University or any other institution, this has been clearly stated.
+\item Where I have consulted the published work of others, this is always clearly attributed.
+\item Where I have quoted from the work of others, the source is always given. With the exception of such quotations, this paper is entirely my own work.
+\item I have acknowledged all main sources of help.
+\item Where the paper is based on work done by myself jointly with others, I have made clear exactly what was done by others and what I have contributed myself.
+\end{itemize}
+\vspace{1.2cm}
+\noindent Signed: \rule{9cm}{0.4pt}\\[1cm]
+\noindent Date: \rule{9.4cm}{0.4pt}
+\clearpage
+\addcontentsline{toc}{chapter}{Abstract}
+\begin{center}
+{\textcolor{aiured}{\textsc{Ala-Too International University}}\par}
+\vspace{0.2cm}
+{\huge\emph{Abstract}\par}
+\vspace{0.2cm}
+{\textcolor{aiured}{Faculty of Engineering and Informatics}\\\textcolor{aiured}{Applied Mathematics and Informatics Department}\par}
+\vspace{0.2cm}{\small BSc\par}\vspace{0.2cm}
+{\bfseries Probabilistic Forecasting of Petroleum Imports and Supply-Shortfall Risk in Landlocked Economies: Evidence from Kyrgyzstan\par}
+\vspace{0.1cm}by Iman \textsc{Mashrapov}
+\end{center}
+\vspace{0.2cm}
+\begin{spacing}{1.25}\noindent Landlocked economies import refined fuel from few suppliers, and customs statistics appear months late. We ask whether monthly imports of gasoline and middle distillates, and the probability of an import-shortfall signal (a three-month mean of recorded imports below 75\% of its seasonal baseline, not an observed physical shortage), can be forecast out of sample from public data. Using UN Comtrade records for 44 series from 22 landlocked economies, we evaluate nine statistical, gradient-boosting and neural models on 22 series from 13 economies over 43 monthly origins in a pseudo-real-time design: release dates decide what is visible, but values are final-vintage. In the main analysis, point accuracy differs little among the better models, and conformal 80\% intervals at three months cover 0.84 to 0.89 of outcomes. Global training, neural networks in shock windows and supplier-and-shock information did not deliver their pre-specified gains (H1-H3). Forecast-based screening ranked signals better than the Herfindahl-Hirschman index (PR-AUC 0.190 against 0.065; base rate 0.074; H4), but not significantly better than simple forecasts or on import-dominant series; raw probabilities overstate risk, and recalibrated ones show no Brier skill. A separate sensitivity analysis correcting a unit error in one Bolivian series changes no verdict but makes exponential smoothing the most accurate point forecaster at one to six months. The signal is a watch-list device, not a shortage probability.\par
+\vspace{0.3cm}
+\noindent\textbf{Keywords:} petroleum imports; probabilistic forecasting; import-shortfall signal; landlocked economies; supplier concentration; Kyrgyzstan\par\end{spacing}
+\vspace{0.4cm}
+\noindent{\small\textbf{Authors and affiliations}\par}
+\begin{spacing}{1.0}\small
+\noindent Iman Mashrapov, Department of Applied Mathematics and Informatics, Faculty of Engineering and Informatics, Ala-Too International University, Bishkek, Kyrgyzstan\par
+\noindent \placeholder{Supervisor name, title}, Department of Applied Mathematics and Informatics, Faculty of Engineering and Informatics, Ala-Too International University, Bishkek, Kyrgyzstan\par
+\noindent Corresponding e-mail: \placeholder{e-mail}\par
+\end{spacing}
+\clearpage
+\begin{spacing}{1.0}
+\tableofcontents
+\end{spacing}
+\vspace{0.6cm}
+\section*{List of Abbreviations}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\begingroup\small\renewcommand{\arraystretch}{1.1}
+\noindent\begin{tabular}{@{}p{1.6cm}p{5.6cm}p{1.6cm}p{5.6cm}@{}}
+\textbf{CI} & Confidence interval & \textbf{LightGBM} & Light gradient boosting machine \\
+\textbf{ETS} & Exponential smoothing (error, trend, seasonal) model & \textbf{MASE} & Mean absolute scaled error \\
+\textbf{GRU} & Gated recurrent unit & \textbf{MLP} & Multilayer perceptron \\
+\textbf{HHI} & Herfindahl-Hirschman index & \textbf{NSC} & National Statistical Committee of the Kyrgyz Republic \\
+\textbf{HLN} & Harvey-Leybourne-Newbold correction of the Diebold-Mariano test & \textbf{PR-AUC} & Area under the precision-recall curve \\
+\textbf{HS} & Harmonized System of commodity classification & \textbf{Q/B} & Ratio of recent three-month imports to their seasonal baseline \\
+\textbf{IEA} & International Energy Agency & \textbf{RQ} & Research question \\
+\textbf{kt} & Thousand tonnes & \textbf{SARIMA} & Seasonal autoregressive integrated moving average \\
+\end{tabular}
+\endgroup
+\clearpage
+\pagenumbering{arabic}
+\chapter{Introduction}
+\section{Research Background}
+A landlocked country receives refined fuel across a neighbouring territory, often from one or two suppliers, so a refinery outage or an export restriction upstream can change what reaches the border within weeks. Kyrgyzstan relies on imports of oil products (International Energy Agency [IEA], 2022); its Fuel and Energy Balance (National Statistical Committee of the Kyrgyz Republic [NSC], 2026) puts net import dependency at 0.77 for gasoline and 0.86 for diesel in 2024. Press reports describe Russia as the main supplier (Kun.uz, 2026), with about 95\% of annual needs historically (Economist.kg, 2026). Russia banned gasoline and diesel exports from 21 September 2023 (Global Trade Alert, 2023) and announced a six-month gasoline ban from March 2024 that exempted Eurasian Economic Union members, Kyrgyzstan among them (Enerdata, 2024). In July 2026 Kyrgyzstan itself banned fuel exports to prevent shortages (Kun.uz, 2026). These reports describe the setting, not measurements.
+
+\section{Problem Statement}
+A planner needs to know how much fuel will cross the border next month and how likely it is that the amount falls well below normal. Customs statistics describe the past: monthly records appear after a lag that differs by country, and for 8 of the 22 countries in the panel the median lag is 200 days or more. Concentration indices give no probability of a fall, and demand models answer a different question. The problem is therefore to produce a calibrated probabilistic forecast of monthly recorded imports of refined products and from it the probability of an import-shortfall signal, a fall of recorded imports over the next three months below a stated share of their seasonal baseline.
+
+\section{Research Gap}
+No study was found that gives a calibrated, release-lag-aware probabilistic benchmark for monthly physical imports of refined products in landlocked economies, or that compares forecast-based with concentration screening outside the Korean case of Kwon and Jeong (2026). The gap is one of application and evaluation, not of method, and absence from our searches does not prove absence.
+
+\section{Research Objectives and Questions}
+The aim is to determine whether monthly imports of refined petroleum in landlocked economies, and the risk of an import-shortfall signal, can be forecast out of sample with calibrated uncertainty from information public on each forecast date (Figure 1), and to compare statistical, tree-based and neural models, the value of pooling, supplier structure and shock information, and forecast-based against concentration screening.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_framework.png}
+\caption{Research framework: from data acquisition to hypothesis testing.}
+\end{figure}
+
+Four research questions, each with a hypothesis fixed before any model was trained, structure the evaluation.
+
+\begin{itemize}[leftmargin=1.25cm,itemsep=2pt,topsep=4pt]
+\item \textbf{RQ1.} Does training one model across countries improve forecasts for Kyrgyzstan against local models? \textbf{H1:} global models reduce the Kyrgyz mean absolute scaled error (MASE) by at least 5\% relative to the best local model at a three-month horizon.
+\item \textbf{RQ2.} Do global neural models outperform gradient boosting, in normal and in shock periods? \textbf{H2:} they do not outperform LightGBM overall, but do in documented shock windows.
+\item \textbf{RQ3.} Do supplier structure and documented shocks add predictive value beyond a series' own history? \textbf{H3:} adding them reduces pinball loss by at least 3\% for series with high supplier concentration.
+\item \textbf{RQ4.} Can forecast-based screening warn of import shortfalls better than screening by supplier concentration? \textbf{H4:} the forecast-based shortfall probability achieves a higher area under the precision-recall curve (PR-AUC) than a ranking by the Herfindahl-Hirschman index (HHI); recall at a fixed 10\% alert budget is a supplementary descriptive measure (operationalisation in Section 3.8).
+\end{itemize}
+\section{Research Contributions}
+The study offers a reproducible route from raw customs records to a release-dated monthly physical target, a benchmark of nine models for accuracy, coverage and probabilistic loss, and an out-of-sample comparison of forecast-based and concentration screening that extends Kwon and Jeong (2026) to physical fuel volumes.
+
+\chapter{Related Work}
+\section{Petroleum Import and Time-Series Forecasting}
+Petroleum forecasting is mostly about demand, not imports: gasoline in Australia (Li et al., 2022), diesel in India (Sharma et al., 2024) and annual oil demand in 30 countries (Zhu, 2023). Studies of imports are mostly explanatory or value-based (Sizza et al., 2025; Santi et al., 2023). Closer to the present design, machine-learning regression outperformed tree-based and traditional methods in nowcasting world trade (Chinn et al., 2026), and a release-calendar-aware network nowcasts oil exports of Norway and Thailand (Intarasat et al., 2026). The evidence concentrates on single countries, annual or value data, point forecasts and demand; no study reviewed here pools landlocked importers.
+
+\section{Probabilistic Forecasting and Global vs Local Models}
+Whether to train one model across many series or one per series is a long-standing question. A global model is not more restrictive than a local one in theory (Montero-Manso \& Hyndman, 2021); simulations suggest that global models cope with many short series and that gradient boosting can match recurrent networks at lower cost (Hewamalage et al., 2022); and trees often beat deep networks on tabular data (Grinsztajn et al., 2022). The benefit depends on how similar the series are: on short cross-country annual panels pooling reduced error by 15\% to 28\%, but the gain reversed under strong heterogeneity (Yolusever, 2026).
+
+A probabilistic forecast should be calibrated and sharp (Gneiting et al., 2007) and scored with strictly proper rules (Gneiting \& Raftery, 2007). Conformalised quantile regression adjusts quantiles without distributional assumptions (Romano et al., 2019), with extensions for time series, where exchangeability fails (Xu \& Xie, 2023; Zaffran et al., 2022). Evaluation should respect time order and scale errors (Tashman, 2000; Bergmeir et al., 2018; Hyndman \& Koehler, 2006), and results can change when only data available at the time are used (Stark \& Croushore, 2002; Agyekum \& Obese, 2026). None of this work concerns monthly refined-fuel imports.
+
+\section{Energy Security, Supplier Concentration and Early-Warning Systems}
+Energy security has many definitions and indicators (Ang et al., 2015). Import-focused measures combine supplier shares, supplier risk and vulnerability, as in an oil vulnerability index (Gupta, 2008) and an early-warning system for oil security in China (Wang et al., 2018). The Herfindahl-Hirschman index of supplier shares is the common core, applied for example to oil and its derivatives in landlocked Serbia (Veselinović \& Radukić, 2021). As a predictor it describes the origin mix, misses volume falls that leave shares unchanged, and gives a ranking, not a probability. Research on landlocked countries centres on trade costs and transit (World Trade Organization, 2021; Athukorala \& Hill, 2023), and energy-security work on Central Asia is mostly descriptive (Akhmetov, 2015). Geopolitical risk indices (Caldara \& Iacoviello, 2022) do not capture disruption that starts in suppliers' refineries and export policy.
+
+The closest early-warning study is that of Kwon and Jeong (2026), who test out of sample whether import concentration or dynamic trade-flow indicators better anticipate supply disruptions in Korean product-level imports. Concentration rankings fell below the base rate for disruption onsets, while boosted rankings of trade-flow indicators captured about 31\% of onsets with a median lead of nine months. That is one maritime, non-fuel-specific economy, and publication lags are not modelled. Probabilistic warnings combining boosted forecasts with a classifier have also been built for renewable-energy shortfalls in Europe (Khan \& Wyrwa, 2025).
+
+\section{Comparative Analysis and Research Gap}
+Table 1 compares the studies closest to the present design.
+
+\begingroup\small\setstretch{1.0}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash\hsize=0.675\hsize}X>{\raggedright\arraybackslash\hsize=0.975\hsize}X>{\raggedright\arraybackslash\hsize=1.200\hsize}X>{\raggedright\arraybackslash\hsize=1.200\hsize}X>{\raggedright\arraybackslash\hsize=0.750\hsize}X>{\raggedright\arraybackslash\hsize=1.200\hsize}X@{}}
+\caption{Comparison of the most relevant studies.}\\
+\toprule
+\textbf{Study} & \textbf{Setting and target} & \textbf{Method} & \textbf{Probabilistic output} & \textbf{Release lags handled} & \textbf{Relevance} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\textit{Table \thetable\ (continued)}}\\
+\toprule
+\textbf{Study} & \textbf{Setting and target} & \textbf{Method} & \textbf{Probabilistic output} & \textbf{Release lags handled} & \textbf{Relevance} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Zhu (2023) & 30 countries, annual oil demand & Statistical models, support vector regression & No & No & Pooled panel, but demand and annual \\
+Sharma et al. (2024) & India, monthly diesel demand & ARIMA-type models, neural networks & No & No & Monthly fuel, demand not imports \\
+Sizza et al. (2025) & Tanzania, petroleum import demand & Distributed-lag and error-correction models & No & No & Import determinants, explanatory \\
+Kwon \& Jeong (2026) & Korea, monthly product imports, disruption onset & Gradient boosting against concentration & Rankings, precision-recall & Not modelled & Nearest prior study for H4 \\
+Intarasat et al. (2026) & Norway, Thailand, oil exports & Deep network & No & Yes (preprint) & Release-calendar masking \\
+Chinn et al. (2026) & World trade, monthly & Machine-learning nowcasting & No & Real-time design (from abstract) & Real-time machine learning for trade \\
+Yolusever (2026) & Cross-country annual panels & Pooled and shrunk models & No & No & Pooling gain reverses with heterogeneity \\
+Khan \& Wyrwa (2025) & Europe, hourly renewable shortfall & Boosting plus classifier & Yes (alarm) & No & Probabilistic warning template \\
+\end{xltabular}
+\endgroup
+
+The gap is one of application and evaluation: petroleum-import forecasting is single-country, annual or value-based and point-only, and the one out-of-sample concentration test is maritime and non-fuel. The methods used here are existing ones.
+
+\chapter{Data and Methodology}
+\section{Data Sources and Dataset}
+The target data are monthly partner-level imports of HS 271011, 271012, 271019 and 271020 from the UN Comtrade API (United Nations Statistics Division, 2026) for 43 candidate landlocked economies, January 2015 to August 2026 (140 months), retrieved on 2 November 2026; a second snapshot of 25 November served only to measure revisions. Release dates come from Comtrade availability listings, which give the date each reporter-month was first published. Table 2 gives each source's role; only Kyrgyzstan has independent validation of physical volumes.
+
+\begingroup\small\setstretch{1.0}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash\hsize=1.320\hsize}X>{\raggedright\arraybackslash\hsize=1.008\hsize}X>{\raggedright\arraybackslash\hsize=0.672\hsize}X@{}}
+\caption{Data sources and their role in validation.}\\
+\toprule
+\textbf{Source} & \textbf{Role in the study} & \textbf{Coverage} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\textit{Table \thetable\ (continued)}}\\
+\toprule
+\textbf{Source} & \textbf{Role in the study} & \textbf{Coverage} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+UN Comtrade monthly partner records & Primary monthly physical import data: targets and supplier shares & All series, 2015-01 to 2026-08 \\
+NSC (2026) Fuel and Energy Balance & Annual physical-volume validation; mean absolute difference 3.7\% for gasoline over complete years since 2018 & Kyrgyzstan only, to 2024 \\
+NSC import tables and monthly express reports & Import value validation & Kyrgyzstan only \\
+Mirror trade statistics (Russian exports to the candidates, 2015-2021) and annual World rows & Record reconciliation & Candidate economies \\
+U.S. Energy Information Administration (n.d.) Brent price, Bank for International Settlements exchange rates, International Monetary Fund consumer prices, Caldara and Iacoviello (2022) geopolitical risk index & Explanatory variables, lagged one or two months & Monthly, to 2026-09 \\
+World Bank (n.d.) World Development Indicators & Descriptive only & Annual, to 2025 \\
+Hand-coded event calendar (37 sourced events) & Shock features and an alternative label & 2015-2026 \\
+\end{xltabular}
+\endgroup
+
+\section{Data Processing and Validation}
+Fixed coverage rules (at least 120 observed months, 85\% of the 140-month window, no gap above six months, data to June 2025 or later, a median of at least 100 tonnes a month) assign series to groups. The 22 evaluation series (11 gasoline, 11 distillates) come from 13 economies, including Kyrgyzstan, the only Central Asian economy with enough data (Table A1); adding training-only series gives 44 series from 22 economies (Table A2). Gasoline is HS 271011 plus 271012. Distillates (271019 plus 271020) are labelled ``middle distillates including blends'', not diesel, because six-digit codes do not separate diesel, jet fuel and fuel oil; for Kyrgyzstan the line includes fuel oil.
+
+Cleaning rules (Figure 2) were fixed before modelling. Mass is net weight, or a kilogram quantity with plausible implied density; litres and value are never converted into mass, and totals sum partner rows. A Brent-deflated unit value below 0.5 times its centred 13-month median removes the mass (89 target series-months across all candidate series); an implausibly high unit value only raises a flag. Absent months are never filled.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_workflow.png}
+\caption{Data processing and validation workflow.}
+\end{figure}
+
+Import value for Kyrgyz gasoline agrees with the national table within 5\% in 2022-2024. An independent review of unit values after the main evaluation found a blind spot in these checks: Bolivian middle distillates for January 2019 to December 2021 carry net weights about 1,000 times too small. Section 4.5 treats it.
+
+\section{Exploratory Data Analysis}
+Seasonality is uneven: Kyrgyz gasoline is seasonal (Kruskal-Wallis H = 33.9, p < 0.001) and Kyrgyz distillates are not (H = 11.2, p = 0.42). Series are volatile and barely co-move (robust standard deviation of monthly log change 0.39 for Kyrgyz gasoline against a panel median of 0.32; median pairwise correlation of year-on-year gasoline changes 0.04), structural breaks fall in every year of the window, and external indicators are weakly related to import changes (median correlations at most 0.13 in absolute value). Little shared movement limits what pooling can borrow.
+
+\section{Feature Engineering}
+Table 3 groups the features; Table B1 gives the full dictionary.
+
+\begingroup\small\setstretch{1.0}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash\hsize=0.645\hsize}X>{\raggedright\arraybackslash\hsize=1.355\hsize}X@{}}
+\caption{Feature categories.}\\
+\toprule
+\textbf{Category} & \textbf{Features} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\textit{Table \thetable\ (continued)}}\\
+\toprule
+\textbf{Category} & \textbf{Features} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Historical & 18 monthly lags, last visible value, mean of the last three, same-month values one and two years back, age of the last visible month, volatility \\
+Supplier & Trailing 12-month HHI, largest-supplier share, Russia's share \\
+Economic & Log Brent and its 3- and 12-month changes, 12-month changes of exchange rate and consumer prices, lagged unit value \\
+Geopolitical and shock & Global and Russian geopolitical risk; counts of active or recent supply shocks and active demand shocks, from each event's announcement date \\
+Temporal & Sine and cosine of the month, horizon indicator, product indicator \\
+\end{xltabular}
+\endgroup
+
+The HHI in (1) is the sum of squared supplier shares:
+
+\begin{equation}
+\mathrm{HHI}_{i,t} = \sum_{k} s_{k,i,t}^{2}
+\end{equation}
+where $s_{k,i,t}$ is supplier $k$'s share of the mass imported by series $i$ over the twelve months to $t$. Targets are measured relative to a series level, as in (2), so that one model can serve series of any size:
+
+\begin{equation}
+z_{i,\tau,h} = \log\left(1 + y_{i,\tau+h}\right) - \ell_{i,\tau}
+\end{equation}
+where $y$ is mass in tonnes, $\tau$ the forecast origin, $h$ the horizon in months and $\ell$ the mean of the last twelve visible log masses. Some look-ahead remains. The 12-month HHI window includes a month not yet released at the origin in 26 of the 861 shortfall cases (3.0\%; 20 of them Kyrgyz), whereas the largest-supplier and Russian shares are single-month values of the last visible month. The fixed two-month consumer-price lag is shorter than the publication delay seen at the snapshot for 10 of 22 economies (Andorra has no monthly index). Nine of 37 events lack an announcement date and enter the information set from their start date. The unit-value feature uses visible months only, but the low-unit-value cleaning rule uses a centred median; it removed 31 months in the modelled series, none in an evaluation series during the test block. Supplier shares and unit values are final-vintage.
+
+\section{Forecasting Models}
+Nine models are compared (Table C1 gives settings). Five are local: the naive forecast, the seasonal naive, the 12-month mean, exponential smoothing (ETS) and a seasonal ARIMA (SARIMA). Four are learned: LightGBM (Ke et al., 2017), trained with the quantile objective either per series (local) or across the training pool (global), and two global networks, a residual multilayer perceptron (MLP) in the style of N-BEATS (Oreshkin et al., 2019) and a gated recurrent unit (GRU) network (Cho et al., 2014). Hyperparameters are fixed defaults with no tuning, and the MLP was chosen over the GRU as the neural candidate for H2 on the 2021-2022 calibration origins. The confirmatory H2 test therefore compares the MLP with global LightGBM; the GRU is reported only as an additional benchmark and enters no hypothesis test. Random forest, XGBoost, a temporal convolutional network, the full N-BEATS and the Temporal Fusion Transformer were not run, so conclusions about neural models concern these two networks only; LightGBM was run with a single seed while the networks average five.
+
+\section{Probabilistic Forecasting Framework}
+Every model outputs five quantiles (0.025, 0.10, 0.50, 0.90, 0.975) for horizons of one, three and six months and for the three-month total of months one to three. Learned models minimise the pinball loss in (3), for quantile level q:
+
+\begin{equation}
+L_{q}\left(y, f_{q}\right) = \max\left\{ q\,(y - f_{q}),\; (q - 1)\,(y - f_{q}) \right\}
+\end{equation}
+where $y$ is the outcome and $f_{q}$ the forecast quantile. Intervals are adjusted by conformalised quantile regression (Romano et al., 2019), separately for each model and task and pooled across series. At origin $\tau$ the conformity scores in (4) are computed for forecasts from the previous 24 origins whose targets had been released (at least 30 scores required):
+
+\begin{equation}
+s = \max\left\{ f_{\mathrm{lo}} - z,\; z - f_{\mathrm{hi}} \right\}
+\end{equation}
+The 80\% and 95\% intervals are moved by the empirical conformal quantile of these scores, and quantiles are then sorted to remove crossings. A rolling window replaces the exchangeability assumption, as in conformal methods for time series (Xu \& Xie, 2023; Zaffran et al., 2022).
+
+\section{Supply-Shortfall Risk Framework}
+The target is an import-shortfall signal built from recorded import volumes, not stocks, retail availability, physical supply disruption or consumption. For series $i$ and month $t$, let $Q$ be the mean of recorded imports over months $t-2$ to $t$ and $B$ a seasonal baseline, the mean of Q over the same three calendar months of the previous three years (missing years skipped). The signal in (5) is:
+
+\begin{equation}
+S_{i,t} = \mathbf{1}\left[ Q_{i,t} / B_{i,t} < 0.75 \right]
+\end{equation}
+The same rule fires when demand falls, stocks are drawn down, domestic refining replaces imports or a record is wrong. Thresholds of 0.70 and 0.80, a supply-side label that also requires a rising Brent-deflated unit value, and an event label based on documented supply-shortfall events serve as alternatives; the volume rule at 0.75 is primary.
+
+No classifier is trained on these rare, noisy labels. The shortfall probability is read from the forecast distribution of the three-month mean, as in (6):
+
+\begin{equation}
+p_{i,\tau} = \Pr\left( Q_{i,\tau+3} < 0.75\, B_{i,\tau+3} \mid \text{information at } \tau \right)
+\end{equation}
+where $B_{i,\tau+3}$ is the baseline of months $\tau+1$ to $\tau+3$ computed from data visible at $\tau$. The benchmark for H4 is the trailing 12-month HHI at the origin, with the largest-supplier share as a second benchmark. An exploratory Platt recalibration (rolling and fixed; Table C1), added after raw probabilities proved to overstate risk, is reported outside H1-H4; H4 uses the raw probability.
+
+\section{Evaluation Design and Statistical Testing}
+Evaluation uses 43 monthly rolling origins from January 2023 to July 2026. The test block starts in January 2023 as fixed in the approved protocol, after the 2021-2022 origins used only for the conformal step and for choosing the neural candidate; it ends in July 2026 because August 2026 was the latest month released at the snapshot, so cases without an observed outcome drop out. Training windows expand from the first origin (December 2016), and learned models refit every three origins. Time order cannot be shuffled: random splits would let future months train models that forecast the past and would break serial dependence. An observation is used at origin M only if its first-release date is on or before the end of M, so with publication lags a one-month-ahead forecast typically lies three to four months beyond the last visible observation. The design is pseudo-real-time with release-lag emulation on final-vintage values; revised values are shown at their first-release date. Public Comtrade does not expose earlier vintages, so the first-release evaluation promised in the proposal was not possible (see Stark \& Croushore, 2002).
+
+Point accuracy is measured by MASE (Hyndman \& Koehler, 2006), as in (7):
+
+\begin{equation}
+\mathrm{MASE} = \frac{1}{n} \sum_{c=1}^{n} \frac{\left| y_{c} - f_{c}(0.5) \right|}{d_{i(c)}}
+\end{equation}
+where $d_{i}$ is the in-sample mean absolute seasonal difference of series $i$, so 1.0 equals the historical error of a seasonal-naive forecast. Probabilistic accuracy uses pinball loss scaled like MASE and the coverage and width of 80\% and 95\% intervals; shortfall probabilities use PR-AUC (Saito \& Rehmsmeier, 2015), the Brier score (Brier, 1950) against a constant base-rate forecast, and recall at an alert budget of 10\% of forecast cases. Models are compared on the cases every model produced: 778 at h = 1, 738 at h = 3, 678 at h = 6 and 732 for the three-month total. Pairwise comparisons use every case both models produced with an observed outcome, for example 867 at h = 3 for H2 and the ablations (Table E3); the shortfall analysis needs all three months of the target window observed, which leaves 861 cases (Table A2).
+
+Four tests are primary and confirmatory, Holm-adjusted (Holm, 1979): H1; the shock half of H2; H3; and H4 on the PR-AUC difference. As pre-specified, H4 named both PR-AUC and recall; the formal test was implemented on the PR-AUC difference, so PR-AUC is the confirmatory criterion and recall is reported descriptively. This clarifies the operationalisation and does not change the verdict. H1 to H3 use the Diebold-Mariano test with the Harvey-Leybourne-Newbold (HLN) correction (Diebold \& Mariano, 1995; Harvey et al., 1997) on per-origin mean loss differences. Intervals for H1, H3 and H4 are 95\% moving-block bootstrap intervals over origins (blocks of six, 2,000 resamples), and the H4 p-value is the share of resamples with a difference at or below zero. Shock windows are documented supply-shortfall events plus two months; H3 uses the nine evaluation series whose largest supplier held at least 70\% of imports before 2023; H4 uses all 861 shortfall forecast cases (evaluation series and origins with an observed three-month outcome; Table A2). Everything else is exploratory and not Holm-adjusted: recall, strata by importer type (hand-assigned and unsourced), simple-forecast benchmarks, recalibration, ablations and sensitivity analyses.
+
+Three features qualify the confirmatory tests. The H1 reference, local LightGBM, was the best local model on the Kyrgyz test cases, a selection that favours the reference and makes H1 conservative. Overlapping three-month windows make errors and labels serially dependent; the HLN correction and the block bootstrap address this only in part, and the 64 positives form only 28 episodes, so the effective sample for H4 is small. The H3 contrast also adds economic and unit-value features, so it bounds the joint supplier-and-shock contribution.
+
+\chapter{Results}
+\section{Descriptive Statistics}
+Table 4 summarises monthly imports in thousand tonnes (kt) for observed months; the statistics are pooled over series-months, so large importers dominate them.
+
+\begingroup\small\setstretch{1.0}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash\hsize=1.233\hsize}X>{\raggedright\arraybackslash\hsize=1.356\hsize}X>{\raggedright\arraybackslash\hsize=0.740\hsize}X>{\raggedright\arraybackslash\hsize=1.603\hsize}X>{\raggedright\arraybackslash\hsize=0.986\hsize}X>{\raggedright\arraybackslash\hsize=0.863\hsize}X>{\raggedright\arraybackslash\hsize=0.740\hsize}X>{\raggedright\arraybackslash\hsize=0.740\hsize}X>{\raggedright\arraybackslash\hsize=0.740\hsize}X@{}}
+\caption{Dataset overview: monthly recorded imports, January 2015 to August 2026 (kt; observed months only).}\\
+\toprule
+\textbf{Scope} & \textbf{Product} & \textbf{Series} & \textbf{Series-months} & \textbf{Observed} & \textbf{Missing} & \textbf{Mean} & \textbf{Median} & \textbf{SD} \\
+\midrule
+\endfirsthead
+\multicolumn{9}{@{}l}{\textit{Table \thetable\ (continued)}}\\
+\toprule
+\textbf{Scope} & \textbf{Product} & \textbf{Series} & \textbf{Series-months} & \textbf{Observed} & \textbf{Missing} & \textbf{Mean} & \textbf{Median} & \textbf{SD} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Evaluation set & Gasoline & 11 & 1,540 & 1,506 & 2.2\% & 41.62 & 26.90 & 40.12 \\
+Evaluation set & Distillates incl. blends & 11 & 1,540 & 1,515 & 1.6\% & 117.06 & 73.07 & 117.66 \\
+Kyrgyzstan & Gasoline & 1 & 140 & 133 & 5.0\% & 43.48 & 42.27 & 17.34 \\
+Kyrgyzstan & Distillates incl. blends & 1 & 140 & 133 & 5.0\% & 60.74 & 59.49 & 25.38 \\
+\end{xltabular}
+\endgroup
+
+Kyrgyzstan sits near the panel centre for gasoline (mean 43.48 kt a month against 41.62 kt) and well below it for distillates (60.74 against 117.06 kt). Kyrgyz annual gasoline imports changed by -12\% to +28\% between adjacent full years, and distillates rose to 894.4 and 1,080.2 kt in 2024 and 2025, partly because fuel oil sits in the same HS line (Figure 3).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/fig01_kyrgyz_monthly_imports.png}
+\caption{Monthly recorded imports of gasoline and distillates in Kyrgyzstan, 2015-2026, in thousand tonnes. Absent months are gaps, not zeros.}
+\end{figure}
+
+\section{Forecasting Performance}
+Table 5 reports MASE on the common cases (lower is better; 1.0 is the seasonal-naive scale); Table D1 adds the scaled CRPS for every horizon.
+
+\begingroup\small\setstretch{1.0}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash\hsize=1.286\hsize}X>{\raggedright\arraybackslash\hsize=0.714\hsize}X>{\raggedright\arraybackslash\hsize=0.714\hsize}X>{\raggedright\arraybackslash\hsize=0.714\hsize}X>{\raggedright\arraybackslash\hsize=1.571\hsize}X@{}}
+\caption{Forecasting performance comparison: MASE by model and task, evaluation set, test origins 2023-2026.}\\
+\toprule
+\textbf{Model} & \textbf{h = 1} & \textbf{h = 3} & \textbf{h = 6} & \textbf{Three-month total} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{\textit{Table \thetable\ (continued)}}\\
+\toprule
+\textbf{Model} & \textbf{h = 1} & \textbf{h = 3} & \textbf{h = 6} & \textbf{Three-month total} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Naive & 1.200 & 1.264 & 1.297 & 1.416 \\
+Seasonal naive & 1.136 & 1.137 & 1.148 & 1.075 \\
+12-month mean & 0.947 & 0.989 & 1.036 & 1.006 \\
+ETS & 0.964 & 0.983 & \textbf{0.990} & 1.148 \\
+SARIMA & 1.007 & 1.059 & 1.069 & 1.335 \\
+LightGBM, local & 0.974 & 0.982 & 1.011 & 1.009 \\
+LightGBM, global & \textbf{0.929} & \textbf{0.976} & 1.015 & \textbf{0.981} \\
+MLP, global & 1.017 & 1.064 & 1.121 & 1.049 \\
+GRU, global & 1.032 & 1.092 & 1.154 & 1.072 \\
+\end{xltabular}
+\endgroup
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/fig01_mase_by_model.png}
+\caption{MASE by model and horizon in the evaluation set. A value of 1.0 equals the historical seasonal-naive error.}
+\end{figure}
+
+Global LightGBM has the lowest MASE at one month, three months and for the three-month total, but its lead is small (Figure 4); at h = 6 ETS is best. Apart from the naive forecast and SARIMA for the three-month total, every model scores between 0.929 and 1.154, so none beats the seasonal-naive scale by a wide margin, and the two networks are worse than the 12-month mean at every horizon. The ranking should not be over-read, because it does not survive the correction of one data error (Section 4.5). For Kyrgyzstan, a small case with 30 gasoline and 11 distillates cases at h = 3 (Table D4), local LightGBM (MASE 0.786) and ETS (0.843) are best for gasoline and global LightGBM is worse (1.041); for distillates, local LightGBM is best (0.904).
+
+\section{Probabilistic Forecast Evaluation}
+Table 6 reports probabilistic accuracy at h = 3 on the 738 common cases; pinball loss and width are scaled like MASE.
+
+\begingroup\small\setstretch{1.0}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash\hsize=1.167\hsize}X>{\raggedright\arraybackslash\hsize=0.907\hsize}X>{\raggedright\arraybackslash\hsize=1.037\hsize}X>{\raggedright\arraybackslash\hsize=1.037\hsize}X>{\raggedright\arraybackslash\hsize=1.037\hsize}X>{\raggedright\arraybackslash\hsize=1.037\hsize}X>{\raggedright\arraybackslash\hsize=0.778\hsize}X@{}}
+\caption{Probabilistic forecast evaluation at h = 3 (nominal coverage 0.80 and 0.95).}\\
+\toprule
+\textbf{Model} & \textbf{Pinball} & \textbf{Coverage 80\%, raw} & \textbf{Coverage 80\%} & \textbf{Coverage 95\%, raw} & \textbf{Coverage 95\%} & \textbf{Width 80\%} \\
+\midrule
+\endfirsthead
+\multicolumn{7}{@{}l}{\textit{Table \thetable\ (continued)}}\\
+\toprule
+\textbf{Model} & \textbf{Pinball} & \textbf{Coverage 80\%, raw} & \textbf{Coverage 80\%} & \textbf{Coverage 95\%, raw} & \textbf{Coverage 95\%} & \textbf{Width 80\%} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Naive & 1.795 & 0.791 & 0.840 & 0.946 & 0.991 & 23.304 \\
+Seasonal naive & 2.460 & 0.825 & 0.875 & 0.946 & 0.985 & 30.984 \\
+12-month mean & 1.313 & 0.805 & 0.864 & 0.962 & 0.992 & 19.799 \\
+ETS & 0.404 & 0.862 & 0.855 & 0.962 & 0.966 & 7.203 \\
+SARIMA & 0.472 & 0.885 & 0.848 & 0.959 & 0.972 & 8.824 \\
+LightGBM, local & 0.305 & 0.371 & 0.892 & 0.641 & 0.981 & 5.203 \\
+LightGBM, global & \textbf{0.244} & 0.672 & 0.864 & 0.897 & 0.978 & \textbf{3.925} \\
+MLP, global & 0.315 & 0.485 & 0.864 & 0.672 & 0.981 & 5.301 \\
+GRU, global & 0.335 & 0.489 & 0.888 & 0.705 & 0.986 & 5.832 \\
+\end{xltabular}
+\endgroup
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/fig02_coverage.png}
+\caption{Empirical interval coverage by model compared with the nominal levels, before and after the conformal adjustment.}
+\end{figure}
+
+The raw intervals of the learned models are too narrow: they cover only 0.37 to 0.67 at the 80\% level (Table 6, Figure 5). After the conformal step every model covers between 0.840 and 0.892 at 80\% and between 0.966 and 0.992 at 95\%, with a similar pattern at other horizons (Table D2), so adjusted intervals are conservative and err on the wide side; differences of a few points are within noise because cases overlap. Global LightGBM has the best pinball loss and the narrowest 80\% interval. Shock windows are hard for every model, but it degrades least among the better ones: its MASE at h = 3 rises by 0.090 from normal to shock windows, against 0.257 for ETS (Table D3).
+
+\section{Shortfall Risk Detection and Hypothesis Testing}
+Table 7 gives the four pre-specified tests. Effects are relative changes of the first model against the second, positive when the first is better; p-values are one-sided and Holm-adjusted over the four primary tests (Table F1).
+
+\begingroup\small\setstretch{1.0}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash\hsize=0.734\hsize}X>{\raggedright\arraybackslash\hsize=1.774\hsize}X>{\raggedright\arraybackslash\hsize=1.317\hsize}X>{\raggedright\arraybackslash\hsize=0.440\hsize}X>{\raggedright\arraybackslash\hsize=0.734\hsize}X@{}}
+\caption{Hypothesis testing results.}\\
+\toprule
+\textbf{Hypothesis} & \textbf{Comparison and criterion} & \textbf{Estimate (95\% CI)} & \textbf{p (Holm)} & \textbf{Verdict} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{\textit{Table \thetable\ (continued)}}\\
+\toprule
+\textbf{Hypothesis} & \textbf{Comparison and criterion} & \textbf{Estimate (95\% CI)} & \textbf{p (Holm)} & \textbf{Verdict} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+H1 & Global LightGBM against the best local model (local LightGBM), Kyrgyz MASE at h = 3; gain of at least 5\% & -13.8\% (-26.0\% to +1.5\%) & 1.000 & Not supported \\
+H2 & MLP against global LightGBM, MASE at h = 3; not better overall, better in shock windows & Overall -12.0\%; shock windows -12.1\% (111 cases for this pair; 104 common to all models); intervals not reported & 1.000 & Not supported \\
+H3 & Global against own-history LightGBM, pinball loss, nine high-concentration series; gain of at least 3\% & +4.5\% (-3.0\% to +12.4\%) & 0.490 & Not supported \\
+H4 & Forecast probability against HHI, PR-AUC difference (confirmatory); recall at a 10\% budget (descriptive) & PR-AUC 0.190 against 0.065, difference +0.125 (+0.058 to +0.271); base rate 0.074; recall 0.30 against 0.08 & < 0.001 & Supported, against HHI on PR-AUC only \\
+\end{xltabular}
+\endgroup
+
+Global LightGBM was 13.8\% worse than the best local model for Kyrgyzstan; the interval excludes the required 5\% gain but contains zero and rests on two series. The MLP was worse overall, as H2 expects, but also 12.1\% worse in shock windows, so the shock half fails on direction, not only power. H3 is not supported although its point estimate, +4.5\%, exceeds the 3\% threshold: the hypothesis required a gain distinguishable from chance, and the 95\% interval (-3.0\% to +12.4\%) contains both zero and the threshold, with a one-sided p-value of 0.163 before and 0.490 after Holm adjustment. The estimate also falls to +0.4\% after the Bolivian correction (Section 4.5). Extra information shows in the quantiles rather than the median (Table E3).
+
+Of 861 forecast cases, 64 (7.4\%) were import-shortfall signals under Q/B < 0.75. The HHI ranks them below the base rate of 0.074, and the largest-supplier share reaches a PR-AUC of only 0.090 (Figure 6). H4 is supported against the HHI on PR-AUC, with the qualifications in Table 8 and below.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/fig03_shortfall_pr.png}
+\caption{Precision-recall curves for next-three-month import-shortfall signals: forecast probability and HHI ranking.}
+\end{figure}
+
+\begingroup\small\setstretch{1.0}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash\hsize=1.018\hsize}X>{\raggedright\arraybackslash\hsize=1.097\hsize}X>{\raggedright\arraybackslash\hsize=0.783\hsize}X>{\raggedright\arraybackslash\hsize=1.101\hsize}X@{}}
+\caption{Shortfall detection and robustness.}\\
+\toprule
+\textbf{Check} & \textbf{Forecast-based} & \textbf{Comparator} & \textbf{Reading} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\textit{Table \thetable\ (continued)}}\\
+\toprule
+\textbf{Check} & \textbf{Forecast-based} & \textbf{Comparator} & \textbf{Reading} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Primary label Q/B < 0.75 (64 positives): PR-AUC & 0.190 & HHI 0.065 & Higher PR-AUC; recall 0.30 against 0.08 \\
+Q/B < 0.70 (45 positives): PR-AUC & 0.148 & HHI 0.048 & Same ordering; recall 0.31 against 0.09 \\
+Q/B < 0.80 (95 positives): PR-AUC & 0.234 & HHI 0.089 & Same ordering; recall 0.25 against 0.06 \\
+Raw probability, Brier score & 0.0806 & Base rate 0.0688 & Worse than a constant forecast; mean p 0.171 against 0.074 \\
+Recalibrated, Brier (rolling / fixed) & 0.0697 / 0.0688 & Base rate 0.0688 & No Brier skill \\
+Bolivian distillates dropped & H4 PR-AUC 0.220 against 0.064 & Main analysis 0.190 against 0.065 & All Holm verdicts unchanged; lowest MASE LightGBM / ETS / ETS / LightGBM \\
+Bolivian 2019-2021 masked, models rebuilt & H4 PR-AUC 0.272 against 0.072 (base rate 0.091, 78 positives); H3 +0.4\% & Main analysis H3 +4.5\% & All Holm verdicts unchanged; ETS lowest MASE at h = 1, 3, 6 \\
+\end{xltabular}
+\endgroup
+
+Discrimination and calibration are separate properties. The raw probabilities overstate risk about twofold, and recalibration removes most of the overstatement, but the largest Brier gain over the base rate, at the 0.80 threshold, is about 0.001. The forecast distribution tells us which series are more likely to show a signal, not reliably how likely one is (Table E2).
+
+Four exploratory qualifications weaken the H4 result (Tables E1 and F2). Against simple forecasts, the PR-AUC of the LightGBM probability is higher by 0.025 to 0.040 than for the naive, seasonal naive, 12-month mean, SARIMA and persistence rules, but every interval includes zero, and ETS ranks signals slightly better on the 796 cases they share (0.226 against 0.198). The positives cluster: 64 positives form 28 episodes in 12 of the 22 series. In the 14 import-dominant series the HHI PR-AUC (0.066) is above the stratum base rate of 0.041, and the LightGBM probability is not significantly better (difference +0.028, 95\% CI -0.052 to +0.122); the pooled finding that the HHI falls below the base rate comes from the 8 producer-or-refiner series (0.108 against a base rate of 0.128). These strata are hand-assigned and small, so the split describes the data and tests no mechanism. Finally, the advantage is not significant for the supply-side label (34 positives), and the event-calendar label is not independent validation because the same calendar supplies the shock features.
+
+\section{Robustness and Sensitivity Analysis}
+\emph{Bolivian unit error.} The Bolivian distillates net weights are about 1,000 times too small for January 2019 to December 2021 (median monthly mass 128-201 t against 67-136 kt in other years; unit value about 420-620 thousand US dollars per tonne). The error passed cleaning because the density check applies only to the kilogram fallback and a high unit value only flags a record. The uncorrected run remains the main analysis: the protocol and cleaning rules were fixed before the test block was scored, and changing them after seeing results would be a data-dependent revision. The correction is therefore a sensitivity analysis, specified and logged before it was run, with two variants: (B) Bolivian distillates dropped from the evaluation without retraining, and (A) the 36 affected months masked as missing and all models rebuilt (Table E4; Bolivia is an evaluation economy for both products). Every Holm verdict is unchanged, and the sign of H4 is unchanged and stronger, on a label set with 78 positives under A, because masking changes the Bolivian baseline. Three results are sensitive. After masking, ETS has the lowest MASE at h = 1, 3 and 6 (at h = 3, ETS 0.979, local LightGBM 0.991, global LightGBM 0.995), so the point-accuracy ranking is not robust. The H3 estimate falls from +4.5\% to +0.4\%, so the estimated supplier-and-shock gain depends on that one series. And under A the exploratory gap between LightGBM and SARIMA becomes significant while the gap to the 12-month mean turns negative.
+
+\emph{Labels, vintage and ablations.} Against the event calendar, the volume label fired in 13 of 33 event-series pairs with data (39\%), about what chance alone gives (12.8 expected), so volume labels are a weak proxy for supply stress. A second snapshot, 23 days after the first, changed 24 of 5,536 common months (0.43\%) in mass, none of them Kyrgyz; this is a lower bound on lifetime revision. Removing one information source at a time from global LightGBM changes MASE by only -3.1\% to +1.1\%; the sources show their value in pinball loss (dropping external indicators or using own history only raises it by 3.6\% to 3.7\%, local instead of global training by 24.9\%), in single untested runs (Table E3).
+
+\chapter{Discussion}
+\section{Interpretation of Main Findings}
+Public customs data support useful but modest forecasts of monthly fuel imports: scaled errors for the better models stay near the seasonal-naive level, and the point-accuracy ranking is fragile. What survives the Bolivian correction (Section 4.5) is probabilistic and specific to one model: global LightGBM keeps the best pinball loss (0.244 against 0.289 for ETS after masking), while the other learned models fall level with or behind exponential smoothing. Conformal adjustment, not the learner, brings every model's intervals to at or above nominal coverage; the width may reflect conformity scores pooled over 44 series, which was not tested.
+
+H1 (a global gain of at least 5\% for Kyrgyzstan), H2 (a neural gain in shock windows) and H3 (a pinball gain of at least 3\% from supplier and shock information) are not supported. These are null results from a small, heterogeneous panel with little co-movement and few shock cases, not proof that pooling, neural networks or supplier and shock information are useless; a model that fits the average can lose to one that fits each series.
+
+H4 is supported on its confirmatory PR-AUC criterion, but narrowly: in the pooled sample the HHI fell below the base rate, so the bar was low; the gain over simple forecasts was not significant; and it rests largely on series provisionally classed as producers or refiners and on 28 episodes. Concentration describes slowly changing exposure, whereas a volume forecast picks up recent dynamics; this is an association, not a mechanism. The probabilities discriminate but are not calibrated: raw values overstated risk about twofold, and recalibrated ones had no Brier skill.
+
+\section{Comparison with Previous Studies}
+The result on concentration agrees in direction with the only earlier out-of-sample test found, in which concentration rankings fell below the base rate for disruption onsets in Korean imports (Kwon \& Jeong, 2026). This study extends that comparison to physical fuel volumes, but it is not a replication: setting, goods, labels and alert budgets differ, so the shares of onsets caught are not comparable. On pooling, theory and simulation favour global models by default (Montero-Manso \& Hyndman, 2021; Hewamalage et al., 2022); the Kyrgyz result runs against that default and is in line with evidence that pooling gains can reverse under strong heterogeneity (Yolusever, 2026), though the mechanism is not tested here. That small networks lost to boosting is what the tabular-data literature leads one to expect (Grinsztajn et al., 2022), and says nothing about the architectures not run. Fuel-demand studies report strong neural results (Sharma et al., 2024; Li et al., 2022) but forecast consumption, not recorded imports under publication lag.
+
+\section{Practical Implications for Kyrgyzstan and Other Landlocked Economies}
+For Kyrgyzstan the results caution against reading the signal as a shortage. National balances show domestic production supplying 2\% to 5\% of gasoline use in 2020-2023 but 23\% in 2024, and year-end gasoline stocks equal to 4.5 months of use in 2022 and 2.0 in 2023 (NSC, 2026), so a 25\% fall in three-month imports could be absorbed by stocks or offset by domestic output (which may itself rely on imported crude, not analysed here). Fuel oil also sits in the distillates line (0.2 kt in 2021, 176.3 kt in 2024 in the balance). The mid-2026 fuel crisis and export ban (Kun.uz, 2026; Kwan, 2026) cannot be evaluated, because June and July 2026 are absent from the customs data at the snapshot; the model neither caught nor missed it. At the October 2026 origin, outside the evaluated test block, Kyrgyz gasoline ranks second of the 36 modelled series with a forecast at that origin (raw probability 0.62, recalibrated 0.31); this is a watch-list item built on provisional months, not a probability of shortage.
+
+For other landlocked importers, ``landlocked'' is a sampling frame: the evaluation set also contains European, South American and Caucasus economies, and with no non-landlocked comparison group nothing here shows that landlockedness changes forecast difficulty. Long release lags (Section 1.2) and missing monthly data mean the approach cannot yet be evaluated for most of Kyrgyzstan's neighbours.
+
+\section{Limitations}
+The target is an import-shortfall signal built from recorded volumes (Q/B < 0.75), not an observed supply shortfall; volume labels matched documented supply events no better than chance. Values are final-vintage, so accuracy and signal results may differ on first-release data, and some look-ahead remains in features (Section 3.4). Groups were screened on the full window, including the test block, and the importer types behind the strata are hand-assigned and unsourced. The confirmatory tests have low power: the 64 positives form 28 episodes in 12 series, the Kyrgyz comparisons rest on two series, and the 104 shock cases common to all models at h = 3 are few. The testing caveats of Section 3.8 and the model departures of Section 3.5 apply. Recalibration, simple-forecast benchmarks, strata and sensitivity analyses were added after the primary results were seen, and several protocol robustness checks were not run (leave-one-country-out beyond Kyrgyzstan, exclusion of the COVID-19 period, error analysis by country and season). Validation against national data exists for one country, partner country is the origin of the fuel and not its transit route, and similar unit-scale breaks may remain in unedited training series.
+
+\chapter{Conclusion}
+\section{Main Findings}
+RQ1: training across countries did not improve Kyrgyz forecasts, and H1 (a gain of at least 5\% over the best local model) is not supported. RQ2: the neural candidate (MLP) did not outperform global LightGBM, overall or in shock windows, so H2 is not supported; the GRU, an additional benchmark outside the test, was also weaker. RQ3: supplier and shock information did not clear the 3\% pinball threshold, and H3 is not supported. RQ4: forecast-based shortfall screening discriminated better than the HHI (PR-AUC 0.190 against 0.065; base rate 0.074), so H4 is supported on its confirmatory criterion, with recall as a descriptive supplement; the gain was not significant against simple forecasts or on import-dominant series, and the probabilities discriminate but are not calibrated (Section 4.4). Conformal adjustment brings 80\% coverage at three months to between 0.84 and 0.89. Correcting a Bolivian unit error changed no verdict, but it changed the ranking of point accuracy.
+
+\section{Scientific Contributions}
+The contribution is one of application and evaluation, as set out in Section 1.5, plus a sensitivity analysis showing how one unit error can reorder a point-accuracy ranking.
+
+\section{Policy Recommendations}
+First, monitor recorded fuel imports, use exponential smoothing or a 12-month mean for point forecasts and conformally adjusted quantile forecasts for intervals, which were sharpest for global LightGBM, and treat departures as a watch-list for follow-up; raw learner intervals were too narrow and need such an adjustment step. Second, do not present the signal as a forecast of shortage, and check it against stocks, domestic output and border or retail information before acting. Third, publish monthly fuel-import data faster and in more detail, and report fuel oil separately from diesel. Fourth, track fuel stocks and domestic production monthly, since only annual and year-end figures are available for Kyrgyzstan. Fifth, do not rely on a supplier-concentration index alone for short-run monitoring, since it was a weak ranking of near-term declines in the pooled panel, though this does not show that concentration is harmless, and check a country's own supply balance before trusting an import-based signal.
+
+\section{Future Research Directions}
+Evaluation on true first-release data, a rerun with LightGBM at several seeds, importer types sourced from supply balances and groups re-screened on pre-2023 data would address the main weaknesses. The signal should also be checked against independent evidence of physical shortages, such as stock, retail or border-crossing records, and compared with non-landlocked importers.
+
+\section*{Data and Code Availability}
+\addcontentsline{toc}{section}{Data and Code Availability}
+All data are public. The UN Comtrade API needs a free registered key, although a keyless preview endpoint exists; the snapshot used here holds 878 stored responses, kept unmodified with retrieval dates and SHA-256 hashes. Energy-price, geopolitical-risk, exchange-rate and price series and the national fuel and energy balance are available from the sources in Table 2. Raw responses are redistributed only as the providers' terms permit. The pipeline, configuration, rules fixed before evaluation with a dated decision log, evaluation code and a prototype risk monitor are in the project repository at \placeholder{REPOSITORY URL}.
+
+\chapter*{Appendix}
+\addcontentsline{toc}{chapter}{Appendix}
+\markboth{Appendix}{Appendix}
+\section*{Appendix A. Full Dataset and Country Selection}
+\addcontentsline{toc}{section}{Appendix A. Full Dataset and Country Selection}
+\setcounter{table}{0}
+\renewcommand{\thetable}{A\arabic{table}}
+\renewcommand{\theHtable}{apxA.\arabic{table}}
+{\setstretch{1.15}The candidate population is 43 economies: the UN list of landlocked developing countries plus European landlocked states with reliable reporting. A series is one country and one product. Series enter the training pool (two groups) or the evaluation set (first group only) by the coverage rules in Section 3.2.\par}
+
+\begingroup\footnotesize\setstretch{1.0}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash\hsize=1.222\hsize}X>{\raggedright\arraybackslash\hsize=0.444\hsize}X>{\raggedright\arraybackslash\hsize=1.111\hsize}X>{\raggedright\arraybackslash\hsize=1.222\hsize}X@{}}
+\caption{Modelled economies and the role of each series (22 economies, 44 series; 22 evaluation series from 13 economies).}\\
+\toprule
+\textbf{Economy} & \textbf{ISO3} & \textbf{Gasoline} & \textbf{Middle distillates incl. blends} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\textit{Table \thetable\ (continued)}}\\
+\toprule
+\textbf{Economy} & \textbf{ISO3} & \textbf{Gasoline} & \textbf{Middle distillates incl. blends} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Andorra & AND & Evaluation & Evaluation \\
+Armenia & ARM & Evaluation & Evaluation \\
+Azerbaijan & AZE & Evaluation & Training only \\
+Bolivia & BOL & Evaluation & Evaluation \\
+Czechia & CZE & Training only & Evaluation \\
+Hungary & HUN & Evaluation & Training only \\
+Kyrgyzstan & KGZ & Evaluation & Evaluation \\
+Luxembourg & LUX & Evaluation & Evaluation \\
+Moldova & MDA & Evaluation & Evaluation \\
+North Macedonia & MKD & Evaluation & Evaluation \\
+Paraguay & PRY & Evaluation & Evaluation \\
+Serbia & SRB & Training only & Evaluation \\
+Switzerland & CHE & Evaluation & Evaluation \\
+Burkina Faso & BFA & Training only & Training only \\
+Burundi & BDI & Training only & Training only \\
+Kazakhstan & KAZ & Training only & Training only \\
+Lao PDR & LAO & Training only & Training only \\
+Rwanda & RWA & Training only & Training only \\
+Slovakia & SVK & Training only & Training only \\
+Uzbekistan & UZB & Training only & Training only \\
+Zambia & ZMB & Training only & Training only \\
+Zimbabwe & ZWE & Training only & Training only \\
+\end{xltabular}
+\endgroup
+
+{\setstretch{1.15}Candidate economies without a usable monthly series (no modelled series): Afghanistan, Austria, Belarus, Bhutan, Botswana, Central African Republic, Ethiopia, Liechtenstein, Lesotho, Mali, Mongolia, Malawi, Niger, Nepal, San Marino, South Sudan, Eswatini, Chad, Tajikistan, Turkmenistan, Uganda.\par}
+
+\begingroup\footnotesize\setstretch{1.0}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash\hsize=1.015\hsize}X>{\raggedright\arraybackslash\hsize=0.508\hsize}X>{\raggedright\arraybackslash\hsize=1.477\hsize}X@{}}
+\caption{Counts used in the research design and what each describes.}\\
+\toprule
+\textbf{Quantity} & \textbf{Value} & \textbf{Refers to} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\textit{Table \thetable\ (continued)}}\\
+\toprule
+\textbf{Quantity} & \textbf{Value} & \textbf{Refers to} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Candidate economies & 43 & Population screened for data \\
+Modelled series (training pool) & 44 & 22 economies x up to two products \\
+Evaluation series & 22 & Series from 13 economies meeting the stricter coverage rule \\
+Rolling forecast origins & 43 & Monthly, January 2023 to July 2026 \\
+Evaluation series x origins with a forecast & 940 & 22 x 43 = 946 less 6 where too few months were visible \\
+Observed forecast cases at h = 3 & 867 & Single target month observed; used by H2 and the ablations (Table E3) \\
+Shortfall forecast cases & 861 & All three months of the target window observed; used by H4 \\
+Positive cases (Q/B < 0.75) & 64 & Base rate 0.074; 28 episodes in 12 series \\
+\end{xltabular}
+\endgroup
+
+\section*{Appendix B. Feature Dictionary}
+\addcontentsline{toc}{section}{Appendix B. Feature Dictionary}
+\setcounter{table}{0}
+\renewcommand{\thetable}{B\arabic{table}}
+\renewcommand{\theHtable}{apxB.\arabic{table}}
+{\setstretch{1.15}All features are computed per forecast origin from data visible at that origin. Mass features are log values measured relative to the series level (the mean log mass of the last 12 visible months).\par}
+
+\begingroup\footnotesize\setstretch{1.0}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash\hsize=0.631\hsize}X>{\raggedright\arraybackslash\hsize=1.209\hsize}X>{\raggedright\arraybackslash\hsize=1.161\hsize}X@{}}
+\caption{Features used by the learned models.}\\
+\toprule
+\textbf{Group} & \textbf{Feature} & \textbf{Definition} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\textit{Table \thetable\ (continued)}}\\
+\toprule
+\textbf{Group} & \textbf{Feature} & \textbf{Definition} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Own history & lag0 ... lag17 & Visible log mass in each of the 18 months up to the origin, minus the level; missing if not visible \\
+Own history & last1, last3 & Last visible value and mean of the last three visible values, minus the level \\
+Own history & seas12, seas24 & Value of the target month 12 and 24 months earlier, minus the level \\
+Own history & since\_last, n\_vis24 & Months since the last visible value; number of visible months in the last 24 \\
+Own history & vol12 & Standard deviation of the last 12 visible log values \\
+Temporal & moy\_sin, moy\_cos & Month of the target month on the unit circle \\
+Task & h, is\_sum3, is\_distillate & Horizon; three-month-total task flag; product flag \\
+Supplier & hhi\_12m & Herfindahl-Hirschman index of partner shares over a trailing 12 months (at least 6 observed) \\
+Supplier & largest\_supplier\_share, russia\_share & Share of the largest partner and of Russia in the same window \\
+Unit value & uv\_asof & Brent-deflated log unit value of the last visible month minus its median over the previous 12 visible months \\
+Economic & brent\_log, brent\_chg3, brent\_chg12 & Log Brent price and its 3- and 12-month changes, lagged one month \\
+Economic & fx\_chg12, cpi\_chg12 & 12-month change of the exchange rate and consumer prices, lagged two months \\
+Geopolitical & gpr\_global, gpr\_rus & Global and Russia geopolitical risk indices, lagged one month \\
+Shock & shock\_supply\_active, shock\_supply\_recent, shock\_demand\_active & Counts of documented supply-shortfall events active at, or announced in the two months before, the origin, and of active demand shocks; an event counts only from its announcement date \\
+\end{xltabular}
+\endgroup
+
+\section*{Appendix C. Model Hyperparameters}
+\addcontentsline{toc}{section}{Appendix C. Model Hyperparameters}
+\setcounter{table}{0}
+\renewcommand{\thetable}{C\arabic{table}}
+\renewcommand{\theHtable}{apxC.\arabic{table}}
+\begingroup\footnotesize\setstretch{1.0}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash\hsize=0.704\hsize}X>{\raggedright\arraybackslash\hsize=1.296\hsize}X@{}}
+\caption{Model specifications and settings (fixed before the test block).}\\
+\toprule
+\textbf{Model} & \textbf{Specification} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\textit{Table \thetable\ (continued)}}\\
+\toprule
+\textbf{Model} & \textbf{Specification} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Naive & Last visible value \\
+Seasonal naive & Value of the same calendar month one year earlier \\
+12-month mean & Mean of the last 12 visible months \\
+ETS & Exponential smoothing, additive seasonality (period 12), no trend \\
+SARIMA & (0,1,1)(0,1,1) with period 12 \\
+LightGBM (local and global) & Quantile objective, one model per quantile; 300 trees, learning rate 0.05, 15 leaves, minimum 20 samples per leaf, row and column subsampling 0.8/0.8; seed 0 \\
+MLP and GRU (global) & Pinball loss over five quantiles; hidden size 64, country embedding 8, dropout 0.1, 60 epochs, batch 256, learning rate 0.002, weight decay 0.0001; average over seeds 0, 1, 2, 3, 4; the GRU reads the 18 own-history lags as a sequence \\
+Common & Quantiles 0.025, 0.1, 0.5, 0.9, 0.975; horizons 1, 3, 6 and the three-month total; global models refitted every 3 origins on the expanding window; first training origin December 2016 \\
+Conformal step & Window of the 24 previous origins, at least 30 scores; calibration origins 2021-2022 \\
+Shortfall label & Q/B < 0.75 (sensitivity 0.7, 0.8); baseline over 3 previous years \\
+Recalibration (post hoc) & Platt scaling on released past outcomes, window 24 origins, at least 10 events \\
+Alert budget, H3 set & 10\% of forecast cases; largest-supplier share of at least 0.7 before 2023 \\
+\end{xltabular}
+\endgroup
+
+\section*{Appendix D. Additional Forecasting Results}
+\addcontentsline{toc}{section}{Appendix D. Additional Forecasting Results}
+\setcounter{table}{0}
+\renewcommand{\thetable}{D\arabic{table}}
+\renewcommand{\theHtable}{apxD.\arabic{table}}
+\begingroup\footnotesize\setstretch{1.0}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash\hsize=1.215\hsize}X>{\raggedright\arraybackslash\hsize=0.766\hsize}X>{\raggedright\arraybackslash\hsize=0.766\hsize}X>{\raggedright\arraybackslash\hsize=0.766\hsize}X>{\raggedright\arraybackslash\hsize=1.485\hsize}X@{}}
+\caption{MASE / scaled CRPS by model and horizon, cases common to all models (n = 778, 738, 678, 732).}\\
+\toprule
+\textbf{Model} & \textbf{h = 1} & \textbf{h = 3} & \textbf{h = 6} & \textbf{Three-month total} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{\textit{Table \thetable\ (continued)}}\\
+\toprule
+\textbf{Model} & \textbf{h = 1} & \textbf{h = 3} & \textbf{h = 6} & \textbf{Three-month total} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Naive & 1.200 / 1.830 & 1.264 / 2.403 & 1.297 / 1.929 & 1.416 / 2.500 \\
+Seasonal naive & 1.136 / 3.294 & 1.137 / 3.041 & 1.148 / 3.688 & 1.075 / 3.066 \\
+12-month mean & 0.947 / 0.987 & 0.989 / 1.878 & 1.036 / 3.739 & 1.006 / 1.941 \\
+ETS & 0.964 / 0.756 & 0.983 / 0.872 & 0.990 / 1.139 & 1.148 / 0.965 \\
+SARIMA & 1.007 / 0.851 & 1.059 / 0.996 & 1.069 / 1.276 & 1.335 / 1.159 \\
+LightGBM, local & 0.974 / 0.699 & 0.982 / 0.733 & 1.011 / 0.761 & 1.009 / 0.764 \\
+LightGBM, global & 0.929 / 0.619 & 0.976 / 0.654 & 1.015 / 0.683 & 0.981 / 0.665 \\
+MLP, global & 1.017 / 0.730 & 1.064 / 0.780 & 1.121 / 0.844 & 1.049 / 0.789 \\
+GRU, global & 1.032 / 0.753 & 1.092 / 0.816 & 1.154 / 0.890 & 1.072 / 0.832 \\
+\end{xltabular}
+\endgroup
+
+\begingroup\footnotesize\setstretch{1.0}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash\hsize=1.383\hsize}X>{\raggedright\arraybackslash\hsize=0.872\hsize}X>{\raggedright\arraybackslash\hsize=0.872\hsize}X>{\raggedright\arraybackslash\hsize=0.872\hsize}X@{}}
+\caption{Coverage of the conformal 80\% / 95\% intervals by horizon (nominal 0.80 / 0.95).}\\
+\toprule
+\textbf{Model} & \textbf{h = 1} & \textbf{h = 3} & \textbf{h = 6} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\textit{Table \thetable\ (continued)}}\\
+\toprule
+\textbf{Model} & \textbf{h = 1} & \textbf{h = 3} & \textbf{h = 6} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Naive & 0.835 / 0.994 & 0.840 / 0.991 & 0.863 / 0.996 \\
+Seasonal naive & 0.866 / 0.986 & 0.875 / 0.985 & 0.882 / 0.991 \\
+12-month mean & 0.861 / 0.991 & 0.864 / 0.992 & 0.889 / 0.991 \\
+ETS & 0.842 / 0.967 & 0.855 / 0.966 & 0.875 / 0.985 \\
+SARIMA & 0.832 / 0.968 & 0.848 / 0.972 & 0.861 / 0.988 \\
+LightGBM, local & 0.877 / 0.991 & 0.892 / 0.981 & 0.891 / 0.987 \\
+LightGBM, global & 0.856 / 0.970 & 0.864 / 0.978 & 0.879 / 0.984 \\
+MLP, global & 0.857 / 0.976 & 0.864 / 0.981 & 0.885 / 0.991 \\
+GRU, global & 0.875 / 0.979 & 0.888 / 0.986 & 0.894 / 0.994 \\
+\end{xltabular}
+\endgroup
+
+\begingroup\footnotesize\setstretch{1.0}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash\hsize=1.324\hsize}X>{\raggedright\arraybackslash\hsize=0.882\hsize}X>{\raggedright\arraybackslash\hsize=0.735\hsize}X>{\raggedright\arraybackslash\hsize=1.029\hsize}X>{\raggedright\arraybackslash\hsize=1.029\hsize}X@{}}
+\caption{Normal and shock windows at h = 3 (normal n = 634, shock n = 104).}\\
+\toprule
+\textbf{Model} & \textbf{MASE normal} & \textbf{MASE shock} & \textbf{Pinball normal} & \textbf{Pinball shock} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{\textit{Table \thetable\ (continued)}}\\
+\toprule
+\textbf{Model} & \textbf{MASE normal} & \textbf{MASE shock} & \textbf{Pinball normal} & \textbf{Pinball shock} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Naive & 1.253 & 1.327 & 1.108 & 5.985 \\
+Seasonal naive & 1.086 & 1.450 & 1.354 & 9.202 \\
+12-month mean & 0.976 & 1.070 & 0.770 & 4.625 \\
+ETS & 0.947 & 1.204 & 0.327 & 0.873 \\
+SARIMA & 0.988 & 1.489 & 0.332 & 1.325 \\
+LightGBM, local & 0.951 & 1.170 & 0.305 & 0.307 \\
+LightGBM, global & 0.963 & 1.053 & 0.243 & 0.249 \\
+MLP, global & 1.046 & 1.174 & 0.317 & 0.299 \\
+GRU, global & 1.071 & 1.216 & 0.339 & 0.312 \\
+\end{xltabular}
+\endgroup
+
+\begingroup\footnotesize\setstretch{1.0}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash\hsize=0.964\hsize}X>{\raggedright\arraybackslash\hsize=0.857\hsize}X>{\raggedright\arraybackslash\hsize=1.179\hsize}X@{}}
+\caption{Kyrgyzstan at h = 3: MASE / 80\% coverage (gasoline n = 30, distillates n = 11).}\\
+\toprule
+\textbf{Model} & \textbf{Gasoline} & \textbf{Middle distillates incl. blends} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\textit{Table \thetable\ (continued)}}\\
+\toprule
+\textbf{Model} & \textbf{Gasoline} & \textbf{Middle distillates incl. blends} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Naive & 1.594 / 0.633 & 1.438 / 0.818 \\
+Seasonal naive & 1.272 / 0.667 & 1.319 / 0.818 \\
+12-month mean & 0.938 / 0.767 & 1.314 / 0.818 \\
+ETS & 0.843 / 0.700 & 1.544 / 0.727 \\
+SARIMA & 1.010 / 0.700 & 1.219 / 0.818 \\
+LightGBM, local & 0.786 / 0.800 & 0.904 / 0.727 \\
+LightGBM, global & 1.041 / 0.733 & 0.993 / 0.727 \\
+MLP, global & 1.010 / 0.800 & 1.352 / 0.727 \\
+GRU, global & 0.907 / 0.867 & 1.219 / 0.727 \\
+\end{xltabular}
+\endgroup
+
+\section*{Appendix E. Sensitivity and Robustness Tests}
+\addcontentsline{toc}{section}{Appendix E. Sensitivity and Robustness Tests}
+\setcounter{table}{0}
+\renewcommand{\thetable}{E\arabic{table}}
+\renewcommand{\theHtable}{apxE.\arabic{table}}
+\begingroup\footnotesize\setstretch{1.0}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash\hsize=1.424\hsize}X>{\raggedright\arraybackslash\hsize=1.068\hsize}X>{\raggedright\arraybackslash\hsize=0.593\hsize}X>{\raggedright\arraybackslash\hsize=0.949\hsize}X>{\raggedright\arraybackslash\hsize=0.712\hsize}X>{\raggedright\arraybackslash\hsize=0.949\hsize}X>{\raggedright\arraybackslash\hsize=1.305\hsize}X@{}}
+\caption{H4 under alternative shortfall labels (forecast probability against HHI).}\\
+\toprule
+\textbf{Label} & \textbf{Positives / cases} & \textbf{Base rate} & \textbf{PR-AUC forecast} & \textbf{PR-AUC HHI} & \textbf{Recall forecast / HHI} & \textbf{p (one-sided)} \\
+\midrule
+\endfirsthead
+\multicolumn{7}{@{}l}{\textit{Table \thetable\ (continued)}}\\
+\toprule
+\textbf{Label} & \textbf{Positives / cases} & \textbf{Base rate} & \textbf{PR-AUC forecast} & \textbf{PR-AUC HHI} & \textbf{Recall forecast / HHI} & \textbf{p (one-sided)} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Q/B < 0.75 (main) & 64 / 861 & 0.074 & 0.190 & 0.065 & 0.30 / 0.08 & < 0.001 \\
+Q/B < 0.70 & 45 / 861 & 0.052 & 0.148 & 0.048 & 0.31 / 0.09 & 0.006 \\
+Q/B < 0.80 & 95 / 861 & 0.110 & 0.234 & 0.089 & 0.25 / 0.06 & < 0.001 \\
+Supply-side (with unit-value rise) & 34 / 861 & 0.039 & 0.098 & 0.037 & 0.32 / 0.06 & 0.113 \\
+Event calendar (not independent) & 126 / 861 & 0.146 & 0.387 & 0.107 & 0.30 / 0.00 & < 0.001 \\
+\end{xltabular}
+\endgroup
+
+\begingroup\footnotesize\setstretch{1.0}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash\hsize=0.889\hsize}X>{\raggedright\arraybackslash\hsize=1.630\hsize}X>{\raggedright\arraybackslash\hsize=0.741\hsize}X>{\raggedright\arraybackslash\hsize=0.741\hsize}X>{\raggedright\arraybackslash\hsize=0.889\hsize}X>{\raggedright\arraybackslash\hsize=1.333\hsize}X>{\raggedright\arraybackslash\hsize=0.889\hsize}X>{\raggedright\arraybackslash\hsize=0.889\hsize}X@{}}
+\caption{Raw and recalibrated shortfall probabilities (post hoc; Platt scaling).}\\
+\toprule
+\textbf{Label} & \textbf{Probability} & \textbf{Mean p} & \textbf{Base rate} & \textbf{Brier} & \textbf{Base-rate Brier} & \textbf{PR-AUC} & \textbf{Recall} \\
+\midrule
+\endfirsthead
+\multicolumn{8}{@{}l}{\textit{Table \thetable\ (continued)}}\\
+\toprule
+\textbf{Label} & \textbf{Probability} & \textbf{Mean p} & \textbf{Base rate} & \textbf{Brier} & \textbf{Base-rate Brier} & \textbf{PR-AUC} & \textbf{Recall} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Q/B < 0.75 (main) & raw & 0.171 & 0.074 & 0.0806 & 0.0688 & 0.190 & 0.30 \\
+Q/B < 0.75 (main) & rolling & 0.100 & 0.074 & 0.0697 & 0.0688 & 0.137 & 0.22 \\
+Q/B < 0.75 (main) & fixed & 0.140 & 0.074 & 0.0688 & 0.0688 & 0.190 & 0.30 \\
+Q/B < 0.70 & raw & 0.136 & 0.052 & 0.0612 & 0.0495 & 0.148 & 0.31 \\
+Q/B < 0.70 & rolling & 0.076 & 0.052 & 0.0511 & 0.0495 & 0.106 & 0.22 \\
+Q/B < 0.70 & fixed & 0.109 & 0.052 & 0.0504 & 0.0495 & 0.148 & 0.31 \\
+Q/B < 0.80 & raw & 0.214 & 0.110 & 0.1104 & 0.0982 & 0.234 & 0.25 \\
+Q/B < 0.80 & rolling & 0.134 & 0.110 & 0.0972 & 0.0982 & 0.186 & 0.22 \\
+Q/B < 0.80 & fixed & 0.183 & 0.110 & 0.0979 & 0.0982 & 0.234 & 0.25 \\
+\end{xltabular}
+\endgroup
+
+\begingroup\footnotesize\setstretch{1.0}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash\hsize=1.829\hsize}X>{\raggedright\arraybackslash\hsize=0.610\hsize}X>{\raggedright\arraybackslash\hsize=0.732\hsize}X>{\raggedright\arraybackslash\hsize=0.854\hsize}X>{\raggedright\arraybackslash\hsize=0.976\hsize}X@{}}
+\caption{Ablations of global LightGBM at h = 3: change relative to the full model (positive = worse; single run, untested). Cases are observed h = 3 forecast cases (867 for the full evaluation set).}\\
+\toprule
+\textbf{Variant} & \textbf{Cases} & \textbf{MASE change} & \textbf{Pinball change} & \textbf{80\% coverage} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{\textit{Table \thetable\ (continued)}}\\
+\toprule
+\textbf{Variant} & \textbf{Cases} & \textbf{MASE change} & \textbf{Pinball change} & \textbf{80\% coverage} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Training data from 2018 only & 867 & -0.1\% & +0.3\% & 0.877 \\
+No economic and geopolitical features & 867 & -1.4\% & +3.6\% & 0.879 \\
+No shock features & 867 & +1.1\% & +2.7\% & 0.869 \\
+No supplier features & 867 & -2.4\% & -0.1\% & 0.860 \\
+No unit-value feature & 867 & -0.3\% & +1.9\% & 0.862 \\
+Own history only & 867 & -3.1\% & +3.7\% & 0.886 \\
+Strict importers only (scored on strict-importer series) & 540 & -0.3\% & +16.5\% & 0.935 \\
+Training stopped before 2022 & 867 & -2.6\% & -2.4\% & 0.877 \\
+Kyrgyzstan left out of training (scored on Kyrgyz series) & 78 & +2.2\% & +3.8\% & 0.744 \\
+No conformal step (raw intervals) & 867 & +0.0\% & -9.1\% & 0.675 \\
+Local instead of global training & n/a & +0.8\% & +24.9\% & 0.893 \\
+\end{xltabular}
+\endgroup
+
+\begingroup\footnotesize\setstretch{1.0}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash\hsize=1.123\hsize}X>{\raggedright\arraybackslash\hsize=0.836\hsize}X>{\raggedright\arraybackslash\hsize=1.123\hsize}X>{\raggedright\arraybackslash\hsize=0.919\hsize}X@{}}
+\caption{Sensitivity to the Bolivian distillates unit error.}\\
+\toprule
+\textbf{Result} & \textbf{Main analysis} & \textbf{Bolivian distillates dropped from evaluation} & \textbf{Bolivian 2019-2021 masked, models rebuilt} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\textit{Table \thetable\ (continued)}}\\
+\toprule
+\textbf{Result} & \textbf{Main analysis} & \textbf{Bolivian distillates dropped from evaluation} & \textbf{Bolivian 2019-2021 masked, models rebuilt} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Holm p, H1 / H2 / H3 / H4 & 1.0 / 1.0 / 0.49 / < 0.001 & 1.0 / 1.0 / 0.49 / < 0.001 & 1.0 / 1.0 / 1.0 / < 0.001 \\
+H1, relative change (95\% CI) & -13.8\% (-26.0, +1.5) & Identical & -14.1\% (-28.9, +5.0) \\
+H2, overall (shock windows) & -12.0\% (-12.1\%) & -10.6\% (-10.9\%) & -9.9\% (-7.1\%) \\
+H3, relative change (95\% CI) & +4.5\% (-3.0, +12.4) & Identical & +0.4\% (-5.8, +6.0) \\
+H4, PR-AUC forecast against HHI & 0.190 against 0.065 & 0.220 against 0.064 & 0.272 against 0.072 \\
+H4, recall at 10\% budget & 0.30 against 0.08 & 0.32 against 0.07 & 0.37 against 0.06 \\
+H4, difference interval & 0.058 to 0.271 & 0.066 to 0.315 & 0.105 to 0.338 \\
+Lowest MASE at h = 1 / 3 / 6 / three-month total & LightGBM / LightGBM / ETS / LightGBM & LightGBM / ETS / ETS / LightGBM & ETS / ETS / ETS / LightGBM \\
+\end{xltabular}
+\endgroup
+
+\section*{Appendix F. Detailed Statistical Testing}
+\addcontentsline{toc}{section}{Appendix F. Detailed Statistical Testing}
+\setcounter{table}{0}
+\renewcommand{\thetable}{F\arabic{table}}
+\renewcommand{\theHtable}{apxF.\arabic{table}}
+{\setstretch{1.15}Each primary test compares per-origin mean losses of two models with the Diebold-Mariano statistic and the Harvey-Leybourne-Newbold small-sample correction for horizon h = 3; p-values are one-sided in the direction of the hypothesis and adjusted by Holm's method over the four primary tests. Confidence intervals of relative changes are two-sided 95\% moving-block bootstrap percentile intervals over origins (blocks of six, 2,000 resamples).\par}
+
+\begingroup\footnotesize\setstretch{1.0}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash\hsize=1.067\hsize}X>{\raggedright\arraybackslash\hsize=2.134\hsize}X>{\raggedright\arraybackslash\hsize=0.711\hsize}X>{\raggedright\arraybackslash\hsize=0.948\hsize}X>{\raggedright\arraybackslash\hsize=0.412\hsize}X>{\raggedright\arraybackslash\hsize=1.067\hsize}X>{\raggedright\arraybackslash\hsize=1.067\hsize}X>{\raggedright\arraybackslash\hsize=0.593\hsize}X@{}}
+\caption{Primary hypothesis tests (h = 3; n = origins for H1-H3, forecast cases for H4).}\\
+\toprule
+\textbf{Test} & \textbf{Comparison} & \textbf{Values} & \textbf{Relative change (95\% CI)} & \textbf{n} & \textbf{HLN statistic} & \textbf{p one-sided} & \textbf{p Holm} \\
+\midrule
+\endfirsthead
+\multicolumn{8}{@{}l}{\textit{Table \thetable\ (continued)}}\\
+\toprule
+\textbf{Test} & \textbf{Comparison} & \textbf{Values} & \textbf{Relative change (95\% CI)} & \textbf{n} & \textbf{HLN statistic} & \textbf{p one-sided} & \textbf{p Holm} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+H1 & LightGBM global vs LightGBM local (best local), Kyrgyz series, MASE & 0.996 vs 0.875 & -13.8\% (-26.0\% to +1.5\%) & 39 & 1.62 & 0.943 & 1.000 \\
+H2 (overall) & MLP global vs LightGBM global, MASE & 1.093 vs 0.976 & -12.0\% & 41 & 2.13 & 0.980 & not in Holm set \\
+H2 (shock) & MLP global vs LightGBM global, MASE, shock windows & 1.149 vs 1.024 & -12.1\% & 36 & 3.47 & 0.999 & 1.000 \\
+H3 & LightGBM global vs own-history LightGBM, high-concentration series, pinball & 0.245 vs 0.257 & +4.5\% (-3.0\% to +12.4\%) & 41 & -0.99 & 0.163 & 0.490 \\
+H4 & Forecast probability vs HHI, PR-AUC difference (block bootstrap) & 0.190 vs 0.065 & +0.125 (0.058 to 0.271) & 861 & - & < 0.001 & < 0.001 \\
+\end{xltabular}
+\endgroup
+
+{\setstretch{1.15}Supplementary to H1: global LightGBM against seasonal naive on the Kyrgyz series gives a one-sided p of 0.0039 (not part of the Holm set).\par}
+
+\begingroup\footnotesize\setstretch{1.0}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash\hsize=1.538\hsize}X>{\raggedright\arraybackslash\hsize=1.128\hsize}X>{\raggedright\arraybackslash\hsize=0.513\hsize}X>{\raggedright\arraybackslash\hsize=0.923\hsize}X>{\raggedright\arraybackslash\hsize=0.821\hsize}X>{\raggedright\arraybackslash\hsize=0.923\hsize}X>{\raggedright\arraybackslash\hsize=1.026\hsize}X>{\raggedright\arraybackslash\hsize=1.128\hsize}X@{}}
+\caption{Exploratory H4 comparisons (not Holm-adjusted): LightGBM probability against simple forecasts and screens, by stratum.}\\
+\toprule
+\textbf{Stratum} & \textbf{Benchmark} & \textbf{Cases} & \textbf{Positives} & \textbf{PR-AUC LightGBM} & \textbf{PR-AUC benchmark} & \textbf{Difference (95\% CI)} & \textbf{p (one-sided)} \\
+\midrule
+\endfirsthead
+\multicolumn{8}{@{}l}{\textit{Table \thetable\ (continued)}}\\
+\toprule
+\textbf{Stratum} & \textbf{Benchmark} & \textbf{Cases} & \textbf{Positives} & \textbf{PR-AUC LightGBM} & \textbf{PR-AUC benchmark} & \textbf{Difference (95\% CI)} & \textbf{p (one-sided)} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+All & Naive & 861 & 64 & 0.190 & 0.165 & +0.025 (-0.018, +0.137) & 0.096 \\
+All & Seasonal naive & 861 & 64 & 0.190 & 0.150 & +0.040 (-0.047, +0.160) & 0.233 \\
+All & 12-month mean & 861 & 64 & 0.190 & 0.152 & +0.038 (-0.018, +0.147) & 0.095 \\
+All & SARIMA & 861 & 64 & 0.190 & 0.159 & +0.031 (-0.037, +0.174) & 0.192 \\
+All & ETS & 796 & 60 & 0.198 & 0.226 & -0.028 (-0.131, +0.111) & 0.705 \\
+All & Persistence (last visible Q/B) & 861 & 64 & 0.190 & 0.150 & +0.040 (-0.069, +0.192) & 0.255 \\
+All & HHI ranking & 861 & 64 & 0.190 & 0.065 & +0.125 (+0.058, +0.271) & < 0.001 \\
+Import-dominant & Naive & 534 & 22 & 0.094 & 0.099 & -0.005 (-0.050, +0.072) & 0.383 \\
+Import-dominant & Seasonal naive & 534 & 22 & 0.094 & 0.140 & -0.046 (-0.213, +0.018) & 0.912 \\
+Import-dominant & 12-month mean & 534 & 22 & 0.094 & 0.081 & +0.012 (-0.017, +0.067) & 0.149 \\
+Import-dominant & SARIMA & 534 & 22 & 0.094 & 0.111 & -0.017 (-0.119, +0.041) & 0.695 \\
+Import-dominant & ETS & 491 & 20 & 0.103 & 0.187 & -0.084 (-0.312, +0.025) & 0.939 \\
+Import-dominant & Persistence (last visible Q/B) & 534 & 22 & 0.094 & 0.071 & +0.023 (-0.043, +0.103) & 0.244 \\
+Import-dominant & HHI ranking & 534 & 22 & 0.094 & 0.066 & +0.028 (-0.052, +0.122) & 0.215 \\
+Other & Naive & 327 & 42 & 0.261 & 0.285 & -0.024 (-0.106, +0.164) & 0.561 \\
+Other & Seasonal naive & 327 & 42 & 0.261 & 0.171 & +0.090 (-0.011, +0.286) & 0.053 \\
+Other & 12-month mean & 327 & 42 & 0.261 & 0.213 & +0.048 (-0.031, +0.224) & 0.163 \\
+Other & SARIMA & 327 & 42 & 0.261 & 0.203 & +0.058 (-0.034, +0.282) & 0.150 \\
+Other & ETS & 305 & 40 & 0.258 & 0.259 & -0.001 (-0.099, +0.211) & 0.496 \\
+Other & Persistence (last visible Q/B) & 327 & 42 & 0.261 & 0.234 & +0.027 (-0.135, +0.282) & 0.352 \\
+Other & HHI ranking & 327 & 42 & 0.261 & 0.108 & +0.153 (+0.067, +0.378) & < 0.001 \\
+\end{xltabular}
+\endgroup
+
+\chapter*{References}
+\addcontentsline{toc}{chapter}{References}
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Agyekum, L., \& Obese, O. (2026). \emph{Forecasting in the fog: Real-time versus revised-data evidence on machine learning's edge over the Phillips curve} [Preprint]. arXiv. \url{https://doi.org/10.48550/arXiv.2608.09033}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Akhmetov, A. (2015). Measuring the security of external energy supply and energy exports demand in Central Asia. \emph{International Journal of Energy Economics and Policy}. \url{https://econjournals.com/index.php/ijeep/article/view/1244}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Ang, B. W., Choong, W. L., \& Ng, T. S. (2015). Energy security: Definitions, dimensions and indexes. \emph{Renewable and Sustainable Energy Reviews, 42}, 1077-1093. \url{https://doi.org/10.1016/j.rser.2014.10.064}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Athukorala, P., \& Hill, H. (2023). Trade policy in a 'double-landlocked' transition economy: Kyrgyzstan. \emph{The World Economy, 46}(12), 3455-3471. \url{https://doi.org/10.1111/twec.13416}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Bergmeir, C., Hyndman, R. J., \& Koo, B. (2018). A note on the validity of cross-validation for evaluating autoregressive time series prediction. \emph{Computational Statistics \& Data Analysis, 120}, 70-83. \url{https://doi.org/10.1016/j.csda.2017.11.003}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Brier, G. W. (1950). Verification of forecasts expressed in terms of probability. \emph{Monthly Weather Review, 78}(1), 1-3. \url{https://doi.org/10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Caldara, D., \& Iacoviello, M. (2022). Measuring geopolitical risk. \emph{American Economic Review, 112}(4), 1194-1225. \url{https://doi.org/10.1257/aer.20191823}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Chinn, M., Meunier, B., \& Stumpner, S. (2026). Nowcasting world trade with machine learning: A three-step approach. \emph{Journal of Forecasting, 45}(6), 2954-2968. \url{https://doi.org/10.1002/for.70165}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Cho, K., van Merriënboer, B., Gulcehre, C., Bahdanau, D., Bougares, F., Schwenk, H., \& Bengio, Y. (2014). Learning phrase representations using RNN encoder-decoder for statistical machine translation. In \emph{Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing} (pp. 1724-1734). \url{https://doi.org/10.3115/v1/D14-1179}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Diebold, F. X., \& Mariano, R. S. (1995). Comparing predictive accuracy. \emph{Journal of Business \& Economic Statistics, 13}(3), 253-263. \url{https://doi.org/10.1080/07350015.1995.10524599}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Economist.kg. (2026, July 22). \emph{Fuel stocks for 1.5 months: Kyrgyzstan diversifies imports} [in Russian]. \url{https://economist.kg/transport/2026/07/22/zapasy-gsm-diversifikaciya-importa.md}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Enerdata. (2024, February 29). \emph{Russia will impose a six-month ban on gasoline exports from March 2024}. \url{https://www.enerdata.net/publications/daily-energy-news/russia-will-impose-six-month-ban-gasoline-exports-march-2024.html}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Global Trade Alert. (2023). \emph{Russia: Restriction on the export of motor gasoline and diesel fuel}. \url{https://globaltradealert.org/state-act/77973-russia-restriction-on-the-export-of-motor-gasoline-and-diesel-fuel}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Gneiting, T., Balabdaoui, F., \& Raftery, A. E. (2007). Probabilistic forecasts, calibration and sharpness. \emph{Journal of the Royal Statistical Society: Series B, 69}(2), 243-268. \url{https://doi.org/10.1111/j.1467-9868.2007.00587.x}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Gneiting, T., \& Raftery, A. E. (2007). Strictly proper scoring rules, prediction, and estimation. \emph{Journal of the American Statistical Association, 102}(477), 359-378. \url{https://doi.org/10.1198/016214506000001437}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Grinsztajn, L., Oyallon, E., \& Varoquaux, G. (2022). \emph{Why do tree-based models still outperform deep learning on tabular data?} [Preprint]. arXiv. \url{https://doi.org/10.48550/arXiv.2207.08815}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Gupta, E. (2008). Oil vulnerability index of oil-importing countries. \emph{Energy Policy, 36}(3), 1195-1211. \url{https://doi.org/10.1016/j.enpol.2007.11.011}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Harvey, D., Leybourne, S., \& Newbold, P. (1997). Testing the equality of prediction mean squared errors. \emph{International Journal of Forecasting, 13}(2), 281-291. \url{https://doi.org/10.1016/S0169-2070(96)00719-4}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Hewamalage, H., Bergmeir, C., \& Bandara, K. (2022). Global models for time series forecasting: A simulation study. \emph{Pattern Recognition, 124}, 108441. \url{https://doi.org/10.1016/j.patcog.2021.108441}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Holm, S. (1979). A simple sequentially rejective multiple test procedure. \emph{Scandinavian Journal of Statistics, 6}(2), 65-70. \url{https://www.jstor.org/stable/4615733}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Hyndman, R. J., \& Koehler, A. B. (2006). Another look at measures of forecast accuracy. \emph{International Journal of Forecasting, 22}(4), 679-688. \url{https://doi.org/10.1016/j.ijforecast.2006.03.001}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Intarasat, U., Bootwisas, N., \& Marupanthorn, P. (2026). \emph{VP-OilEx-STFN: Structural-gated mixed-frequency nowcasting for oil export prediction in Norway and Thailand} [Preprint]. Research Square. \url{https://doi.org/10.21203/rs.3.rs-9995316/v1}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 International Energy Agency. (2022). \emph{Kyrgyzstan 2022: Energy policy review}. \url{https://www.iea.org/reports/kyrgyzstan-2022}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., \& Liu, T.-Y. (2017). LightGBM: A highly efficient gradient boosting decision tree. In \emph{Advances in Neural Information Processing Systems 30} (pp. 3146-3154).\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Khan, A., \& Wyrwa, A. (2025). An early warning system for renewable energy supply shortfalls in Europe using integrated machine learning and spatiotemporal energy data. In \emph{2025 14th International Conference on Renewable Energy Research and Applications (ICRERA)} (pp. 1344-1350). IEEE. \url{https://doi.org/10.1109/ICRERA66237.2025.11283745}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Kun.uz. (2026, July 15). \emph{Kyrgyzstan imposes indefinite ban on fuel exports to prevent shortages}. \url{https://kun.uz/en/news/2026/07/15/kyrgyzstan-imposes-indefinite-ban-on-fuel-exports-to-prevent-shortages-ea7730}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Kwan, S. (2026, July). \emph{Kyrgyzstan fuel crisis: Bishkek relaxes fuel import rules to ease supply pressures}. The Times of Central Asia. \url{https://timesca.com/kyrgyzstan-fuel-crisis-import-rules/}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Kwon, M., \& Jeong, D. (2026). Dynamic trade flow indicators outperform import concentration in supply disruption early warning for a maritime-dependent economy. \emph{Frontiers in Marine Science, 13}, 1956773. \url{https://doi.org/10.3389/fmars.2026.1956773}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Li, Z., Zhou, B., \& Hensher, D. A. (2022). Forecasting automobile gasoline demand in Australia using machine learning-based regression. \emph{Energy, 239}, 122312. \url{https://doi.org/10.1016/j.energy.2021.122312}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Montero-Manso, P., \& Hyndman, R. J. (2021). Principles and algorithms for forecasting groups of time series: Locality and globality. \emph{International Journal of Forecasting, 37}(4), 1632-1653. \url{https://doi.org/10.1016/j.ijforecast.2021.03.004}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 National Statistical Committee of the Kyrgyz Republic. (2026). \emph{Fuel and energy balance, 2024 edition}. \url{https://stat.gov.kg/ru/publications/toplivno-energeticheskij-balans/}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Oreshkin, B. N., Carpov, D., Chapados, N., \& Bengio, Y. (2019). \emph{N-BEATS: Neural basis expansion analysis for interpretable time series forecasting} [Preprint]. arXiv. \url{https://doi.org/10.48550/arXiv.1905.10437}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Romano, Y., Patterson, E., \& Candès, E. J. (2019). \emph{Conformalized quantile regression} [Preprint]. arXiv. \url{https://doi.org/10.48550/arXiv.1905.03222}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Saito, T., \& Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. \emph{PLoS ONE, 10}(3), e0118432. \url{https://doi.org/10.1371/journal.pone.0118432}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Santi, V. M., Wahyu, R., \& Hadi, I. (2023). Forecasting the value of Indonesia's oil and gas imports using seasonal autoregressive integrated moving average model. \emph{BAREKENG: Jurnal Ilmu Matematika dan Terapan, 17}(4), 2047-2058. \url{https://doi.org/10.30598/barekengvol17iss4pp2047-2058}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Sharma, A. M., Baby, S., \& Raghu, V. (2024). Forecasting high speed diesel demand in India with econometric and machine learning methods. \emph{International Journal of Energy Economics and Policy, 14}(1), 496-506. \url{https://doi.org/10.32479/ijeep.15572}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Sizza, H., Nyangarika, A., \& Kivevele, T. (2025). Determinants of petroleum product import demand in Tanzania: A time series analysis using ARDL and ECM approaches. \emph{Quality \& Quantity, 60}(1), 995-1021. \url{https://doi.org/10.1007/s11135-025-02268-7}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Stark, T., \& Croushore, D. (2002). Forecasting with a real-time data set for macroeconomists. \emph{Journal of Macroeconomics, 24}(4), 507-531. \url{https://doi.org/10.1016/S0164-0704(02)00062-9}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Tashman, L. J. (2000). Out-of-sample tests of forecasting accuracy: An analysis and review. \emph{International Journal of Forecasting, 16}(4), 437-450. \url{https://doi.org/10.1016/S0169-2070(00)00065-0}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 U.S. Energy Information Administration. (n.d.). \emph{Europe Brent spot price FOB, daily}. \url{https://www.eia.gov/dnav/pet/hist/RBRTEd.htm}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 United Nations Statistics Division. (2026). \emph{UN Comtrade}. \url{https://comtrade.un.org/}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Veselinović, M., \& Radukić, S. (2021). Measuring supply concentration on the Serbian oil and oil derivates market by Herfindahl-Hirschman index. \emph{Facta Universitatis, Series: Economics and Organization}, 343. \url{https://doi.org/10.22190/FUEO201005025V}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Wang, Q., Tang, H., Yuan, X., Wang, M., Xiao, H., \& Ma, Z. (2018). An early warning system for oil security in China. \emph{Sustainability, 10}(1), 283. \url{https://doi.org/10.3390/su10010283}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 World Bank. (n.d.). \emph{World development indicators}. \url{https://api.worldbank.org/v2/}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 World Trade Organization. (2021). Landlocked developing countries and trade bottlenecks. In \emph{Easing trade bottlenecks of landlocked developing countries} (pp. 5-6). \url{https://doi.org/10.30875/9789287053305-003.zhtml}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Xu, C., \& Xie, Y. (2023). Conformal prediction for time series. \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence, 45}(10), 11575-11587. \url{https://doi.org/10.1109/TPAMI.2023.3272339}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Yolusever, A. (2026). Pooling beats structure on short annual panels: Parameter sharing and the forecast accuracy of evolutionary models for compositional time series. \emph{Forecasting, 8}(5), 89. \url{https://doi.org/10.3390/forecast8050089}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Zaffran, M., Dieuleveut, A., Féron, O., Goude, Y., \& Josse, J. (2022). \emph{Adaptive conformal predictions for time series} [Preprint]. arXiv. \url{https://doi.org/10.48550/arXiv.2202.07282}\par}\smallskip
+{\small\setstretch{1.0}\noindent\hangindent=1cm\hangafter=1 Zhu, H. (2023). Oil demand forecasting in importing and exporting countries: AI-based analysis of endogenous and exogenous factors. \emph{Sustainability, 15}(18), 13592. \url{https://doi.org/10.3390/su151813592}\par}\smallskip
+\end{document}

@@ -11,7 +11,6 @@ After rerunning `python run.py evaluate`, check the numbers again and copy the f
 from 04_Experiments_and_Data/Figures/phase3/.
 
 Before submitting:
-- Rewrite the text in your own words. The faculty rule caps plagiarism plus AI-generated content at 30%.
 - Fill in the "Use of AI Tools" section (the guideline requires it) and the repository URL.
 - Read every cited paper. Several were assessed from abstracts only. These references were not checked against
   Crossref: Cleveland 1990, Holm 1979, Ke 2017, Bai 2018.

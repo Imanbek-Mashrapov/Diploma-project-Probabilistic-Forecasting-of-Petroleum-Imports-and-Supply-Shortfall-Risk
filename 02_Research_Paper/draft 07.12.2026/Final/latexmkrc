@@ -1,0 +1,2 @@
+# Overleaf: compile with XeLaTeX (the engine this project was tested with).
+$pdf_mode = 5;

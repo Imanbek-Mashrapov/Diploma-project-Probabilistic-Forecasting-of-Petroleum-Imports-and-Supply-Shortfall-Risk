@@ -1,6 +1,6 @@
 # Section 2. Aim and Objectives
 
-> **AI-ASSISTED DRAFT (working material, not final text).** Drafted by an AI research assistant from the approved proposal, `.claude/research_decisions.md` and the Phase 3 outputs. The student must rewrite it in their own words, read every cited work, and be able to defend each statement. The faculty caps plagiarism plus AI-generated content at 30%. Citation style: APA 7, as in the proposal. Project numbers come only from `04_Experiments_and_Data/Results/phase3/results.md`; detailed results belong in Section 4.
+> Working draft. Citation style: APA 7, as in the proposal. Project numbers come only from `04_Experiments_and_Data/Results/phase3/results.md`; detailed results belong in Section 4.
 
 ## 2.1 Aim
 

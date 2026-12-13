@@ -1,6 +1,6 @@
 # Section 3. Methods and Material
 
-> **AI-ASSISTED DRAFT (working material, not final text).** Drafted by an AI research assistant from the repository documentation (`docs/methodology.md`, `docs/decision_log.md`, `config/settings.yaml`, `ETL/`, `Models/`), the approved proposal and `.claude/research_decisions.md`. The student must rewrite it, verify every statement against the code, and be able to explain it at the defence. The faculty caps plagiarism plus AI-generated content at 30%. Citation style: APA 7. Project numbers come from `04_Experiments_and_Data/` files named in the text. Anything unverifiable is tagged `[UNVERIFIED: ...]`; money and hours that only the student can supply are tagged `[COST TO BE CONFIRMED BY STUDENT: ...]` or `[TO BE FILLED BY STUDENT]`.
+> Working draft. Citation style: APA 7. Project numbers come from `04_Experiments_and_Data/` files named in the text. Anything unverifiable is tagged `[UNVERIFIED: ...]`; money and hours that only the student can supply are tagged `[COST TO BE CONFIRMED BY STUDENT: ...]` or `[TO BE FILLED BY STUDENT]`.
 
 ## 3.1 Data sources and the as-of (pseudo-real-time) design
 

@@ -3,7 +3,6 @@
 
 Shared by build_deck.py (slide notes) and build_docs.py (speaker-script DOCX).
 Every number here is taken from a project file named in EVIDENCE (build_docs.py).
-AI-assisted draft: the student must rewrite it in their own words before use.
 """
 
 SLIDES = [

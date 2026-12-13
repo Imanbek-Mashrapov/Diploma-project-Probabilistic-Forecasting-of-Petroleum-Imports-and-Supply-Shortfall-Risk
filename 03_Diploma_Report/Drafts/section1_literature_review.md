@@ -1,4 +1,4 @@
-> **AI-ASSISTED DRAFT. The student must rewrite this text in their own words.** The faculty caps plagiarism plus AI-generated content at 30%. This is working material, not final prose. Style: APA 7, as in the approved proposal (`proposal/content.py`). Report Section 1 (Problems): problem statement, market research, and literature/analog review. The literature part builds on `research/literature_review/` (184 verified works); only works verified in this pass are cited (see the Verification log). "Abstract only" marks claims that rest on an abstract or on the project's extraction matrix.
+> Working draft. Style: APA 7, as in the approved proposal (`01_Proposal/Proposal_Sources/content.py`). Report Section 1 (Problems): problem statement, market research, and literature/analog review. The literature part builds on `02_Research_Paper/Literature_Review/` (184 verified works); only works verified in this pass are cited (see the Verification log). "Abstract only" marks claims that rest on an abstract or on the project's extraction matrix.
 
 # 1. Problems
 

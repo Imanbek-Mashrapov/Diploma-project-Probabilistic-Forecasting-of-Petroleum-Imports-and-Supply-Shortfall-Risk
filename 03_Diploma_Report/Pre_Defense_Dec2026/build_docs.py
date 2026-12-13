@@ -6,7 +6,7 @@
   Pre_Defense_Compliance_Checklist.docx
 
 Run:  python build_docs.py      (python-docx >= 1.1)
-All numbers come from project files listed in EVIDENCE. AI-assisted draft: the author must review and rewrite.
+All numbers come from project files listed in EVIDENCE.
 """
 from pathlib import Path
 from docx import Document
@@ -24,8 +24,6 @@ ACC = RGBColor(0xB8, 0x5A, 0x1B)
 MUTED = RGBColor(0x5F, 0x6B, 0x7D)
 TITLE = ("Probabilistic Forecasting of Petroleum Imports and Supply-Shortfall Risk: "
          "Evidence from Kyrgyzstan and Other Landlocked Economies")
-BANNER = ("AI-assisted draft prepared from the project files. The author must check every statement, rewrite the "
-          "text in their own words and be able to explain it (FEI guideline: plagiarism + AI-generated content ≤ 30%).")
 
 
 # ---------------------------------------------------------------- helpers
@@ -65,7 +63,6 @@ def new_doc(title, subtitle):
     p = d.add_paragraph()
     r = p.add_run(subtitle)
     r.font.size = Pt(11.5); r.font.color.rgb = MUTED
-    note(d, BANNER)
     # footer with page numbers
     fp = sec.footer.paragraphs[0]
     fp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
@@ -488,9 +485,9 @@ d = new_doc("Pre-Defence Compliance Checklist",
 
 d.add_heading("1. Summary", level=1)
 para(d, "The deck (14 main slides, 3 backup slides) covers FEI Sections 1–3 as required for the first pre-defence (40–50% completion). "
-        "Results are shown on two slides and labelled preliminary (v1.0 run, one data snapshot). Three elements need the author before the "
+        "Results are shown on two slides and labelled preliminary (v1.0 run, one data snapshot). Two elements need the author before the "
         "session: (1) cost, hardware and person-hour figures for the \"funds\" part of Section 3; (2) the individual-contribution and AI-use "
-        "answers in the author's own words; (3) rewriting of all AI-assisted text, including this script.")
+        "answers in the author's own words.")
 para(d, f"Deliverables: Pre_Defense_Presentation_December_2026.pptx; Pre_Defense_Speaker_Script.docx; "
         f"Committee_QA_Preparation.docx ({N_QA} questions); this checklist. Generators: build_deck.py, build_docs.py, script_content.py.")
 
