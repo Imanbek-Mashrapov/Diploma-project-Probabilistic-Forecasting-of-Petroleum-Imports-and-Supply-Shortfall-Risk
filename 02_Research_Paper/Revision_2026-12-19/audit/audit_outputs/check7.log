@@ -1,0 +1,58 @@
+pairs 33 fired 13
+expected by chance 12.5
+P(X >= 13) = 0.495  P(X<=k)=0.666
+               event_id iso3      product_group window_start window_end  evaluable_months     outcome  chance_p
+    KGZ_2017_KAZ_BORDER  KGZ           gasoline      2017-10    2018-02                 1    no_label     0.516
+    KGZ_2017_KAZ_BORDER  KGZ middle_incl_blends      2017-10    2018-02                 5    no_label     0.397
+  RUS_2023_GASOLINE_BAN  AZE           gasoline      2023-09    2024-01                 5 label_fired     0.598
+  RUS_2023_GASOLINE_BAN  UZB           gasoline      2023-09    2024-01                 5    no_label     0.115
+    RUS_2023_DIESEL_BAN  UZB middle_incl_blends      2023-09    2023-12                 4 label_fired     0.513
+RUS_2024_GASOLINE_BAN_1  AZE           gasoline      2024-03    2024-07                 5 label_fired     0.598
+RUS_2024_GASOLINE_BAN_1  UZB           gasoline      2024-03    2024-07                 2    no_label     0.115
+RUS_2024_GASOLINE_BAN_2  AZE           gasoline      2024-08    2025-02                 7 label_fired     0.675
+RUS_2024_GASOLINE_BAN_2  UZB           gasoline      2024-08    2025-02                 7    no_label     0.141
+  RUS_2025_GASOLINE_BAN  AZE           gasoline      2025-08    2026-08                13 label_fired     0.815
+  RUS_2025_GASOLINE_BAN  UZB           gasoline      2025-08    2026-08                 9    no_label     0.218
+    RUS_2025_DIESEL_BAN  UZB middle_incl_blends      2025-10    2026-08                 7 label_fired     0.910
+         KGZ_2023_QUOTA  KGZ           gasoline      2023-09    2024-02                 6    no_label     0.581
+         KGZ_2023_QUOTA  KGZ middle_incl_blends      2023-09    2024-02                 6    no_label     0.452
+ KGZ_2025_SUPPLY_STRESS  KGZ           gasoline      2025-10    2026-02                 5 label_fired     0.516
+ KGZ_2025_SUPPLY_STRESS  KGZ middle_incl_blends      2025-10    2026-02                 5    no_label     0.397
+ HUN_2022_FUEL_SHORTAGE  HUN           gasoline      2022-11    2023-02                 4 label_fired     0.270
+ HUN_2022_FUEL_SHORTAGE  HUN middle_incl_blends      2022-11    2023-02                 4 label_fired     0.230
+         CHE_2018_RHINE  CHE           gasoline      2018-10    2019-02                 5    no_label     0.135
+         CHE_2018_RHINE  CHE middle_incl_blends      2018-10    2019-02                 5    no_label     0.222
+         CHE_2022_RHINE  CHE           gasoline      2022-07    2022-11                 5 label_fired     0.135
+         CHE_2022_RHINE  CHE middle_incl_blends      2022-07    2022-11                 5 label_fired     0.222
+         PRY_2024_RIVER  PRY           gasoline      2024-09    2025-01                 5    no_label     0.104
+         PRY_2024_RIVER  PRY middle_incl_blends      2024-09    2025-01                 5    no_label     0.000
+     BOL_2024_LOGISTICS  BOL middle_incl_blends      2024-07    2024-09                 3    no_label     0.476
+   BOL_2024_FX_SHORTAGE  BOL           gasoline      2024-11    2026-08                22 label_fired     0.849
+   BOL_2024_FX_SHORTAGE  BOL middle_incl_blends      2024-11    2026-08                22 label_fired     0.874
+   LAO_2022_FX_SHORTAGE  LAO           gasoline      2021-11    2022-09                 7    no_label     0.220
+   LAO_2022_FX_SHORTAGE  LAO middle_incl_blends      2021-11    2022-09                 7    no_label     0.420
+   ZWE_2018_FX_SHORTAGE  ZWE           gasoline      2018-09    2019-09                13    no_label     0.218
+   ZWE_2018_FX_SHORTAGE  ZWE middle_incl_blends      2018-09    2019-09                13    no_label     0.176
+   BDI_2017_FX_SHORTAGE  BDI           gasoline      2017-04    2017-08                 5    no_label     0.110
+   BDI_2017_FX_SHORTAGE  BDI middle_incl_blends      2017-04    2017-08                 5    no_label     0.283
+                event_id      product_group             role window_start window_end  evaluable_months  flagged_months  min_ratio     outcome
+     KGZ_2017_KAZ_BORDER           gasoline supply_shortfall      2017-10    2018-02                 1               0      0.986    no_label
+     KGZ_2017_KAZ_BORDER middle_incl_blends supply_shortfall      2017-10    2018-02                 5               0      1.154    no_label
+          KGZ_2023_QUOTA           gasoline supply_shortfall      2023-09    2024-02                 6               0      0.794    no_label
+          KGZ_2023_QUOTA middle_incl_blends supply_shortfall      2023-09    2024-02                 6               0      0.960    no_label
+  KGZ_2025_SUPPLY_STRESS           gasoline supply_shortfall      2025-10    2026-02                 5               3      0.436 label_fired
+  KGZ_2025_SUPPLY_STRESS middle_incl_blends supply_shortfall      2025-10    2026-02                 5               0      0.933    no_label
+  KGZ_2026_SUPPLY_CRISIS           gasoline supply_shortfall      2026-06    2026-08                 0               0        NaN     no_data
+  KGZ_2026_SUPPLY_CRISIS middle_incl_blends supply_shortfall      2026-06    2026-08                 0               0        NaN     no_data
+     KGZ_2026_EXPORT_BAN           gasoline          context      2026-07    2026-08                 0               0        NaN     no_data
+     KGZ_2026_EXPORT_BAN middle_incl_blends          context      2026-07    2026-08                 0               0        NaN     no_data
+  KGZ_2026_PRICE_CONTROL           gasoline          context      2026-05    2026-08                 1               0      0.842    no_label
+  KGZ_2026_PRICE_CONTROL middle_incl_blends          context      2026-05    2026-08                 1               0      1.047    no_label
+     KAZ_ROAD_EXPORT_BAN           gasoline          context      2021-11    2026-08                55              12      0.436 label_fired
+     KAZ_ROAD_EXPORT_BAN middle_incl_blends          context      2021-11    2026-08                52               6      0.395 label_fired
+       GLOBAL_2020_COVID           gasoline     demand_shock      2020-03    2020-08                 6               2      0.707 label_fired
+       GLOBAL_2020_COVID middle_incl_blends     demand_shock      2020-03    2020-08                 6               0      0.772    no_label
+GLOBAL_2022_RUS_INVASION           gasoline          context      2022-02    2023-02                13               1      0.717 label_fired
+GLOBAL_2022_RUS_INVASION middle_incl_blends          context      2022-02    2023-02                10               4      0.395 label_fired
+      GLOBAL_2026_HORMUZ           gasoline          context      2026-02    2026-08                 4               0      0.842    no_label
+      GLOBAL_2026_HORMUZ middle_incl_blends          context      2026-02    2026-08                 4               0      1.047    no_label

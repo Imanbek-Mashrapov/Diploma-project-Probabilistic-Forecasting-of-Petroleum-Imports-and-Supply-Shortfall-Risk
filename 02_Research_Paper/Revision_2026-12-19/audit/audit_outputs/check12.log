@@ -1,0 +1,24 @@
+countries 22 >=200 days: 8 [('LAO', 825.0), ('BDI', 674.0), ('ZMB', 562.0), ('KAZ', 492.0), ('ZWE', 437.0), ('AND', 349.0), ('BFA', 280.0), ('RWA', 216.0)]
+KGZ lag 67.5  panel median 85.5
+HHI distinct values 436 of 861 ; p distinct 859
+MASE on common cases without ETS:
+task            m1     m3     m6   sum3
+model                                  
+gru_global   1.050  1.114  1.178  1.116
+lgbm_global  0.927  0.976  1.022  0.984
+lgbm_local   0.974  0.984  1.022  1.017
+mean12       0.956  0.994  1.052  1.009
+mlp_global   1.037  1.080  1.142  1.079
+naive        1.185  1.242  1.286  1.398
+sarima       1.004  1.067  1.085  1.325
+snaive       1.138  1.144  1.166  1.081 {'m1': 837, 'm3': 797, 'm6': 737, 'sum3': 791}
+without ETS and local LGBM:
+task            m1     m3     m6   sum3
+model                                  
+gru_global   1.073  1.139  1.194  1.136
+lgbm_global  0.935  0.976  1.023  0.983
+mean12       0.973  0.996  1.046  1.007
+mlp_global   1.038  1.093  1.174  1.096
+naive        1.243  1.287  1.317  1.456
+sarima       0.974  1.027  1.049  1.261
+snaive       1.179  1.148  1.172  1.094 {'m1': 911, 'm3': 867, 'm6': 801, 'sum3': 861}

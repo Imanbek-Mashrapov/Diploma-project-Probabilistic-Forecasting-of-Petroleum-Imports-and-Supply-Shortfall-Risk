@@ -1,0 +1,8 @@
+panel h=3 global LGBM vs lgbm_local ase    : rel +0.008 CI [-0.034,+0.067] p1=0.389 cases=797
+panel h=3 global LGBM vs lgbm_local pinball: rel +0.199 CI [+0.130,+0.250] p1=0.000 cases=797
+panel h=3 global LGBM vs ets        ase    : rel +0.003 CI [-0.057,+0.074] p1=0.533 cases=802
+panel h=3 global LGBM vs ets        pinball: rel +0.388 CI [+0.337,+0.446] p1=0.000 cases=802
+panel h=3 global LGBM vs mean12     ase    : rel +0.020 CI [-0.035,+0.065] p1=0.263 cases=867
+panel h=3 global LGBM vs mean12     pinball: rel +0.838 CI [+0.794,+0.868] p1=0.000 cases=867
+panel h=3 global LGBM vs snaive     ase    : rel +0.150 CI [+0.106,+0.202] p1=0.000 cases=867
+panel h=3 global LGBM vs snaive     pinball: rel +0.912 CI [+0.881,+0.930] p1=0.000 cases=867

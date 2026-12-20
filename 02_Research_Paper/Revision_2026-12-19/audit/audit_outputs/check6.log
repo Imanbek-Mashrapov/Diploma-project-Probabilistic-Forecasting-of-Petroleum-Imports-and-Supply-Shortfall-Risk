@@ -1,0 +1,89 @@
+80% conformal coverage by series (h=3, 738 common):
+model                   lgbm_global   ets  mlp_global  snaive
+series_id                                                    
+SRB:middle_incl_blends         0.67  0.56        0.58    0.72
+KGZ:middle_incl_blends         0.73  0.73        0.73    0.82
+KGZ:gasoline                   0.73  0.70        0.80    0.67
+AZE:gasoline                   0.75  1.00        0.50    0.85
+MDA:middle_incl_blends         0.77  0.92        0.85    0.82
+HUN:gasoline                   0.80  0.83        0.83    0.90
+PRY:gasoline                   0.81  0.81        0.94    0.81
+BOL:gasoline                   0.81  0.84        0.68    0.84
+ARM:gasoline                   0.82  1.00        0.92    0.88
+BOL:middle_incl_blends         0.86  1.00        0.66    1.00
+ARM:middle_incl_blends         0.88  0.78        0.98    0.90
+LUX:gasoline                   0.90  0.95        0.85    0.98
+MDA:gasoline                   0.90  0.77        0.95    0.85
+CHE:middle_incl_blends         0.93  0.83        1.00    0.93
+PRY:middle_incl_blends         0.94  0.92        0.97    0.89
+CZE:middle_incl_blends         0.95  0.95        0.98    0.95
+CHE:gasoline                   0.95  0.80        1.00    0.93
+LUX:middle_incl_blends         0.95  0.80        0.98    0.90
+MKD:gasoline                   0.98  0.98        0.93    0.93
+MKD:middle_incl_blends         1.00  0.80        0.98    0.85
+series with lgbm_global cov80 < 0.70: 1  >0.95: 3
+product_group  gasoline  middle_incl_blends
+model                                      
+ets               0.873               0.836
+gru_global        0.879               0.897
+lgbm_global       0.850               0.880
+lgbm_local        0.884               0.900
+mean12            0.865               0.864
+mlp_global        0.844               0.886
+naive             0.828               0.852
+sarima            0.865               0.830
+snaive            0.868               0.883
+                                    cov80  cov95   n
+series_id              model                        
+KGZ:gasoline           ets          0.700  0.933  30
+                       lgbm_global  0.718  0.974  39
+                       lgbm_local   0.795  0.949  39
+KGZ:middle_incl_blends ets          0.727  0.909  11
+                       lgbm_global  0.897  0.974  39
+                       lgbm_local   0.872  1.000  39
+share of m3 forecasts where conformal NARROWS the 80% interval:
+model
+abl_from_2018           0.000
+abl_no_external         0.000
+abl_no_shock            0.000
+abl_no_supplier         0.000
+abl_no_uv               0.000
+abl_own_history         0.000
+abl_strict_importers    0.000
+abl_train_to_2021       0.000
+abl_without_kgz         0.000
+ets                     0.551
+gru_global              0.000
+lgbm_global             0.000
+lgbm_local              0.000
+mean12                  0.351
+mlp_global              0.000
+naive                   0.374
+sarima                  0.552
+snaive                  0.351
+Name: adj80, dtype: float64
+product_group  gasoline  middle_incl_blends
+model                                      
+gru_global        0.996               1.264
+lgbm_global       1.103               0.889
+lgbm_local        0.892               0.859
+mean12            0.999               0.950
+mlp_global        1.086               1.245
+naive             1.580               1.046
+sarima            1.070               0.971
+snaive            1.378               1.168 product_group
+gasoline              39
+middle_incl_blends    39
+Name: n, dtype: int64
+with ETS:
+product_group  gasoline  middle_incl_blends
+model                                      
+ets               0.843               1.544
+gru_global        0.907               1.219
+lgbm_global       1.041               0.993
+lgbm_local        0.786               0.904
+mean12            0.938               1.314
+mlp_global        1.010               1.352
+naive             1.594               1.438
+sarima            1.010               1.219
+snaive            1.272               1.319

@@ -1,0 +1,33 @@
+stored vs recomputed p max abs diff: 0.0 49440
+origins available: 2026-10-01 00:00:00
+2026-10-01 n series 42
+             series_id  p_short_75  p_short_75_rc  rank
+AZE:middle_incl_blends       0.729          0.382     1
+          KGZ:gasoline       0.624          0.307     2
+          AZE:gasoline       0.569          0.275     3
+UZB:middle_incl_blends       0.529          0.254     4
+KAZ:middle_incl_blends       0.391          0.188     5
+             series_id  p_short_75  p_short_75_rc  rank
+          KGZ:gasoline       0.624          0.307     2
+KGZ:middle_incl_blends       0.203          0.110    12
+2026-09-01 n series 40
+             series_id  p_short_75  p_short_75_rc  rank
+AZE:middle_incl_blends       0.758          0.400     1
+          AZE:gasoline       0.660          0.322     2
+          KGZ:gasoline       0.533          0.246     3
+          LAO:gasoline       0.532          0.246     4
+KAZ:middle_incl_blends       0.443          0.202     5
+             series_id  p_short_75  p_short_75_rc  rank
+          KGZ:gasoline       0.533          0.246     3
+KGZ:middle_incl_blends       0.089          0.054    18
+2026-08-01 n series 40
+             series_id  p_short_75  p_short_75_rc  rank
+AZE:middle_incl_blends       0.680          0.327     1
+          AZE:gasoline       0.574          0.259     2
+          LAO:gasoline       0.501          0.221     3
+KAZ:middle_incl_blends       0.435          0.190     4
+UZB:middle_incl_blends       0.392          0.170     5
+             series_id  p_short_75  p_short_75_rc  rank
+          KGZ:gasoline       0.093          0.052    11
+KGZ:middle_incl_blends       0.079          0.046    14
+H3 high-dependence: 17 of which evaluation: ['ARM:gasoline', 'AZE:gasoline', 'CHE:gasoline', 'KGZ:gasoline', 'KGZ:middle_incl_blends', 'LUX:middle_incl_blends', 'MDA:gasoline', 'MKD:gasoline', 'MKD:middle_incl_blends'] 9

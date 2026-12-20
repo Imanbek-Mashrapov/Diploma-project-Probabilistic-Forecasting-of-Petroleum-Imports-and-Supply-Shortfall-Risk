@@ -1,0 +1,47 @@
+product_group         gasoline  middle_incl_blends
+model                                             
+abl_from_2018               39                  39
+abl_no_external             39                  39
+abl_no_shock                39                  39
+abl_no_supplier             39                  39
+abl_no_uv                   39                  39
+abl_own_history             39                  39
+abl_strict_importers        39                  39
+abl_train_to_2021           39                  39
+abl_without_kgz             39                  39
+ets                         30                  11
+gru_global                  39                  39
+lgbm_global                 39                  39
+lgbm_local                  39                  39
+mean12                      39                  39
+mlp_global                  39                  39
+naive                       39                  39
+sarima                      39                  39
+snaive                      39                  39
+KGZ origins with feature rows: {'gasoline': 46, 'middle_incl_blends': 46}  with target: {'gasoline': 39, 'middle_incl_blends': 39}
+KGZ distillates m3 target months missing: ['2026-06', '2026-07', '2026-09', '2026-10', '2026-11', '2026-12', '2027-01']
+ETS KGZ dist origins: ['2025-05', '2025-06', '2025-07', '2025-08', '2025-09', '2025-10', '2025-11', '2025-12', '2026-01', '2026-02', '2026-05']
+model
+abl_from_2018           867
+abl_no_external         867
+abl_no_shock            867
+abl_no_supplier         867
+abl_no_uv               867
+abl_own_history         867
+abl_strict_importers    867
+abl_train_to_2021       867
+abl_without_kgz         867
+ets                     802
+gru_global              867
+lgbm_global             867
+lgbm_local              797
+mean12                  867
+mlp_global              867
+naive                   867
+sarima                  867
+snaive                  867
+dtype: int64
+common m3 738
+common without ETS 797
+H2 pair common 867 shock 111
+all-9 common shock 104

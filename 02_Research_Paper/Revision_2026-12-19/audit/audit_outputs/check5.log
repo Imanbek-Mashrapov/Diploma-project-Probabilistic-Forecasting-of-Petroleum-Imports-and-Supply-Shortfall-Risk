@@ -1,0 +1,51 @@
+cases 861 pos 64 PR 0.1898 0.0647 hhi NaN 0
+block 1: CI [0.072 0.21 ] p=0.0000
+block 3: CI [0.057 0.258] p=0.0000
+block 6: CI [0.058 0.271] p=0.0000
+block 12: CI [0.064 0.275] p=0.0000
+series-cluster: CI [-0.007  0.306] p 0.0305
+two-way series x origin-block: CI [-0.045  0.424] p 0.064
+               dropped  pos  pr_model  pr_hhi
+          AZE:gasoline   19     0.137   0.056
+          HUN:gasoline    7     0.155   0.063
+          BOL:gasoline    6     0.186   0.064
+ARM:middle_incl_blends    2     0.189   0.066
+          LUX:gasoline    0     0.190   0.068
+          MDA:gasoline    0     0.190   0.082
+          AND:gasoline    0     0.190   0.073
+MDA:middle_incl_blends    5     0.190   0.063
+CZE:middle_incl_blends    0     0.191   0.068
+MKD:middle_incl_blends    0     0.191   0.068
+          MKD:gasoline    0     0.191   0.068
+AND:middle_incl_blends    0     0.192   0.067
+          CHE:gasoline    0     0.193   0.068
+          ARM:gasoline    5     0.193   0.056
+CHE:middle_incl_blends    3     0.194   0.065
+          PRY:gasoline    1     0.195   0.065
+PRY:middle_incl_blends    0     0.195   0.065
+LUX:middle_incl_blends    0     0.196   0.068
+KGZ:middle_incl_blends    1     0.200   0.066
+          KGZ:gasoline    8     0.202   0.052
+SRB:middle_incl_blends    3     0.214   0.064
+BOL:middle_incl_blends    4     0.220   0.064
+series_id
+AZE:gasoline              19
+KGZ:gasoline               8
+HUN:gasoline               7
+BOL:gasoline               6
+MDA:middle_incl_blends     5
+ARM:gasoline               5
+BOL:middle_incl_blends     4
+CHE:middle_incl_blends     3
+SRB:middle_incl_blends     3
+ARM:middle_incl_blends     2
+KGZ:middle_incl_blends     1
+PRY:gasoline               1
+dtype: int64
+raw-quantile p: PR 0.208 Brier 0.0728 mean p 0.102 | conformal: Brier 0.0806 mean 0.171
+q100-q500              387
+q025-q100              352
+<q025 (normal tail)     87
+q500-q900               35
+Name: count, dtype: int64
+baseline asof vs final differ (>1%): 39 of 861 ; asof NaN: 0

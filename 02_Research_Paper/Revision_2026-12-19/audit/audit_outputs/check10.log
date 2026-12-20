@@ -1,0 +1,20 @@
+rejected months by product group: {'biodiesel_blend': 190, 'crude': 137, 'gasoline': 25, 'lpg': 74, 'middle_heavy': 33, 'middle_incl_blends': 31, 'total_2710': 15} total 505
+rejected in 44 modelled series: 33
+gasoline series-months 1540 observed 1506 missing 2.2% mean 41.62 median 26.90 sd 40.12
+middle_incl_blends series-months 1540 observed 1515 missing 1.6% mean 117.06 median 73.07 sd 117.66
+KGZ:gasoline 140 133 mean 43.48 median 42.27 sd 17.34
+KGZ:middle_incl_blends 140 133 mean 60.74 median 59.49 sd 25.38
+HHI window holds an unreleased month: 24 of 861 H4 cases (KGZ 18)
+events 37 no announced_date 9
+                 variant  cases  mase_change  pinball_change  cover80
+0          abl_from_2018  867.0       -0.001           0.003    0.877
+1        abl_no_external  867.0       -0.014           0.036    0.879
+2           abl_no_shock  867.0        0.011           0.027    0.869
+3        abl_no_supplier  867.0       -0.024          -0.001    0.860
+4              abl_no_uv  867.0       -0.003           0.019    0.862
+5        abl_own_history  867.0       -0.031           0.037    0.886
+6   abl_strict_importers  390.0        0.028           0.185    0.954
+7      abl_train_to_2021  867.0       -0.026          -0.024    0.877
+8        abl_without_kgz   78.0        0.022           0.038    0.744
+9       abl_no_conformal  867.0        0.000          -0.091    0.675
+10    abl_local_training    NaN        0.008           0.249    0.893
