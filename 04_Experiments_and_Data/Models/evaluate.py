@@ -525,8 +525,8 @@ def _run(settings, sensitivity):
     write(res, acc, acc_raw, acc_shock, abl, settings, extra={"ext": ext, "cov_h": cov_h, "qcal": qcal, "pit": pit, "cross": cross}, expl=(expl, strata))
     if sensitivity:
         txt = (OUT / "results.md").read_text(encoding="utf-8")
-        note = (f"> SENSITIVITY `{sensitivity}` ({spec['kind']}; series {', '.join(spec['series'])}). Exploratory, not the v1.0 result; "
-                f"see docs/decision_log.md 2026-11-27.\n\n")
+        note = (f"> SENSITIVITY `{sensitivity}` ({spec['kind']}; series {spec['series'] if isinstance(spec['series'], str) else ', '.join(spec['series'])}). Exploratory, not the v1.0 result; "
+                f"see docs/decision_log.md 2026-11-27 and 2026-12-19.\n\n")
         (OUT / "results.md").write_text(note + txt, encoding="utf-8")
     log.info("evaluation written to %s", OUT)
     return res

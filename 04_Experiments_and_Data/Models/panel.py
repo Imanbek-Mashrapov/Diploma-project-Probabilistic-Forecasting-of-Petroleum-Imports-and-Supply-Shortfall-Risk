@@ -21,7 +21,15 @@ def sensitivity_spec(settings, name):
     specs = settings["modeling"].get("sensitivities", {})
     if name not in specs:
         raise KeyError(f"unknown sensitivity {name!r}; defined: {sorted(specs)}")
-    return {"name": name, **specs[name]}
+    spec = {"name": name, **specs[name]}
+    if spec["kind"] == "combine":
+        spec["parts"] = [sensitivity_spec(settings, part) for part in spec["parts"]]
+    return spec
+
+
+def parts_of(spec):
+    """The elementary data changes of a sensitivity: itself, or the parts of a `combine`."""
+    return [] if spec is None else spec["parts"] if spec["kind"] == "combine" else [spec]
 
 
 def data_dir(name=None):
@@ -38,9 +46,22 @@ def figure_dir(name=None):
 
 
 def input_dir(settings, name=None):
-    """Where a stage reads features and the raw forecast archive from. A drop_evaluation variant reuses the v1.0 files."""
+    """Where a stage reads features and the raw forecast archive from. A drop_evaluation variant reuses the v1.0 files, or those of its `base`."""
     spec = sensitivity_spec(settings, name)
-    return MODELING if spec is not None and spec["kind"] == "drop_evaluation" else data_dir(name)
+    return data_dir(spec.get("base")) if spec is not None and spec["kind"] == "drop_evaluation" else data_dir(name)
+
+
+def rebuilds(spec):
+    """True if the sensitivity changes the monthly data, so features and forecasts must be rebuilt."""
+    return spec is not None and spec["kind"] in ("mask_months", "mask_flagged", "source_quantity", "combine")
+
+
+def mask_spec(settings, name):
+    """The data mask that applies to a sensitivity: its own, or that of the `base` it evaluates. None if the data are unchanged."""
+    spec = sensitivity_spec(settings, name)
+    if spec is not None and spec["kind"] == "drop_evaluation":
+        spec = sensitivity_spec(settings, spec.get("base"))
+    return spec if rebuilds(spec) else None
 
 
 def masked_range(spec, series_id):
@@ -50,15 +71,49 @@ def masked_range(spec, series_id):
     return pd.Timestamp(str(spec["start"]) + "-01"), pd.Timestamp(str(spec["end"]) + "-01")
 
 
-def apply_mask(monthly, spec):
-    """Treat the masked months as missing (mass NaN, no release date). Nothing is imputed; missing stays missing."""
-    if spec is None or spec["kind"] != "mask_months":
-        return monthly
+def corrected_unit_values(spec, series_id):
+    """Corrected unit values (by month) of a series under a source_quantity correction, else None."""
+    for part in parts_of(spec):
+        if part["kind"] == "source_quantity" and series_id in part["series"]:
+            from Models import corrections
+            return corrections.corrected(part)[series_id].unit_value_usd_t.dropna()
+    return None
+
+
+def apply_correction(monthly, spec):
+    """Replace mass and supplier columns by their corrected values. A month that had no usable mass becomes visible from its own release date."""
+    from Models import corrections
     m = monthly.copy()
-    hit = pd.Series(False, index=m.index)
-    for sid in spec["series"]:
-        start, end = masked_range(spec, sid)
-        hit |= (m.series_id == sid) & (m.month >= start) & (m.month <= end)
+    for sid, new in corrections.corrected(spec).items():
+        rows = m.index[(m.series_id == sid) & m.month.isin(new.index)]
+        values = new.reindex(m.loc[rows, "month"])
+        for col in ("hhi_12m", "largest_supplier_share", "russia_share"):
+            m.loc[rows, col] = values[col].to_numpy()
+        fixed = values.import_mass_t.notna().to_numpy()
+        m.loc[rows[fixed], "import_mass_t"] = values.import_mass_t.to_numpy()[fixed]
+        m.loc[rows[fixed], "available_on"] = pd.to_datetime(m.loc[rows[fixed], "first_released"]).astype("datetime64[ns]")
+    return m
+
+
+def apply_mask(monthly, spec):
+    """Apply a data change. A mask makes months missing (mass NaN, no release date); nothing is imputed. A correction reads the mass from another reported field."""
+    if not rebuilds(spec):
+        return monthly
+    if spec["kind"] == "combine":
+        for part in spec["parts"]:
+            monthly = apply_mask(monthly, part)
+        return monthly
+    if spec["kind"] == "source_quantity":
+        return apply_correction(monthly, spec)
+    m = monthly.copy()
+    if spec["kind"] == "mask_flagged":  # every observed month carrying the quality flag, or below min_tonnes
+        hit = m[spec["flag"]].fillna(False).astype(bool) | (m.import_mass_t < spec.get("min_tonnes", 0))
+        hit &= m.import_mass_t.notna() & (True if spec["series"] == "all" else m.series_id.isin(spec["series"]))
+    else:
+        hit = pd.Series(False, index=m.index)
+        for sid in spec["series"]:
+            start, end = masked_range(spec, sid)
+            hit |= (m.series_id == sid) & (m.month >= start) & (m.month <= end)
     m.loc[hit, ["import_mass_t", "hhi_12m", "largest_supplier_share", "russia_share"]] = np.nan
     m.loc[hit, "available_on"] = pd.NaT
     return m
@@ -96,13 +151,15 @@ def monthly_panel(settings, series=None, sensitivity=None):
     series = series if series is not None else series_table(settings)
     cols = ["iso3", "product_group", "month", "import_mass_t", "first_released", "uv_relative", "hhi_12m",
             "largest_supplier_share", "russia_share", "data_status"]
+    mask = mask_spec(settings, sensitivity)
+    cols += sorted({part["flag"] for part in parts_of(mask) if "flag" in part})
     m = pd.read_parquet(RESEARCH / "petroleum_imports_monthly.parquet", columns=cols)
     m = m.merge(series[["iso3", "product_group", "series_id"]], on=["iso3", "product_group"])
     m["month"] = pd.to_datetime(m.month).astype("datetime64[ns]")
     m["available_on"] = pd.to_datetime(m.first_released).astype("datetime64[ns]")
     m.loc[m.import_mass_t.isna(), "available_on"] = pd.NaT
     m = m.sort_values(["series_id", "month"]).reset_index(drop=True)
-    return apply_mask(m, sensitivity_spec(settings, sensitivity))
+    return apply_mask(m, mask)
 
 
 def external_panel(settings):

@@ -108,6 +108,9 @@ exit code, arguments, `snapshot_id`, `rules_version`, git commit, Python version
 | features | no | research monthly + external, coverage, eligibility | `Datasets/modeling/features.parquet` |
 | backtest | no | `features.parquet` | `Datasets/modeling/forecasts_raw.parquet` |
 | evaluate | no | `forecasts_raw.parquet`, `features.parquet` | `Datasets/modeling/forecasts.parquet`, `Results/phase3/` |
+| robustness | no | `forecasts.parquet`, `features.parquet`, research monthly | `Results/phase3/robustness/`; with `--sensitivity <name>`: `Results/phase3/sensitivity/<name>/robustness/` |
+| mirror_kgz_pull / mirror_kgz | yes (key) / no | – / snapshots 2026-11-02 and 2026-12-20 | `Datasets/raw/un_comtrade/2026-12-20/` / `Results/phase3/mirror_kgz/` (validation only) |
+| lgbm_seeds | no | `features.parquet`, `forecasts_raw.parquet` | `Datasets/modeling/sensitivity/lgbm_seeds/`, `Results/phase3/sensitivity/lgbm_seeds/` |
 | vintage_pull / vintage | yes / no | – / raw manifest | second snapshot / `Results/phase3/vintage_comparison.md` |
 | load | no | research datasets, `DATABASE_URL` | PostgreSQL |
 | verify_data | no | – | console summary, optional `--json` |

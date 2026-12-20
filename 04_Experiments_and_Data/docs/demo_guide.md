@@ -1,7 +1,7 @@
 # Demo guide: first pre-defence (December 2026)
 
 A 5-7 minute technical demonstration. Commands run from `04_Experiments_and_Data/` in PowerShell. Prepare everything in the checklist
-([../reports/engineering/pre_defense_demo_checklist.md](../reports/engineering/pre_defense_demo_checklist.md)) the day before.
+([../Results/engineering/pre_defense_demo_checklist.md](../Results/engineering/pre_defense_demo_checklist.md)) the day before.
 
 The full `run.py reproduce` takes 4-7 minutes, so run it before the session and show its report; the live part runs commands that
 finish in seconds.

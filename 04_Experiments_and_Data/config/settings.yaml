@@ -67,6 +67,19 @@ modeling:    # Phase 3. Frozen 2026-11-24 as rules v1.0 (see docs/decision_log.m
   sensitivities:   # exploratory sensitivities (decision log 2026-11-27); outputs go to Datasets/modeling/sensitivity/<name>/ and Results/phase3/sensitivity/<name>/
     bol_excl_2019_21: {kind: mask_months, series: ["BOL:middle_incl_blends"], start: "2019-01", end: "2021-12"}   # Variant A: months treated as missing, full rebuild
     bol_drop_eval: {kind: drop_evaluation, series: ["BOL:middle_incl_blends"]}                                    # Variant B: v1.0 forecasts, series leaves the evaluation set
+    # article revision, decision log 2026-12-19 (E1, E2)
+    uv_symmetric: {kind: mask_flagged, series: all, flag: flag_uv_high}                                           # E1: high unit values remove the mass too
+    uv_symmetric_tiers: {kind: drop_evaluation, series: ["AZE:gasoline", "BOL:middle_incl_blends"], base: uv_symmetric}   # E1b: the two series that then miss Tier 1
+    aze_drop_eval: {kind: drop_evaluation, series: ["AZE:gasoline"]}                                              # E2a
+    aze_mask: {kind: mask_flagged, series: ["AZE:gasoline"], flag: flag_uv_high, min_tonnes: 100}                 # E2b
+    # decision log 2026-12-20 (E7): Bolivian mass read from the field that holds it. 2019-2021: kilograms are in altQty; from 2022 the net weight is a Comtrade estimate and the gross weight is reported
+    bol_corrected:
+      kind: source_quantity
+      series: ["BOL:gasoline", "BOL:middle_incl_blends"]
+      hs_codes: {gasoline: "271012", middle_incl_blends: "271019"}
+      rules: [{start: "2019-01", end: "2021-12", field: altQty}, {start: "2022-01", end: "2026-08", field: grossWgt}]
+    data_corrected: {kind: combine, series: ["BOL:gasoline", "BOL:middle_incl_blends", "AZE:gasoline"], parts: [bol_corrected, aze_mask]}
+    problem_drop_eval: {kind: drop_evaluation, series: ["BOL:gasoline", "BOL:middle_incl_blends", "AZE:gasoline"]}   # exclusion instead of correction, v1.1 forecasts
   neural: {hidden: 64, embedding: 8, dropout: 0.1, epochs: 60, batch_size: 256, learning_rate: 0.002, weight_decay: 0.0001}
 
 vintage:     # second raw Comtrade pull for revision measurement (decision log 2026-11-25, R3); never rebuilds Datasets/research
@@ -75,6 +88,12 @@ vintage:     # second raw Comtrade pull for revision measurement (decision log 2
   window: {start: 201501, end: 202610}
   hs_codes: [271011, 271012, 271019, 271020]
   flows: "M"
+
+mirror_kgz:    # exports to Kyrgyzstan reported by its partners (decision log 2026-12-20, E9); validation only, never an input of the models
+  snapshot_id: "2026-12-20"
+  hs_codes: [271011, 271012, 271019, 271020]
+  exports_window: {start: 201501, end: 202611}
+  imports_window: {start: 202501, end: 202611}
 
 importer_type:   # sourced importer type from the UN Energy Statistics Database (decision log 2026-12-13); validation only
   snapshot_id: "2026-12-13"

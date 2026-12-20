@@ -26,6 +26,9 @@ Run from `04_Experiments_and_Data/` with the project venv. Markers are registere
 `missing test prerequisite(s)`, the file and the command that produces it. Nothing important is skipped silently; deselect such tests
 explicitly with `-m` when the data are not available.
 
+Exploratory stages `run.py robustness [--sensitivity <name>]` (tables from stored forecasts, ~6 min) and `run.py lgbm_seeds` (refits, ~20 min with 4 workers) are covered by
+`tests/test_robustness.py`, `tests/test_corrections.py` (unit) and the sensitivity and CDF tests in `tests/test_modeling.py`.
+
 ## Synthetic fixture
 
 `tests/fixtures/synthetic_monitor.py` writes, into a temporary directory, every file the monitor reads, with the real schema: four series
@@ -55,4 +58,4 @@ any), supplier rows and an accuracy table. It is seeded (deterministic), labelle
 
 ## Results
 
-Latest results are in [../reports/engineering/status_report.md](../reports/engineering/status_report.md).
+Latest results are in [../Results/engineering/status_report.md](../Results/engineering/status_report.md).

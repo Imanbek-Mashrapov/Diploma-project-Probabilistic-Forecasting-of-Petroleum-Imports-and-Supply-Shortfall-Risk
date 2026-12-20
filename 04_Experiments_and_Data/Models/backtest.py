@@ -23,13 +23,13 @@ QCOLS = baselines.QCOLS
 ALL = ("own", "supplier", "external", "shock", "uv")
 
 
-def variants(settings):
-    """Learned-model configurations: main models and the ablation arms of proposal section 3.11."""
+def variants(settings, lgbm_seed=0):
+    """Learned-model configurations: main models and the ablation arms of proposal section 3.11. v1.x uses LightGBM seed 0."""
     m = settings["modeling"]
-    lgbm = lambda: LightGBMQuantile(m["lightgbm"])  # noqa: E731
+    lgbm = lambda: LightGBMQuantile(m["lightgbm"], seed=lgbm_seed)  # noqa: E731
     return {
         "lgbm_global": dict(make=lgbm, groups=ALL),
-        "lgbm_local": dict(make=lambda: LightGBMQuantile(m["lightgbm"] | {"min_child_samples": 10}, with_id=False), groups=ALL, local=True),
+        "lgbm_local": dict(make=lambda: LightGBMQuantile(m["lightgbm"] | {"min_child_samples": 10}, seed=lgbm_seed, with_id=False), groups=ALL, local=True),
         "mlp_global": dict(make=lambda: NeuralQuantile(m["neural"], "mlp", m["seeds"], m["n_lags"]), groups=ALL),
         "gru_global": dict(make=lambda: NeuralQuantile(m["neural"], "gru", m["seeds"], m["n_lags"]), groups=ALL),
         "abl_own_history": dict(make=lgbm, groups=("own",)),
@@ -110,7 +110,7 @@ def run_learned(settings, feats, series, name, spec, all_origins):
 def run(settings, live_origin, only=None, sensitivity=None):
     """Run all models (or those named in `only`) and append to the raw forecast archive."""
     spec = pn.sensitivity_spec(settings, sensitivity)
-    if spec is not None and spec["kind"] != "mask_months":
+    if spec is not None and not pn.rebuilds(spec):
         raise SystemExit(f"sensitivity {sensitivity!r} ({spec['kind']}) needs no backtest: it reuses the v1.0 archive")
     feats = ft.load(pn.data_dir(sensitivity))
     series = pn.series_table(settings)

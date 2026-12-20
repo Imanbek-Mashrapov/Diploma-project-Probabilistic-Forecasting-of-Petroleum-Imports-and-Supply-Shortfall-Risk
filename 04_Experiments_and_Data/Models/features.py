@@ -137,7 +137,7 @@ def build(settings, series=None, monthly=None, last_origin=None, sensitivity=Non
         mass = g.import_mass_t.to_numpy(dtype=float)
         logm = np.log1p(mass)
         avail = g.available_on.to_numpy(dtype="datetime64[ns]")
-        uv_defl = np.log(_unit_values(s.iso3, s.product_group, months, pn.masked_range(spec, s.series_id))) - np.log(brent.to_numpy())
+        uv_defl = np.log(_unit_values(s.iso3, s.product_group, months, pn.masked_range(spec, s.series_id), pn.corrected_unit_values(spec, s.series_id))) - np.log(brent.to_numpy())
         sup = g[SUPPLIER].to_numpy(dtype=float)
         ext_c = country.get(s.iso3)
         for o in origins:
@@ -203,7 +203,7 @@ def build(settings, series=None, monthly=None, last_origin=None, sensitivity=Non
 _UV_CACHE = {}
 
 
-def _unit_values(iso3, product, months, masked=None):
+def _unit_values(iso3, product, months, masked=None, corrected=None):
     """Monthly customs unit value (USD per tonne) for one series, NaN where mass is missing."""
     if "frame" not in _UV_CACHE:
         cols = ["iso3", "product_group", "month", "unit_value_usd_t", "import_mass_t"]
@@ -213,6 +213,8 @@ def _unit_values(iso3, product, months, masked=None):
     f = _UV_CACHE["frame"]
     s = f[(f.iso3 == iso3) & (f.product_group == product)].set_index("month")
     uv = s.unit_value_usd_t.where(s.import_mass_t.notna() & (s.unit_value_usd_t > 0)).reindex(months)
+    if corrected is not None:  # sensitivity correction: unit values from the corrected mass
+        uv[corrected.index] = corrected.to_numpy()
     if masked is not None:  # sensitivity mask: the months are missing, so they have no unit value either
         uv[(uv.index >= masked[0]) & (uv.index <= masked[1])] = np.nan
     return uv.to_numpy(dtype=float)
@@ -235,7 +237,7 @@ def feature_columns(settings, groups=("own", "supplier", "external", "shock", "u
 
 def store(settings, last_origin=None, sensitivity=None):
     spec = pn.sensitivity_spec(settings, sensitivity)
-    if spec is not None and spec["kind"] != "mask_months":
+    if spec is not None and not pn.rebuilds(spec):
         raise SystemExit(f"sensitivity {sensitivity!r} ({spec['kind']}) reuses the v1.0 feature store; nothing to build")
     out = pn.data_dir(sensitivity)
     out.mkdir(parents=True, exist_ok=True)

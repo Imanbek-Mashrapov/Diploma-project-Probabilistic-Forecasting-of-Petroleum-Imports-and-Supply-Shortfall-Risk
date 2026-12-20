@@ -239,3 +239,46 @@ def test_run_defaults_are_unchanged():
     for fn in (ftr.store, ftr.build, bt.run, evl.run, pn.monthly_panel):
         assert inspect.signature(fn).parameters["sensitivity"].default is None
     assert inspect.signature(ftr.load).parameters["directory"].default is None
+
+
+# ---- article revision sensitivities (decision log 2026-12-19)
+def test_flag_mask_removes_flagged_and_tiny_observed_months_only():
+    m = _toy_monthly()
+    m["flag_uv_high"] = False
+    m.loc[(m.month == "2019-03-01") | (m.month == "2020-05-01"), "flag_uv_high"] = True
+    everywhere = pn.apply_mask(m, {"kind": "mask_flagged", "series": "all", "flag": "flag_uv_high"})
+    hit = (m.month == "2019-03-01") | ((m.month == "2020-05-01") & (m.series_id == "BOL:g"))
+    assert everywhere[hit].import_mass_t.isna().all() and everywhere[hit].available_on.isna().all()
+    pd.testing.assert_frame_equal(everywhere[~hit], m[~hit])  # BOL:d 2020-05 was missing before and stays missing
+    one = pn.apply_mask(m, {"kind": "mask_flagged", "series": ["BOL:d"], "flag": "flag_uv_high", "min_tonnes": 102})
+    changed = one.import_mass_t.isna() & m.import_mass_t.notna()
+    assert set(m[changed].series_id) == {"BOL:d"}
+    assert set(m[changed].month.dt.strftime("%Y-%m")) == {"2018-10", "2018-11", "2019-03"}  # 100 t, 101 t and the flagged month
+
+
+def test_tier_variant_reads_the_base_run_and_its_mask():
+    from Utils.config import load_settings
+    s = load_settings()
+    assert pn.input_dir(s, "uv_symmetric_tiers") == pn.data_dir("uv_symmetric")
+    assert pn.mask_spec(s, "uv_symmetric_tiers")["name"] == "uv_symmetric"
+    assert pn.mask_spec(s, "aze_drop_eval") is None and pn.mask_spec(s, None) is None
+    assert pn.input_dir(s, "aze_drop_eval") == pn.MODELING
+
+
+@pytest.mark.parametrize("method", calibrate.CDF_METHODS)
+def test_cdf_methods_hit_the_stored_levels_and_are_monotone(method):
+    q = np.array([-1.5, -0.6, 0.1, 0.5, 1.4])
+    at = calibrate.cdf(np.tile(q, (5, 1)), q, method)
+    assert np.allclose(at, calibrate.LEVELS)
+    grid = np.linspace(-4, 4, 161)
+    p = calibrate.cdf(np.tile(q, (161, 1)), grid, method)
+    assert (np.diff(p) >= -1e-12).all() and p.min() >= 0 and p.max() <= 1
+    assert np.isnan(calibrate.cdf(np.array([[np.nan] * 5]), np.array([0.0]), method)).all()
+
+
+def test_lightgbm_seed_defaults_to_the_frozen_seed():
+    from Utils.config import load_settings
+    from Models import backtest as bt
+    s = load_settings()
+    for name in ("lgbm_global", "lgbm_local", "abl_own_history"):
+        assert bt.variants(s)[name]["make"]().seed == 0 and bt.variants(s, 3)[name]["make"]().seed == 3

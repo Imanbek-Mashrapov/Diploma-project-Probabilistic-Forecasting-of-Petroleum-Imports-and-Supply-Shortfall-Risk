@@ -4,6 +4,8 @@ Stages, in order: refs, availability, pilot, audit, panel, external, process, re
 Phase 2: validation_pull, phase2, events
 Phase 3: features, backtest, evaluate (python run.py backtest --only lgbm_global,snaive reruns some models;
   --sensitivity <name> redirects all three to Datasets/modeling/sensitivity/<name>/ and Results/phase3/sensitivity/<name>/)
+Article revision (exploratory, decision log 2026-12-19): lgbm_seeds (LightGBM seeds 0-4), robustness (H4 resampling schemes, coverage by
+  series and other checks on the stored forecasts; also accepts --sensitivity)
 Importer type: importer_type (UN Energy Statistics pages -> sourced importer type, validation only)
 Vintage (R3): vintage_pull (raw only, new snapshot), vintage (compare two raw snapshots)
 Engineering: verify_data (integrity of the frozen inputs), reproduce (offline re-run of features + evaluate in a
@@ -51,10 +53,15 @@ STAGES = {
     "backtest": (False, ["Datasets/modeling/features.parquet"], ["Datasets/modeling/forecasts_raw.parquet"]),
     "evaluate": (False, ["Datasets/modeling/forecasts_raw.parquet", "Datasets/modeling/features.parquet"],
                  ["Datasets/modeling/forecasts.parquet", "Results/phase3/"]),
+    "lgbm_seeds": (False, ["Datasets/modeling/forecasts_raw.parquet", "Datasets/modeling/features.parquet"],
+                   ["Datasets/modeling/sensitivity/lgbm_seeds/", "Results/phase3/sensitivity/lgbm_seeds/"]),
+    "robustness": (False, ["Datasets/modeling/forecasts_raw.parquet", "Datasets/modeling/features.parquet"], ["Results/phase3/robustness/"]),
     "importer_type": (True, ["Results/series_eligibility.csv"], ["Datasets/raw/unsd_energy/<importer_type.snapshot_id>/",
                       "Results/phase2/importer_type_unsd.md", "Results/phase2/tables/{importer_type_unsd,unsd_fuel_flows}.csv"]),
     "vintage_pull": (True, [], ["Datasets/raw/un_comtrade/<vintage.snapshot_id>/"]),
     "vintage": (False, ["Datasets/raw/un_comtrade/{snapshot}/manifest.jsonl"], ["Results/phase3/vintage_comparison.md"]),
+    "mirror_kgz_pull": (True, [], ["Datasets/raw/un_comtrade/<mirror_kgz.snapshot_id>/"]),
+    "mirror_kgz": (False, ["Datasets/raw/un_comtrade/{snapshot}/manifest.jsonl"], ["Results/phase3/mirror_kgz/"]),
     "load": (False, ["Datasets/research/petroleum_imports_monthly.parquet"], ["PostgreSQL (DATABASE_URL)"]),
     "verify_data": (False, [], ["stdout", "optional --json report"]),
     "reproduce": (False, ["Datasets/modeling/forecasts_raw.parquet", "Datasets/research/petroleum_imports_monthly.parquet"],
@@ -271,6 +278,12 @@ def dispatch(stage, args, settings):
     elif stage == "evaluate":
         from Models.evaluate import run as run_evaluate
         run_evaluate(settings, sensitivity=args.sensitivity)
+    elif stage == "lgbm_seeds":
+        from Models.seeds import run as run_seeds
+        run_seeds(settings, live_origin(settings))
+    elif stage == "robustness":
+        from Models.robustness import run as run_robustness
+        run_robustness(settings, sensitivity=args.sensitivity)
     elif stage == "importer_type":
         from ETL.ingestion.unsd_energy_client import run as run_importer_type
         run_importer_type(settings)
@@ -280,6 +293,12 @@ def dispatch(stage, args, settings):
     elif stage == "vintage":
         from ETL.research.vintage import run as run_vintage
         run_vintage(settings)
+    elif stage == "mirror_kgz_pull":
+        from ETL.research.mirror_kgz import pull as pull_mirror
+        pull_mirror(settings)
+    elif stage == "mirror_kgz":
+        from ETL.research.mirror_kgz import run as run_mirror
+        run_mirror(settings)
     elif stage == "load":
         from ETL.database.load import load_all
         load_all()

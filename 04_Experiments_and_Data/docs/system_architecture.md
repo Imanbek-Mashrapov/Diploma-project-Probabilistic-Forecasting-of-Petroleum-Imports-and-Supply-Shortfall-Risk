@@ -68,4 +68,4 @@ uncertainty** (80%/95% intervals).
 `Dockerfile` builds one image from `requirements-monitor.lock`; `docker-compose.yml` runs `api` (port 8000) and `dashboard` (8501) from it,
 with `Datasets/` and `Results/` mounted read-only and the dashboard talking to `http://api:8000`. Healthchecks: `/live` for the API,
 `/_stcore/health` for the dashboard. Model outputs are not baked into the image. Status: not yet executed (see
-[../reports/engineering/status_report.md](../reports/engineering/status_report.md)).
+[../Results/engineering/status_report.md](../Results/engineering/status_report.md)).

@@ -52,8 +52,16 @@ def conformalise(forecasts, feats, window=24, min_scores=30):
     return f.drop(columns=["target", "target_available_on"])
 
 
-def cdf(q, x):
-    """P(target <= x) for rows of quantiles q (n, 5) at points x (n,)."""
+CDF_METHODS = ("linear_normal", "normal_score", "pchip_normal", "linear_logistic", "linear_flat")
+
+
+def cdf(q, x, method="linear_normal"):
+    """P(target <= x) for rows of quantiles q (n, 5) at points x (n,).
+
+    `linear_normal` is the v1.x rule. The others are exploratory alternatives (decision log 2026-12-19, E5).
+    """
+    if method != "linear_normal":
+        return _cdf_alternative(q, x, method)
     q = np.asarray(q, float)
     x = np.asarray(x, float)
     p = np.empty(len(x))
@@ -73,14 +81,44 @@ def cdf(q, x):
     return p
 
 
-def shortfall_probability(forecasts, feats, thresholds=(0.75, 0.70, 0.80), conformal=True):
+def _cdf_alternative(q, x, method):
+    from scipy.interpolate import PchipInterpolator
+    from scipy.special import expit
+    if method not in CDF_METHODS:
+        raise ValueError(f"unknown cdf method {method!r}; use one of {CDF_METHODS}")
+    q, x = np.asarray(q, float), np.asarray(x, float)
+    z = norm.ppf(LEVELS)
+    p = np.full(len(x), np.nan)
+    for i, (qi, xi) in enumerate(zip(q, x)):
+        if np.isnan(xi) or np.isnan(qi).any():
+            continue
+        lower, outside = xi <= qi[0], xi <= qi[0] or xi >= qi[-1]
+        k, inner = (0, 1) if lower else (-1, -2)
+        qs, idx = np.unique(qi, return_index=True)
+        if method == "normal_score":  # linear in the normal score; beyond the outer quantile the outermost segment continues
+            sd = max((qi[inner] - qi[k]) / (z[inner] - z[k]), 1e-6)
+            p[i] = norm.cdf(z[k] + (xi - qi[k]) / sd) if outside else norm.cdf(np.interp(xi, qs, z[idx]))
+        elif not outside:
+            p[i] = float(PchipInterpolator(qs, LEVELS[idx])(xi)) if method == "pchip_normal" and len(qs) > 2 else np.interp(xi, qs, LEVELS[idx])
+        elif method == "linear_flat":  # no extrapolation
+            p[i] = LEVELS[k]
+        elif method == "linear_logistic":  # logistic through the median and the outer quantile
+            logit = np.log(LEVELS[k] / (1 - LEVELS[k]))
+            scale = max((qi[k] - qi[2]) / logit, 1e-6)
+            p[i] = expit(logit + (xi - qi[k]) / scale)
+        else:
+            p[i] = norm.cdf(z[k] + (xi - qi[k]) / max((qi[k] - qi[2]) / z[k], 1e-6))
+    return p
+
+
+def shortfall_probability(forecasts, feats, thresholds=(0.75, 0.70, 0.80), conformal=True, method="linear_normal"):
     """Probability of a shortfall in the next three months for every sum3 forecast."""
     cols = [c + "_c" for c in QCOLS] if conformal else QCOLS
     s = forecasts[forecasts.task == "sum3"].merge(feats[feats.task == "sum3"][["origin", "series_id", "level", "baseline_asof"]],
                                                    on=["origin", "series_id"], how="left")
     for t in thresholds:
         cut = np.log1p(t * s.baseline_asof) - s.level
-        s[f"p_short_{int(round(t * 100))}"] = cdf(s[cols].to_numpy(), cut.to_numpy())
+        s[f"p_short_{int(round(t * 100))}"] = cdf(s[cols].to_numpy(), cut.to_numpy(), method)
     return s.drop(columns=["level", "baseline_asof"])
 
 
