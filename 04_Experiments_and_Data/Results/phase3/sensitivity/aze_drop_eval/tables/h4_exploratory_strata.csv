@@ -1,0 +1,4 @@
+stratum,series,cases,positives,base_rate,series_with_positive,episodes
+all,21,820,45,0.054878048780487805,11,23
+import_dominant,10,386,12,0.031088082901554404,3,7
+other,11,434,33,0.07603686635944701,8,16

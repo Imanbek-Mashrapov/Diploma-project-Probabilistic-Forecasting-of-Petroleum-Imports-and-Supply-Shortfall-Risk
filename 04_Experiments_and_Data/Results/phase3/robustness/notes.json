@@ -1,0 +1,15 @@
+{
+ "probability_cut_positions": {
+  "cases": 861,
+  "baseline_asof_differs_from_final_by_over_1pct": 39
+ },
+ "event_label_check": {
+  "pairs": 33,
+  "fired": 13,
+  "expected_independent": 12.502986733263109,
+  "p_at_least_independent": 0.49543045357073867,
+  "expected_shared_window": 12.9481,
+  "p_at_least_shared_window": 0.55735,
+  "events": 18
+ }
+}

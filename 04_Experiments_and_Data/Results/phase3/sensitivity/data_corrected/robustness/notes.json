@@ -1,0 +1,6 @@
+{
+ "probability_cut_positions": {
+  "cases": 861,
+  "baseline_asof_differs_from_final_by_over_1pct": 39
+ }
+}

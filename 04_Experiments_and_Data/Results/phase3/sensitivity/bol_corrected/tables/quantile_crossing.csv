@@ -1,0 +1,10 @@
+model,rows,crossed_learner,crossed_conformal
+abl_own_history,5310,0.06629001883239172,0.0
+ets,4793,,0.0
+lgbm_global,5310,0.09566854990583804,0.0003766478342749529
+lgbm_local,4842,0.33767038413878564,0.0
+mean12,5310,,0.0
+mlp_global,5310,0.0,0.0
+naive,5310,,0.0
+sarima,5310,,0.0
+snaive,5310,,0.0
