@@ -1,8 +1,8 @@
-"""Build the single-column paper and the supplementary material as DOCX, then export both to PDF with MS Word.
+"""Build the paper and the supplementary material as DOCX, then export both to PDF with MS Word.
 
 usage: "C:/Program Files/Python311/python.exe" build.py     (needs python-docx, lxml, pywin32, PyMuPDF and MS Word)
 Inputs: content_main.py, content_supp.py, refs.bib, figures/*.png
-Outputs: Research_Paper_single_column.{docx,pdf}, Supplementary_Material.{docx,pdf}
+Outputs: Research_Paper.{docx,pdf}, Supplementary_Material.{docx,pdf}
 """
 import re
 import sys
@@ -85,11 +85,11 @@ def ieee(key, kind, f):
         s = f"{a}, \u201c{t},\u201d in *{detex(f['booktitle'])}*, {year}" + (f", pp. {pages}" if pages else "")
     else:
         hp = detex(f.get("howpublished", ""))
-        s = f"{a}, \u201c{t},\u201d" + (f" {hp}," if hp and hp != "n.d." else "") + (f" {year}" if year else " n.d.")
+        s = f"{a}, \u201c{t},\u201d" + (f" {hp}," if hp and hp != "n.d." else "") + ("" if year and year in hp else (f" {year}" if year else " n.d."))
     s = s.rstrip(",")
     if link.startswith("doi"):
         return s + ", " + link + "."
-    return s + "." + (f" {link}" if link else "")
+    return s + ("" if s.endswith(".") else ".") + (f" {link}" if link else "")
 
 
 # ------------------------------------------------------------------ numbering
@@ -132,7 +132,7 @@ class Refs:
                 self.labels[b[1]["id"]] = f"Table {b[1]['id']}" if supp else f"Table {roman(tab)}"
             elif b[0] == "fig":
                 fig += 1
-                self.labels[b[4]] = f"Fig. {fig}"
+                self.labels[b[4]] = f"Fig. {b[4]}" if supp else f"Fig. {fig}"
             elif b[0] == "eq":
                 eq += 1
                 self.labels[b[2]] = f"({eq})"
@@ -333,7 +333,7 @@ def table(doc, refs, spec):
                 cell.width = Cm(widths[ci] * scale)
                 par = cell.paragraphs[0]
                 a = {"l": WD_ALIGN_PARAGRAPH.LEFT, "c": WD_ALIGN_PARAGRAPH.CENTER, "r": WD_ALIGN_PARAGRAPH.RIGHT}[align[ci]]
-                fmt(par, size=TABLE, align=a, after=0, line=1.0, keep=ri < len(rows) - 1)
+                fmt(par, size=TABLE, align=a, after=0, line=1.0, keep=ri < len(rows) - 1 or pi < len(panels) - 1)
                 add_rich(par, val, TABLE, refs, bold=(ri == 0))
                 edges = {}
                 if ri == 0:
@@ -381,7 +381,7 @@ def render(doc, blocks, refs):
             table(doc, refs, b[1])
 
 
-def build_main():
+def build_main(CM=CM, out_name="Research_Paper"):
     refs = Refs(CM.BLOCKS)
     doc = new_doc()
     t = fmt(doc.add_paragraph(), align=WD_ALIGN_PARAGRAPH.CENTER, after=10, line=1.0)
@@ -420,7 +420,7 @@ def build_main():
         p.paragraph_format.tab_stops.add_tab_stop(Cm(0.9))
         set_font(p.add_run(f"[{n}]\t"), REF)
         add_rich(p, ieee(key, *bib[key]), REF, refs)
-    out = HERE / "Research_Paper_single_column.docx"
+    out = HERE / f"{out_name}.docx"
     doc.save(out)
     unused = sorted(set(bib) - set(refs.cites))
     print(f"main: {len(refs.cites)} references cited; uncited bib entries: {unused or 'none'}")
@@ -444,6 +444,8 @@ def build_supp():
             add_rich(fmt(doc.add_paragraph(), indent=None if noind else 0.5), b[1], BODY, refs)
         elif b[0] == "table":
             table(doc, refs, b[1])
+        elif b[0] == "fig":
+            figure(doc, refs, b[1], b[2], b[3], b[4])
     out = HERE / "Supplementary_Material.docx"
     doc.save(out)
     print("supplement:", out.name)

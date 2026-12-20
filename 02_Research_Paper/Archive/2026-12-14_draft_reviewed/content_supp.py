@@ -1,5 +1,5 @@
-"""Supplementary material (draft 14.12.2026): former Appendices A-F of draft 13.12.2026/main.tex, numbers unchanged (rules v1.1).
-Same markup as content_main.py. Tables are numbered S1-S14 in order of appearance."""
+"""Supplementary material (rules v1.1): S1-S6 = former Appendices A-F of draft 13.12.2026/main.tex, numbers unchanged; S7 = material moved out of the main paper.
+Same markup as content_main.py. Tables S1-S16 and figures S1-S3 in order of appearance."""
 
 TITLE = "Supplementary Material"
 SUBTITLE = ("Probabilistic Forecasting of Petroleum Imports and Supply-Shortfall Risk in Landlocked Economies: "
@@ -17,7 +17,7 @@ BLOCKS = [
     ("h1", "Dataset and Country Selection", None),
     ("p", "The candidate population is 43 economies: the UN list of landlocked developing countries plus European landlocked "
           "states with reliable reporting. A series is one country and one product. Series enter the training pool or the "
-          "evaluation set by the coverage rules in Section III-B. Candidate economies without a usable monthly series are "
+          "evaluation set by the coverage rules in Section III-A. Candidate economies without a usable monthly series are "
           "Afghanistan, Austria, Belarus, Bhutan, Botswana, Central African Republic, Chad, Eswatini, Ethiopia, Lesotho, "
           "Liechtenstein, Malawi, Mali, Mongolia, Nepal, Niger, San Marino, South Sudan, Tajikistan, Turkmenistan and Uganda."),
     ("table", {
@@ -266,4 +266,47 @@ BLOCKS = [
         "note": "Import-dominant = net imports of motor gasoline and gas/diesel oil at least 0.90 of supply over 2015–2024 in the "
                 "UN Energy Statistics Database.",
     }),
+
+    ("h1", "Additional Figures and Tables", None),
+    ("p", "This section holds the literature comparison, the full list of data sources and three figures that support the "
+          "main paper. Studies are cited by author and year; full details are in the reference list of the main paper, except "
+          "where a table note gives them."),
+    ("table", {
+        "id": "S15", "title": "Comparison of the Most Relevant Studies",
+        "widths": [3.2, 3.8, 3.4, 1.9, 2.1, 2.6],
+        "header": ["Study", "Setting and target", "Method", "Probabilistic output", "Release lags", "Relevance"],
+        "rows": [
+            ["Zhu (2023)", "30 countries, annual oil demand", "Statistical models, SVR", "No", "No", "Pooled, but demand and annual"],
+            ["Sharma et al. (2024)", "India, monthly diesel demand", "ARIMA-type, neural networks", "No", "No", "Monthly fuel demand, not imports"],
+            ["Sizza et al. (2025)", "Tanzania, petroleum import demand", "Distributed-lag, error-correction", "No", "No", "Import determinants, explanatory"],
+            ["Kwon and Jeong (2026)", "Korea, monthly product imports, disruption onset", "Gradient boosting vs. concentration", "Rankings, precision–recall", "Not modelled", "Nearest prior study for H4"],
+            ["Intarasat et al. (2026)", "Norway, Thailand, oil exports", "Deep network", "No", "Yes (preprint)", "Release-calendar masking"],
+            ["Chinn et al. (2026)", "World trade, monthly", "Machine-learning nowcasting", "No", "Real-time (from abstract)", "Real-time ML for trade"],
+            ["Yolusever (2026)", "Cross-country annual panels", "Pooled and shrunk models", "No", "No", "Pooling gain reverses with heterogeneity"],
+            ["Khan and Wyrwa (2025)", "Europe, hourly renewable shortfall", "Boosting plus classifier", "Yes (alarm)", "No", "Probabilistic warning template"],
+        ],
+        "note": "SVR = support vector regression; ML = machine learning. Khan and Wyrwa (2025), not cited in the main paper: "
+                "A. Khan and A. Wyrwa, “An early warning system for renewable energy supply shortfalls in Europe using "
+                "integrated machine learning and spatiotemporal energy data,” in 2025 14th International Conference on "
+                "Renewable Energy Research and Applications (ICRERA), 2025, pp. 1344–1350, doi: 10.1109/ICRERA66237.2025.11283745.",
+    }),
+    ("table", {
+        "id": "S16", "title": "Data Sources and Their Role (Full List)",
+        "widths": [5.8, 7.4, 3.8],
+        "header": ["Source", "Role in the study", "Coverage"],
+        "rows": [
+            ["UN Comtrade monthly partner records", "Primary physical import data: targets and supplier shares", "All series, 2015-01 to 2026-08"],
+            ["NSC Fuel and Energy Balance", "Annual physical-volume validation; mean absolute difference 3.7% for gasoline over complete years since 2018", "Kyrgyzstan only, to 2024"],
+            ["NSC import tables and monthly express reports", "Import-value validation", "Kyrgyzstan only"],
+            ["Mirror statistics (Russian exports to the candidates, 2015–2021); annual World rows", "Record reconciliation", "Candidate economies"],
+            ["EIA Brent price, BIS exchange rates, IMF consumer prices, geopolitical risk index", "Explanatory variables, lagged one or two months", "Monthly, to 2026-09"],
+            ["World Development Indicators", "Descriptive only", "Annual, to 2025"],
+            ["UN Energy Statistics Database", "Importer type for exploratory strata (net import share)", "Annual, 2015–2024"],
+            ["Hand-coded event calendar (37 sourced events)", "Shock features and an alternative label", "2015–2026"],
+        ],
+    }),
+    ("fig", "fig_framework.png", 8.0, "Research framework, from data acquisition to hypothesis testing.", "S1"),
+    ("fig", "fig_workflow.png", 13.0, "Data processing and validation workflow, from raw Comtrade responses to the modelling dataset.", "S2"),
+    ("fig", "fig4_mase.png", 14.0, "MASE by model and horizon in the evaluation set (dimensionless); the dashed line at 1.0 is "
+                                   "the historical seasonal-naive error.", "S3"),
 ]
